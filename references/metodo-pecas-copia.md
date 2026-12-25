@@ -10,7 +10,7 @@ A diferença que importa: **copiar o bloco**, não imitar olhando.
    decidir ritmo lento/rápido e sentido. Peça não entra só porque
    encaixa no tempo, tem que fazer sentido na frase.
 2. **Escolher peças pela função** no catálogo
-   `references/xml/index.md`, respeitando energia e limite de
+   `references/pecas-xml.md`, respeitando energia e limite de
    velocidade de cada ficha.
 3. **Copiar o `<embedScene>` inteiro** do export original da peça:
    grupo, máscara, nulo, keyframe, easing e efeito verbatim.
