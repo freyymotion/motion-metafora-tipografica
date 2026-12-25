@@ -10,15 +10,8 @@ A diferença que importa: **copiar o bloco**, não imitar olhando.
    decidir ritmo lento/rápido e sentido. Peça não entra só porque
    encaixa no tempo, tem que fazer sentido na frase.
 2. **Escolher peças pela função** no catálogo
-   `references/pecas-xml.md`, respeitando energia e limite de
-   velocidade de cada ficha. Motion de até 30s usa no máximo
-   8 peças, nenhuma repetida. Com mais de 30s, algumas cenas
-   podem ser refeitas ou adaptadas do jeito que fizer mais
-   sentido, marcando na entrega quais são cópia e quais são
-   refeitas. Refazer não é proibido, só não vale refazer de
-   qualquer jeito quando já existe peça que serve: o XML é
-   pra encurtar o tempo do editor, que ajusta o final na mão,
-   não pra deixar tudo no automático.
+   `references/xml/index.md`, respeitando energia e limite de
+   velocidade de cada ficha.
 3. **Copiar o `<embedScene>` inteiro** do export original da peça:
    grupo, máscara, nulo, keyframe, easing e efeito verbatim.
    Não reescrever animação parecida.
@@ -43,7 +36,21 @@ A diferença que importa: **copiar o bloco**, não imitar olhando.
      sabendo que aí já é adaptação, não cópia;
    - texto novo muito mais longo que o original estoura a peça:
      encurtar o texto ou escolher outra peça, não deformar a peça.
-8. **Validar importando** no AbsentMotion e comparando com a peça
+8. **Conferir o frame de pouso de cada cena**, no maior frame
+   dela, antes de entregar. Conta de letras fechando não basta,
+   o frame tem que encaixar no olho. Reprova e corrige se:
+   - elemento cortado ou encostado na borda da tela no pouso,
+     pill, texto ou botão saindo da safe zone;
+   - palavra nascendo ou parando cortada pela metade fora do
+     centro, revelação comendo letra;
+   - logo ou palavra forte pequena demais no pouso, perdida
+     no vazio, longe do apoio ou do slogan;
+   - composição torta: peso todo de um lado, buraco vazio no
+     meio, elementos espalhados sem relação entre si;
+   - texto de apoio longe demais do herói da cena.
+   Correção é reposicionar ou reescalar o bloco externo da
+   peça, ou trocar a peça. Não deformar o movimento interno.
+9. **Validar importando** no AbsentMotion e comparando com a peça
    original: movimento tem que estar igual, só texto/cor mudam.
 
 ## Por que funciona
