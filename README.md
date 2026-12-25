@@ -26,8 +26,7 @@ Tipografia como personagem, metáfora visual simples, centro como palco, emenda 
 Clone este repositório direto para a pasta de skills do projeto:
 
 ```bash
-git clone https://github.com/SEU-USUARIO/motion-metafora-tipografica.git .opencode/skills/motion-metafora-tipografica
-```
+git clone https://github.com/freyymotion/motion-metafora-tipografica.git .opencode/skills/motion-metafora-tipografica```
 
 A estrutura final no projeto fica assim:
 
