@@ -23,7 +23,12 @@ A diferença que importa: **copiar o bloco**, não imitar olhando.
    da peça na frente pra não colidir na montagem.
 6. **Ajustes de montagem permitidos**:
    - escala/localização externa do embedScene se o canvas da peça
-     difere do canvas final (ex: 1440x2560 pra 1080x1920, fator 0,75);
+     difere do canvas final (ex: 1440x2560 pra 1080x1920, fator 0,75).
+     Conferir o canvas de cada peça antes de montar e aplicar o
+     fator nos dois juntos, location E scale externa. Só location
+     sem scale deixa o bloco 1,33x grande e vazando da tela, foi
+     o erro que cortou o gancho e as pills no teste ANOTAÍ.
+     Anotar o fator usado em cada cena na entrega;
    - retângulo de fundo quando a cor de fundo morava na cena raiz
      do export (ex: peça 09 branca);
    - overlap de 70 a 100ms entre peças pra saída de uma virar
@@ -47,7 +52,10 @@ A diferença que importa: **copiar o bloco**, não imitar olhando.
      no vazio, longe do apoio ou do slogan;
    - composição torta: peso todo de um lado, buraco vazio no
      meio, elementos espalhados sem relação entre si;
-   - texto de apoio longe demais do herói da cena.
+   - texto de apoio longe demais do herói da cena;
+   - correção que encolheu o herói da cena a ponto dele virar
+     fundo tímido atrás do apoio. Caber não basta, tem que
+     continuar protagonista.
    Correção é reposicionar ou reescalar o bloco externo da
    peça, ou trocar a peça. Não deformar o movimento interno.
 9. **Validar importando** no AbsentMotion e comparando com a peça
@@ -66,3 +74,11 @@ A diferença que importa: **copiar o bloco**, não imitar olhando.
 NUVA montada com as peças 01, 09, 08, 04, 02, 03 e 07 copiadas,
 texto e cor trocados pra azul, 12,1s. Versão anterior imitada
 olhando ficou legal, mas não igual. A copiada ficou igual.
+
+ANOTAÍ montada com as peças 01, 04, 09, 02, 19 e 23, preto,
+branco e verde, 16,1s. A conferência de frame de pouso pegou
+gancho e pills cortados por fator de canvas aplicado só na
+location, e fechamento com logo pequena demais. Corrigido só
+reescalando e reposicionando bloco externo, sem tocar no
+movimento interno. Usuário aprovou: economiza muito tempo,
+sobra direção e ajuste fino, não montagem do zero.
