@@ -34,6 +34,18 @@ Regras junto da conta:
 - Antes de montar, montar a tabelinha: trecho, peça, lugar,
   letras original, letras novo, razão, decisão. Só montar
   depois dela fechar.
+- **Slot de logo ou imagem virando texto também tem conta.**
+  Logo PNG não tem letras no original, então usar a capacidade
+  de logo de texto das peças 04 e 23: 4 letras. Nome com 5 ou
+  6 letras só entra reduzindo a scale até a palavra caber
+  inteira numa linha, com wrapWidth maior que a largura dela.
+  Acima de 6 letras, trocar de peça ou usar a logo de verdade.
+- **Palavra forte e logo nunca quebram de linha**, nem pelo
+  acento. ANOTAÍ quebrado em ANOTA / Í reprova na hora: ou
+  reduz a scale, ou alarga o wrapWidth, ou troca a peça.
+  Conferir a largura da palavra renderizada, não só a
+  quantidade de letras, porque letra larga e acento ocupam
+  mais espaço que a conta prevê.
 
 ## Capacidade medida das peças
 
@@ -46,7 +58,7 @@ size, scale e wrapWidth nos arquivos de lote do encaixe.
 - **04** logo 4, benefício 16, apoio 21
 - **05** categorias 14, 20, 15, 16, 8, duplicadas em eco
 - **06** vetor, não edita
-- **07** frase longa 44, quebra em linhas
+- **07** frase longa 44, quebra em linhas; logo é PNG, se virar texto vale a conta de logo de 4 letras
 - **08** apoio 21, forte 14, pills 7, 5, 9
 - **09** apoio 11, forte 10
 - **10** vetor, contador 3, apoios 18 e 30
