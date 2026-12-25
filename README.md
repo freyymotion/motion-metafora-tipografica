@@ -1,1 +1,0 @@
-# motion-metafora-tipografica
