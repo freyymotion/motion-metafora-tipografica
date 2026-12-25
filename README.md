@@ -26,7 +26,8 @@ Tipografia como personagem, metáfora visual simples, centro como palco, emenda 
 Clone este repositório direto para a pasta de skills do projeto:
 
 ```bash
-git clone https://github.com/freyymotion/motion-metafora-tipografica.git .opencode/skills/motion-metafora-tipografica```
+git clone https://github.com/freyymotion/motion-metafora-tipografica.git .opencode/skills/motion-metafora-tipografica
+```
 
 A estrutura final no projeto fica assim:
 
@@ -35,6 +36,7 @@ A estrutura final no projeto fica assim:
 .opencode/skills/motion-metafora-tipografica/references/
 .opencode/skills/motion-metafora-tipografica/examples/
 .opencode/skills/motion-metafora-tipografica/evals/
+.opencode/skills/motion-metafora-tipografica/assets/
 ```
 
 Para atualizar depois:
@@ -91,4 +93,4 @@ Detalhe completo em `references/calibragem-frey.md`.
 
 ## Privacidade
 
-Não suba asset de cliente, roteiro confidencial, chave de API, print com dado sensível nem arquivo de outra pessoa sem permissão. Para uso pessoal, repositório privado resolve. Para portfólio, revise os exemplos antes de deixar público.
+Não suba asset de cliente, roteiro confidencial, chave de API, print com dado sensível nem arquivo de outra pessoa sem permissão. Repositório público facilita clone e leitura por IA, mas qualquer pessoa pode copiar o conteúdo. Se surgir uma ideia renovadora que vire diferencial, volte o repositório para privado antes de subir essa parte.
