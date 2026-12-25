@@ -1,0 +1,103 @@
+<?xml version='1.0' encoding='UTF-8' ?>
+<scene title="Novo projeto 13" width="1080" height="1920" exportWidth="1080" exportHeight="1920" precompose="dynamicResolution" bgcolor="#ffffffff" totalTime="1499" fps="30" depthOrder="true" amver="1002592" ffver="106" am="app.absentmotion" amplatform="android" retime="freeze" retimeAdaptFPS="false" modifiedTime="1798210606196">
+  <embedScene id="83070244" label="Agrupar e máscara 4" startTime="0" endTime="1499" fillType="intrinsic">
+    <transform>
+      <location value="538.291748,957.750000,0.000000" />
+      <pivot value="-0.319427,-0.500000" />
+      <scale value="1.260320,1.260320" />
+    </transform>
+    <fillColor value="#FF000000" />
+    <scene title="" width="722" height="1283" exportWidth="1920" exportHeight="1080" bgcolor="#00000000" totalTime="1499" fps="30" modifiedTime="0" amver="850" ffver="107" am="com.alightcreative.motion/6.2.47" amplatform="ios" precompose="dynamicResolution" retime="off">
+      <text id="83070245" label="Isso já devia " parent="83070248" startTime="0" endTime="1499" fillType="color" size="18.000000" font="imported?name=Neo Sans Std Regular.otf" wrapWidth="640" align="center" textMetrics="pixel">
+        <transform />
+        <fillColor value="#FF7F7F7F" />
+        <effect id="absent.texttransform" locallyApplied="true">
+          <property name="version" type="float" value="1.000000" />
+          <property name="start" type="float">
+            <kf t="0.000000" v="0.000000" />
+            <kf t="0.533689" v="1.000000" />
+          </property>
+          <property name="unit" type="float" value="1.000000" />
+          <property name="alpha" type="float" value="-1.000000" />
+          <property name="style" type="float" value="1.000000" />
+        </effect>
+        <content>Isso já devia </content>
+      </text>
+      <text id="83070246" label="ter acabado" parent="83070248" startTime="700" endTime="1499" fillType="color" size="18.000000" font="imported?name=Neo Sans Std Bold.otf" wrapWidth="640" align="center" textMetrics="pixel">
+        <transform>
+          <location value="0.000000,3.347401,0.000000" />
+          <pivot value="0.000000,-42.000000" />
+          <scale>
+            <kf t="0.000000" v="0.000002,0.000000" />
+            <kf t="0.723953" v="1.346846,1.346846" e="local elastic 0.32512626 1.0 0.47938597 0.7567544" />
+          </scale>
+        </transform>
+        <fillColor value="#FFEAB902" />
+        <effect id="absent.texttransform" locallyApplied="true">
+          <property name="version" type="float" value="1.000000" />
+          <property name="start" type="float">
+            <kf t="0.000000" v="0.000000" />
+            <kf t="0.961538" v="1.000000" e="cubicBezier 0.25 0.25 0.56060606 0.9894737" />
+          </property>
+          <property name="unit" type="float" value="1.000000" />
+          <property name="alpha" type="float" value="-1.000000" />
+          <property name="style" type="float" value="1.000000" />
+        </effect>
+        <content>ter acabado</content>
+      </text>
+      <shape id="83070247" label="Forma 1" parent="83070248" startTime="700" endTime="1499" fillType="none">
+        <transform>
+          <location value="0.805561,20.543161,0.000000" />
+          <rotation value="0.239652" />
+        </transform>
+        <fillColor value="#FF3A7DBC" />
+        <effect id="absent.drawingprogress" locallyApplied="true">
+          <property name="start" type="float">
+            <kf t="0.041302" v="0.000000" />
+            <kf t="1.015325" v="0.329000" e="cubicBezier 0.28661615 0.15263158 0.056818184 0.82631576" />
+          </property>
+          <property name="end" type="float">
+            <kf t="0.876095" v="1.000000" e="cubicBezier 0.39015153 0.13421053 0.10858586 0.81842107" />
+            <kf t="0.000000" v="0.000000" />
+          </property>
+          <property name="style" type="float" value="1.000000" />
+        </effect>
+        <path-stroke direction="centered" end-size="1.5">
+          <color value="#FFEAB902" />
+          <size value="9.000000" />
+        </path-stroke>
+        <path d="M -253.33856 223.17189C -253.33856 223.17189, -407.17285 116.24736, -259.67188 87.50517C -112.17088 58.762985, 251.9974 71.171875, 251.9974 71.171875L -253.33856 223.17189" />
+      </shape>
+      <nullobj id="83070248" label="Nulo 1" parent="83070249" startTime="0" endTime="1499" fillType="none">
+        <transform>
+          <location>
+            <kf t="0.000000" v="0.000000,0.000000,0.000000" />
+            <kf t="0.977985" v="0.000000,-20.666687,0.000000" e="cubicBezier 0.60479796 0.0 0.11742424 1.0" />
+          </location>
+        </transform>
+      </nullobj>
+      <nullobj id="83070249" label="Nulo 2" parent="83070250" startTime="0" endTime="1499" fillType="none">
+        <transform>
+          <location>
+            <kf t="1.000667" v="0.000000,0.000000,0.000000" e="cubicBezier 0.10858586 0.80789477 0.1010101 1.0" />
+            <kf t="0.000000" v="-495.500061,0.000061,0.000000" />
+          </location>
+          <rotation>
+            <kf t="1.000667" v="0.000000" e="cubicBezier 0.07323232 0.6421053 0.19949494 1.0" />
+            <kf t="0.000000" v="-65.853661" />
+          </rotation>
+        </transform>
+      </nullobj>
+      <nullobj id="83070250" label="Nulo 3" startTime="0" endTime="1499" fillType="none">
+        <transform>
+          <location value="360.000000,640.000000,0.000000" />
+          <scale>
+            <kf t="0.333556" v="1.000000,1.000000" />
+            <kf t="0.844563" v="1.270000,1.270000" e="cubicBezier 0.6616162 0.0 0.36868685 0.88684213" />
+            <kf t="1.000667" v="0.000010,0.000010" e="cubicBezier 0.8030303 0.0 0.8787879 0.23684211" />
+          </scale>
+        </transform>
+      </nullobj>
+    </scene>
+  </embedScene>
+</scene>

@@ -31,6 +31,16 @@ Transformar uma oferta em sequência visual curta, legível no celular, sem depe
 
 Não é legenda animada. Texto na tela é design, hierarquia e ênfase.
 
+## Entrega em XML: peças primeiro
+
+Quando a entrega for XML editável do AbsentMotion/Alight Motion, o caminho principal é montar com as peças do usuário. Ler antes `references/metodo-pecas-copia.md`, `references/pecas-xml.md`, `references/encaixe-de-texto.md` e `references/ritmo-e-sentido.md`.
+
+- **Até 30s: no máximo 8 peças, nenhuma repetida.** Cada cena usa uma peça diferente, escolhida pela função e conferida no encaixe de letras antes de montar.
+- **Copiar o bloco e trocar só o editável**: texto, cor e tempo externo da peça. Movimento, easing, máscara e efeito vêm da peça, não da imaginação da IA.
+- **Refazer não é proibido**, só não é uma boa refazer de qualquer jeito quando já existe peça que serve. Recriar ou adaptar entra quando não há peça pra função, quando o texto não encaixa em nenhuma, ou em motion com mais de 30s, onde algumas cenas podem ser refeitas do jeito que fizer mais sentido.
+- **O XML é pra encurtar o tempo do editor**, não pra deixar tudo no automático. Entregar montado e editável, marcando quais cenas são cópia de peça e quais foram refeitas, pro usuário ajustar o final na mão.
+- Catálogo de cenas, banco tipográfico, rig e Remotion apoiam as cenas refeitas e as entregas que não são XML. Não substituem peça que já existe.
+
 ## Entradas
 
 Funciona com qualquer combinação: roteiro, áudio, tempos, briefing, marca, logo, cores, prints, fotos, preço real, cupom real, CTA e imagens de referência de tipografia.
@@ -226,6 +236,7 @@ Leia só o que a tarefa pede, um nível de profundidade:
 - `references/movimento-fluido.md`: emenda entre cenas, continuidade de velocidade, origem ancorada, bounce só com momentum e simplicidade sem minimalismo.
 - `references/movimento-xml-usuario.md`: movimento lido do XML do usuário, curvas, tempos, direção encadeada e centro como passagem.
 - `references/pecas-xml.md`: catálogo e fichas das 23 peças XML reais exportadas pelo usuário, tudo num arquivo só. Quando a entrega for XML editável, copiar a peça que serve pela função e trocar só o editável, sem reescrever animação do zero.
+- `references/metodo-pecas-copia.md`: método de montar XML copiando o bloco da peça e trocando só texto, cor e tempo externo, com o limite de 8 peças sem repetir em motion de até 30s. Ler antes de qualquer entrega em XML.
 - `references/ritmo-e-sentido.md`: direção a partir de áudio ou roteiro, plano obrigatório por trecho, energia, limites de velocidade de cada peça e transição com sentido. Ler antes de escolher ou acelerar qualquer peça.
 - `references/encaixe-de-texto.md`: sistema de encaixe por quantidade de letras, capacidade medida das 23 peças, razão de encaixe e compensação de escala. Ler antes de trocar texto de qualquer peça da biblioteca.
 - `references/remotion.md`: motor de render oficial, tradução do rig e da emenda para Remotion, licença.

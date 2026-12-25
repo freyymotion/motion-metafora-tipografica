@@ -1,0 +1,466 @@
+<?xml version='1.0' encoding='UTF-8' ?>
+<scene title="Novo projeto 13" width="1080" height="1920" exportWidth="1080" exportHeight="1920" precompose="dynamicResolution" bgcolor="#ff000000" totalTime="3132" fps="30" depthOrder="true" amver="1002592" ffver="106" am="app.absentmotion" amplatform="android" retime="freeze" retimeAdaptFPS="false" modifiedTime="1798211065003">
+  <media uri="file:/data/user/0/app.absentmotion/files/media/p1798121137927/C0F2526B539424059177BF733C6AC32A35F6776C_1.png" filename="C0F2526B539424059177BF733C6AC32A35F6776C.png" title="" type="image/png" size="7309" sig="C0F2526B539424059177BF733C6AC32A35F6776C" />
+  <media uri="file:/data/user/0/app.absentmotion/files/media/p1798121137927/AA3FB7ECB8D774B70D21A7F300A92C3ACE533EB8_1.PNG" filename="AA3FB7ECB8D774B70D21A7F300A92C3ACE533EB8.PNG" title="" type="image/png" size="7560" sig="AA3FB7ECB8D774B70D21A7F300A92C3ACE533EB8" />
+  <media uri="file:/data/user/0/app.absentmotion/files/media/p1798121137927/312B59D5D9AA72A046B374F7E37464B245BB3E68_1.PNG" filename="312B59D5D9AA72A046B374F7E37464B245BB3E68.PNG" title="" type="image/png" size="14802" sig="312B59D5D9AA72A046B374F7E37464B245BB3E68" />
+  <media uri="file:/data/user/0/app.absentmotion/files/media/p1798121137927/785E04589ECC6102DFD08F4BB11A57746D6D5ED9_1.PNG" filename="785E04589ECC6102DFD08F4BB11A57746D6D5ED9.PNG" title="" type="image/png" size="3925" sig="785E04589ECC6102DFD08F4BB11A57746D6D5ED9" />
+  <embedScene id="83070273" label="Agrupar e máscara 6" startTime="0" endTime="3132" fillType="intrinsic" outTime="3165">
+    <transform>
+      <location value="539.245300,959.245300,0.000000" />
+      <scale value="1.562000,1.562000" />
+      <opacity>
+        <kf t="0.926698" v="1.000000" />
+        <kf t="1.189889" v="0.000000" />
+        <kf t="0.989889" v="0.000000" />
+      </opacity>
+    </transform>
+    <fillColor value="#FF000000" />
+    <effect id="absent.gaussianblur" locallyApplied="true">
+      <property name="strength" type="float">
+        <kf t="0.000000" v="0.440000" />
+        <kf t="0.168404" v="0.000000" e="cubicBezier 0.097222224 0.6052632 0.14141414 1.0" />
+        <kf t="0.642338" v="0.000000" />
+        <kf t="0.758294" v="0.630000" e="cubicBezier 0.8472222 0.0 0.9141414 0.35789475" />
+        <kf t="0.989889" v="0.000000" e="cubicBezier 0.050505046 0.7473684 0.13636364 1.0" />
+      </property>
+    </effect>
+    <scene title="" width="722" height="1282" exportWidth="1920" exportHeight="1080" bgcolor="#00000000" totalTime="3165" fps="30" modifiedTime="0" amver="850" ffver="107" am="com.alightcreative.motion/6.2.47" amplatform="ios" precompose="dynamicResolution" retime="off">
+      <embedScene id="83070274" label="Agrupar e máscara 5" parent="83070280" startTime="0" endTime="3165" fillType="intrinsic" outTime="3165">
+        <transform />
+        <fillColor value="#FF000000" />
+        <scene title="" width="722" height="1282" exportWidth="1920" exportHeight="1080" bgcolor="#00000000" totalTime="632" fps="30" modifiedTime="0" amver="850" ffver="107" am="com.alightcreative.motion/6.2.47" amplatform="ios" precompose="dynamicResolution" retime="freeze">
+          <text id="83070275" label="Pessoas físicas " startTime="0" endTime="632" fillType="color" size="18.000000" font="imported?name=Kanit-ExtraBold.ttf" wrapWidth="640" align="center" textMetrics="pixel">
+            <transform>
+              <location value="360.000000,757.666321,0.000000" />
+              <scale value="0.873437,0.873437" />
+            </transform>
+            <fillColor value="#FFEC6A2C" />
+            <effect id="absent.texttransform" locallyApplied="true">
+              <property name="version" type="float" value="1.000000" />
+              <property name="start" type="float">
+                <kf t="1.001669" v="1.000000" e="cubicBezier 0.03914141 0.63684213 0.42045456 0.9763158" />
+                <kf t="0.000000" v="0.000000" />
+              </property>
+              <property name="anchorTo" type="float" value="1.000000" />
+              <property name="scaleBy" type="float" value="-1.000000" />
+              <property name="alpha" type="float" value="-1.000000" />
+              <property name="easeIn" type="float" value="1.000000" />
+              <property name="easeOut" type="float" value="-1.000000" />
+              <property name="style" type="float" value="1.000000" />
+            </effect>
+            <content>Pessoas físicas </content>
+          </text>
+          <text id="83070276" label="Pessoas físicas" startTime="0" endTime="632" fillType="color" size="18.000000" font="imported?name=Kanit-Regular.ttf" wrapWidth="640" align="center" textMetrics="pixel">
+            <transform>
+              <location value="368.170288,796.702026,0.000000" />
+              <scale value="0.516169,0.516169" />
+            </transform>
+            <fillColor value="#FFAFAFAF" />
+            <effect id="absent.texttransform" locallyApplied="true">
+              <property name="version" type="float" value="1.000000" />
+              <property name="start" type="float">
+                <kf t="1.001669" v="1.000000" e="cubicBezier 0.03914141 0.63684213 0.42045456 0.9763158" />
+                <kf t="0.000000" v="0.000000" />
+              </property>
+              <property name="anchorTo" type="float" value="1.000000" />
+              <property name="scaleBy" type="float" value="-1.000000" />
+              <property name="alpha" type="float" value="-1.000000" />
+              <property name="easeIn" type="float" value="1.000000" />
+              <property name="easeOut" type="float" value="-1.000000" />
+              <property name="style" type="float" value="1.000000" />
+            </effect>
+            <content>Pessoas físicas</content>
+          </text>
+          <embedScene id="83070277" label="Grupo 1" startTime="0" endTime="632" fillType="intrinsic">
+            <transform>
+              <location value="368.170319,616.698486,0.000000" />
+              <scale value="0.358953,0.358953" />
+            </transform>
+            <fillColor value="#FF000000" />
+            <scene title="" width="722" height="1282" exportWidth="1920" exportHeight="1080" bgcolor="#00000000" totalTime="632" fps="30" modifiedTime="0" amver="850" ffver="107" am="com.alightcreative.motion/6.2.47" amplatform="ios" precompose="dynamicResolution" retime="off">
+              <shape id="83070278" label="Círculo 1" startTime="0" endTime="632" fillType="color" s=".circle">
+                <transform>
+                  <location value="360.000000,640.000000,0.000000" />
+                  <scale value="2.955000,2.955000" />
+                </transform>
+                <fillColor value="#FFEC6A2C" />
+              </shape>
+              <shape id="83070279" startTime="0" endTime="632" fillType="media" fillImage="file:/data/user/0/app.absentmotion/files/media/p1798121137927/C0F2526B539424059177BF733C6AC32A35F6776C_1.png" mediaFillMode="fill" s=".rect">
+                <transform>
+                  <location value="360.000000,640.000000,0.000000" />
+                  <scale value="0.595833,0.595833" />
+                </transform>
+                <property name="size" type="vec2" value="360.000000,360.000000" />
+              </shape>
+            </scene>
+          </embedScene>
+        </scene>
+      </embedScene>
+      <nullobj id="83070280" label="Nulo 1" parent="83070305" startTime="0" endTime="3165" fillType="none">
+        <transform>
+          <location>
+            <kf t="0.200000" v="0.000000,0.000000,0.000000" e="cubicBezier 0.06691919 0.8842105 0.0 1.0" />
+            <kf t="0.000000" v="0.000000,0.000000,-1179.499878" />
+            <kf t="0.621169" v="0.000000,-124.666710,0.000000" e="cubicBezier 1.0 0.0 0.10606061 1.0" />
+          </location>
+          <scale>
+            <kf t="0.052449" v="1.000000,1.000000" />
+            <kf t="0.372941" v="0.840000,0.840000" e="cubicBezier 1.0 0.0 0.0479798 1.0" />
+          </scale>
+        </transform>
+      </nullobj>
+      <embedScene id="83070281" label="Agrupar e máscara 5 Copy" parent="83070280" startTime="633" endTime="3132" fillType="intrinsic" outTime="2499">
+        <transform>
+          <location>
+            <kf t="0.266907" v="2.803419,328.364166,0.000000" e="cubicBezier 0.16540404 0.5236842 0.04040404 1.0" />
+            <kf t="0.000000" v="1.324526,650.682129,0.000000" />
+          </location>
+          <scale value="0.942990,0.942990" />
+        </transform>
+        <fillColor value="#FF000000" />
+        <scene title="" width="722" height="1282" exportWidth="1920" exportHeight="1080" bgcolor="#00000000" totalTime="699" fps="30" modifiedTime="0" amver="850" ffver="107" am="com.alightcreative.motion/6.2.47" amplatform="ios" precompose="dynamicResolution" retime="freeze">
+          <text id="83070282" label="Pessoas profissionais" startTime="0" endTime="699" fillType="color" size="18.000000" font="imported?name=Kanit-ExtraBold.ttf" wrapWidth="640" align="center" textMetrics="pixel">
+            <transform>
+              <location value="360.000000,757.666321,0.000000" />
+              <scale value="0.873437,0.873437" />
+            </transform>
+            <fillColor value="#FFEC6A2C" />
+            <effect id="absent.texttransform" locallyApplied="true">
+              <property name="version" type="float" value="1.000000" />
+              <property name="start" type="float">
+                <kf t="0.905658" v="1.000000" e="cubicBezier 0.03914141 0.63684213 0.42045456 0.9763158" />
+                <kf t="0.000000" v="0.000000" />
+              </property>
+              <property name="anchorTo" type="float" value="1.000000" />
+              <property name="scaleBy" type="float" value="-1.000000" />
+              <property name="alpha" type="float" value="-1.000000" />
+              <property name="easeIn" type="float" value="1.000000" />
+              <property name="easeOut" type="float" value="-1.000000" />
+              <property name="style" type="float" value="1.000000" />
+            </effect>
+            <content>Pessoas profissionais</content>
+          </text>
+          <text id="83070283" label="Pessoas profissionais" startTime="0" endTime="699" fillType="color" size="18.000000" font="imported?name=Kanit-Regular.ttf" wrapWidth="640" align="center" textMetrics="pixel">
+            <transform>
+              <location value="368.170288,796.702026,0.000000" />
+              <scale value="0.516169,0.516169" />
+            </transform>
+            <fillColor value="#FFAFAFAF" />
+            <effect id="absent.texttransform" locallyApplied="true">
+              <property name="version" type="float" value="1.000000" />
+              <property name="start" type="float">
+                <kf t="0.905658" v="1.000000" e="cubicBezier 0.03914141 0.63684213 0.42045456 0.9763158" />
+                <kf t="0.000000" v="0.000000" />
+              </property>
+              <property name="anchorTo" type="float" value="1.000000" />
+              <property name="scaleBy" type="float" value="-1.000000" />
+              <property name="alpha" type="float" value="-1.000000" />
+              <property name="easeIn" type="float" value="1.000000" />
+              <property name="easeOut" type="float" value="-1.000000" />
+              <property name="style" type="float" value="1.000000" />
+            </effect>
+            <content>Pessoas profissionais</content>
+          </text>
+          <embedScene id="83070284" label="Grupo 1" startTime="0" endTime="699" fillType="intrinsic" outTime="699">
+            <transform>
+              <location value="368.170319,616.698486,0.000000" />
+              <scale value="0.358953,0.358953" />
+            </transform>
+            <fillColor value="#FF000000" />
+            <scene title="" width="722" height="1282" exportWidth="1920" exportHeight="1080" bgcolor="#00000000" totalTime="699" fps="30" modifiedTime="0" amver="850" ffver="107" am="com.alightcreative.motion/6.2.47" amplatform="ios" precompose="dynamicResolution" retime="off">
+              <shape id="83070285" label="Círculo 1" startTime="0" endTime="699" fillType="color" s=".circle">
+                <transform>
+                  <location value="360.000000,640.000000,0.000000" />
+                  <scale value="2.955000,2.955000" />
+                </transform>
+                <fillColor value="#FFEC6A2C" />
+              </shape>
+              <shape id="83070286" startTime="0" endTime="699" fillType="media" fillImage="file:/data/user/0/app.absentmotion/files/media/p1798121137927/AA3FB7ECB8D774B70D21A7F300A92C3ACE533EB8_1.PNG" mediaFillMode="fill" s=".rect">
+                <transform>
+                  <location value="360.000000,640.000000,0.000000" />
+                  <scale value="0.595833,0.595833" />
+                </transform>
+                <property name="size" type="vec2" value="360.000000,360.000000" />
+              </shape>
+            </scene>
+          </embedScene>
+        </scene>
+      </embedScene>
+      <embedScene id="83070287" label="Agrupar e máscara 5 Copy 2" parent="83070280" startTime="1333" endTime="3132" fillType="intrinsic" outTime="1799">
+        <transform>
+          <location>
+            <kf t="0.296276" v="6.871683,682.250854,60.872433" e="cubicBezier 0.10732323 0.7394737 0.071969695 1.0" />
+            <kf t="0.000000" v="4.007292,1199.584229,60.872433" />
+          </location>
+          <scale value="1.030092,1.030092" />
+        </transform>
+        <fillColor value="#FF000000" />
+        <scene title="" width="722" height="1282" exportWidth="1920" exportHeight="1080" bgcolor="#00000000" totalTime="432" fps="30" modifiedTime="0" amver="850" ffver="107" am="com.alightcreative.motion/6.2.47" amplatform="ios" precompose="dynamicResolution" retime="freeze">
+          <text id="83070288" label="Pessoas liderais" startTime="0" endTime="432" fillType="color" size="18.000000" font="imported?name=Kanit-ExtraBold.ttf" wrapWidth="640" align="center" textMetrics="pixel">
+            <transform>
+              <location value="360.000000,757.666321,0.000000" />
+              <scale value="0.873437,0.873437" />
+            </transform>
+            <fillColor value="#FFEC6A2C" />
+            <effect id="absent.texttransform" locallyApplied="true">
+              <property name="version" type="float" value="1.000000" />
+              <property name="start" type="float">
+                <kf t="1.465405" v="1.000000" e="cubicBezier 0.03914141 0.63684213 0.42045456 0.9763158" />
+                <kf t="0.000000" v="0.000000" />
+              </property>
+              <property name="anchorTo" type="float" value="1.000000" />
+              <property name="scaleBy" type="float" value="-1.000000" />
+              <property name="alpha" type="float" value="-1.000000" />
+              <property name="easeIn" type="float" value="1.000000" />
+              <property name="easeOut" type="float" value="-1.000000" />
+              <property name="style" type="float" value="1.000000" />
+            </effect>
+            <content>Pessoas liderais</content>
+          </text>
+          <text id="83070289" label="Pessoas liderais" startTime="0" endTime="432" fillType="color" size="18.000000" font="imported?name=Kanit-Regular.ttf" wrapWidth="640" align="center" textMetrics="pixel">
+            <transform>
+              <location value="368.170288,796.702026,0.000000" />
+              <scale value="0.516169,0.516169" />
+            </transform>
+            <fillColor value="#FFAFAFAF" />
+            <effect id="absent.texttransform" locallyApplied="true">
+              <property name="version" type="float" value="1.000000" />
+              <property name="start" type="float">
+                <kf t="1.465405" v="1.000000" e="cubicBezier 0.03914141 0.63684213 0.42045456 0.9763158" />
+                <kf t="0.000000" v="0.000000" />
+              </property>
+              <property name="anchorTo" type="float" value="1.000000" />
+              <property name="scaleBy" type="float" value="-1.000000" />
+              <property name="alpha" type="float" value="-1.000000" />
+              <property name="easeIn" type="float" value="1.000000" />
+              <property name="easeOut" type="float" value="-1.000000" />
+              <property name="style" type="float" value="1.000000" />
+            </effect>
+            <content>Pessoas liderais</content>
+          </text>
+          <embedScene id="83070290" label="Grupo 1" startTime="0" endTime="432" fillType="intrinsic" outTime="432">
+            <transform>
+              <location value="368.170319,616.698486,0.000000" />
+              <scale value="0.358953,0.358953" />
+            </transform>
+            <fillColor value="#FF000000" />
+            <scene title="" width="722" height="1282" exportWidth="1920" exportHeight="1080" bgcolor="#00000000" totalTime="432" fps="30" modifiedTime="0" amver="850" ffver="107" am="com.alightcreative.motion/6.2.47" amplatform="ios" precompose="dynamicResolution" retime="off">
+              <shape id="83070291" label="Círculo 1" startTime="0" endTime="432" fillType="color" s=".circle">
+                <transform>
+                  <location value="360.000000,640.000000,0.000000" />
+                  <scale value="2.955000,2.955000" />
+                </transform>
+                <fillColor value="#FFEC6A2C" />
+              </shape>
+              <shape id="83070292" startTime="0" endTime="432" fillType="media" fillImage="file:/data/user/0/app.absentmotion/files/media/p1798121137927/312B59D5D9AA72A046B374F7E37464B245BB3E68_1.PNG" mediaFillMode="fill" s=".rect">
+                <transform>
+                  <location value="360.000000,640.000000,0.000000" />
+                  <scale value="0.595833,0.595833" />
+                </transform>
+                <property name="size" type="vec2" value="360.000000,360.000000" />
+              </shape>
+            </scene>
+          </embedScene>
+        </scene>
+      </embedScene>
+      <embedScene id="83070293" label="Agrupar e máscara 5 Copy 3" parent="83070280" startTime="1766" endTime="3132" fillType="intrinsic" outTime="1366">
+        <transform>
+          <location>
+            <kf t="0.512445" v="10.502914,1046.732788,60.332291" e="cubicBezier 0.0479798 0.81842107 0.09469697 1.0" />
+            <kf t="0.000000" v="5.668829,1486.732666,60.332291" />
+          </location>
+          <scale value="0.999479,0.999479" />
+        </transform>
+        <fillColor value="#FF000000" />
+        <scene title="" width="722" height="1282" exportWidth="1920" exportHeight="1080" bgcolor="#00000000" totalTime="632" fps="30" modifiedTime="0" amver="850" ffver="107" am="com.alightcreative.motion/6.2.47" amplatform="ios" precompose="dynamicResolution" retime="freeze">
+          <text id="83070294" label="Pessoas autônomos" startTime="0" endTime="632" fillType="color" size="18.000000" font="imported?name=Kanit-ExtraBold.ttf" wrapWidth="640" align="center" textMetrics="pixel">
+            <transform>
+              <location value="360.000000,757.666321,0.000000" />
+              <scale value="0.873437,0.873437" />
+            </transform>
+            <fillColor value="#FFEC6A2C" />
+            <effect id="absent.texttransform" locallyApplied="true">
+              <property name="version" type="float" value="1.000000" />
+              <property name="start" type="float">
+                <kf t="1.001669" v="1.000000" e="cubicBezier 0.03914141 0.63684213 0.42045456 0.9763158" />
+                <kf t="0.000000" v="0.000000" />
+              </property>
+              <property name="anchorTo" type="float" value="1.000000" />
+              <property name="scaleBy" type="float" value="-1.000000" />
+              <property name="alpha" type="float" value="-1.000000" />
+              <property name="easeIn" type="float" value="1.000000" />
+              <property name="easeOut" type="float" value="-1.000000" />
+              <property name="style" type="float" value="1.000000" />
+            </effect>
+            <content>Pessoas autônomos</content>
+          </text>
+          <text id="83070295" label="Pessoas autônomos " startTime="0" endTime="632" fillType="color" size="18.000000" font="imported?name=Kanit-Regular.ttf" wrapWidth="640" align="center" textMetrics="pixel">
+            <transform>
+              <location value="368.170288,796.702026,0.000000" />
+              <scale value="0.516169,0.516169" />
+            </transform>
+            <fillColor value="#FFAFAFAF" />
+            <effect id="absent.texttransform" locallyApplied="true">
+              <property name="version" type="float" value="1.000000" />
+              <property name="start" type="float">
+                <kf t="1.001669" v="1.000000" e="cubicBezier 0.03914141 0.63684213 0.42045456 0.9763158" />
+                <kf t="0.000000" v="0.000000" />
+              </property>
+              <property name="anchorTo" type="float" value="1.000000" />
+              <property name="scaleBy" type="float" value="-1.000000" />
+              <property name="alpha" type="float" value="-1.000000" />
+              <property name="easeIn" type="float" value="1.000000" />
+              <property name="easeOut" type="float" value="-1.000000" />
+              <property name="style" type="float" value="1.000000" />
+            </effect>
+            <content>Pessoas autônomos </content>
+          </text>
+          <embedScene id="83070296" label="Grupo 1" startTime="0" endTime="632" fillType="intrinsic">
+            <transform>
+              <location value="368.170319,616.698486,0.000000" />
+              <scale value="0.358953,0.358953" />
+            </transform>
+            <fillColor value="#FF000000" />
+            <scene title="" width="722" height="1282" exportWidth="1920" exportHeight="1080" bgcolor="#00000000" totalTime="632" fps="30" modifiedTime="0" amver="850" ffver="107" am="com.alightcreative.motion/6.2.47" amplatform="ios" precompose="dynamicResolution" retime="off">
+              <shape id="83070297" label="Círculo 1" startTime="0" endTime="632" fillType="color" s=".circle">
+                <transform>
+                  <location value="360.000000,640.000000,0.000000" />
+                  <scale value="2.955000,2.955000" />
+                </transform>
+                <fillColor value="#FFEC6A2C" />
+              </shape>
+              <shape id="83070298" startTime="0" endTime="632" fillType="media" fillImage="file:/data/user/0/app.absentmotion/files/media/p1798121137927/C0F2526B539424059177BF733C6AC32A35F6776C_1.png" mediaFillMode="fill" s=".rect">
+                <transform>
+                  <location value="360.000000,640.000000,0.000000" />
+                  <scale value="0.595833,0.595833" />
+                </transform>
+                <property name="size" type="vec2" value="360.000000,360.000000" />
+              </shape>
+            </scene>
+          </embedScene>
+        </scene>
+      </embedScene>
+      <embedScene id="83070299" label="Agrupar e máscara 5 Copy 4" parent="83070280" startTime="2400" endTime="3132" fillType="intrinsic" outTime="732">
+        <transform>
+          <location value="-3.603470,475.272125,-1939.666382" />
+          <scale value="1.707940,1.707940" />
+        </transform>
+        <fillColor value="#FF000000" />
+        <scene title="" width="722" height="1282" exportWidth="1920" exportHeight="1080" bgcolor="#00000000" totalTime="732" fps="30" modifiedTime="0" amver="850" ffver="107" am="com.alightcreative.motion/6.2.47" amplatform="ios" precompose="dynamicResolution" retime="off">
+          <text id="83070300" label="Empresas" startTime="0" endTime="732" fillType="color" size="18.000000" font="imported?name=Kanit-ExtraBold.ttf" wrapWidth="640" align="center" textMetrics="pixel">
+            <transform>
+              <location value="360.000000,757.666321,0.000000" />
+              <scale value="0.873437,0.873437" />
+            </transform>
+            <fillColor value="#FFEC6A2C" />
+            <effect id="absent.texttransform" locallyApplied="true">
+              <property name="version" type="float" value="1.000000" />
+              <property name="start" type="float">
+                <kf t="0.864829" v="1.000000" e="cubicBezier 0.03914141 0.63684213 0.42045456 0.9763158" />
+                <kf t="0.000000" v="0.000000" />
+              </property>
+              <property name="anchorTo" type="float" value="1.000000" />
+              <property name="scaleBy" type="float" value="-1.000000" />
+              <property name="alpha" type="float" value="-1.000000" />
+              <property name="easeIn" type="float" value="1.000000" />
+              <property name="easeOut" type="float" value="-1.000000" />
+              <property name="style" type="float" value="1.000000" />
+            </effect>
+            <content>Empresas</content>
+          </text>
+          <text id="83070301" label="Empresas " startTime="0" endTime="732" fillType="color" size="18.000000" font="imported?name=Kanit-Regular.ttf" wrapWidth="640" align="center" textMetrics="pixel">
+            <transform>
+              <location value="368.170288,796.702026,0.000000" />
+              <scale value="0.516169,0.516169" />
+            </transform>
+            <fillColor value="#FFAFAFAF" />
+            <effect id="absent.texttransform" locallyApplied="true">
+              <property name="version" type="float" value="1.000000" />
+              <property name="start" type="float">
+                <kf t="0.864829" v="1.000000" e="cubicBezier 0.03914141 0.63684213 0.42045456 0.9763158" />
+                <kf t="0.000000" v="0.000000" />
+              </property>
+              <property name="anchorTo" type="float" value="1.000000" />
+              <property name="scaleBy" type="float" value="-1.000000" />
+              <property name="alpha" type="float" value="-1.000000" />
+              <property name="easeIn" type="float" value="1.000000" />
+              <property name="easeOut" type="float" value="-1.000000" />
+              <property name="style" type="float" value="1.000000" />
+            </effect>
+            <content>Empresas </content>
+          </text>
+          <embedScene id="83070302" label="Grupo 1" startTime="0" endTime="732" fillType="intrinsic" outTime="732">
+            <transform>
+              <location value="368.170319,616.698486,0.000000" />
+              <scale value="0.358953,0.358953" />
+            </transform>
+            <fillColor value="#FF000000" />
+            <scene title="" width="722" height="1282" exportWidth="1920" exportHeight="1080" bgcolor="#00000000" totalTime="732" fps="30" modifiedTime="0" amver="850" ffver="107" am="com.alightcreative.motion/6.2.47" amplatform="ios" precompose="dynamicResolution" retime="off">
+              <shape id="83070303" label="Círculo 1" startTime="0" endTime="732" fillType="color" s=".circle">
+                <transform>
+                  <location value="360.000000,640.000000,0.000000" />
+                  <scale value="2.955000,2.955000" />
+                </transform>
+                <fillColor value="#FFEC6A2C" />
+              </shape>
+              <shape id="83070304" startTime="0" endTime="732" fillType="media" fillImage="file:/data/user/0/app.absentmotion/files/media/p1798121137927/785E04589ECC6102DFD08F4BB11A57746D6D5ED9_1.PNG" mediaFillMode="fill" s=".rect">
+                <transform>
+                  <location value="360.000000,640.000000,0.000000" />
+                  <scale value="0.595833,0.595833" />
+                </transform>
+                <property name="size" type="vec2" value="360.000000,360.000000" />
+              </shape>
+            </scene>
+          </embedScene>
+        </scene>
+      </embedScene>
+      <nullobj id="83070305" label="Nulo 2" parent="83070306" startTime="66" endTime="2399" fillType="none">
+        <transform>
+          <location>
+            <kf t="0.543078" v="0.000000,-196.333282,0.000000" e="cubicBezier 1.0 0.0 0.095959604 1.0" />
+            <kf t="0.006116" v="0.000000,0.000000,0.000000" />
+          </location>
+        </transform>
+      </nullobj>
+      <nullobj id="83070306" label="Nulo 3" parent="83070307" startTime="1233" endTime="3132" fillType="none">
+        <transform>
+          <location>
+            <kf t="0.000000" v="0.000000,0.000000,0.000000" />
+            <kf t="0.614534" v="0.000000,-116.063843,0.000000" e="cubicBezier 0.85353535 0.0 0.04419192 1.0" />
+          </location>
+          <scale>
+            <kf t="0.000000" v="1.000000,1.000000" />
+            <kf t="0.614534" v="0.830000,0.830000" e="cubicBezier 0.8421717 0.0 0.0 1.0" />
+          </scale>
+        </transform>
+      </nullobj>
+      <nullobj id="83070307" label="Nulo 4" parent="83070309" startTime="1766" endTime="3132" fillType="none">
+        <transform>
+          <location>
+            <kf t="0.000000" v="0.000000,0.000000,0.000000" />
+            <kf t="1.011321" v="0.000000,0.000000,1956.536499" e="cubicBezier 0.8459596 0.0 0.0 1.0" />
+          </location>
+        </transform>
+      </nullobj>
+      <shape id="83070308" label="Retângulo 2" parent="83070305" startTime="1766" endTime="3165" fillType="color" s=".rect">
+        <transform>
+          <location value="87.837677,453.685730,0.000000" />
+          <scale value="3.284244,3.284244" />
+          <opacity>
+            <kf t="0.619728" v="1.000000" e="cubicBezier 0.3560606 0.0 0.35858586 1.0" />
+            <kf t="0.357398" v="0.000000" />
+          </opacity>
+        </transform>
+        <property name="size" type="vec2" value="377.787231,854.382996" />
+      </shape>
+      <nullobj id="83070309" label="Nulo 5" startTime="2800" endTime="3132" fillType="none">
+        <transform>
+          <location>
+            <kf t="0.000000" v="360.000000,640.000000,0.000000" />
+            <kf t="1.003012" v="360.333374,185.333344,0.000000" e="cubicBezier 0.8497475 0.0 0.9128788 0.13421053" />
+          </location>
+        </transform>
+      </nullobj>
+    </scene>
+  </embedScene>
+</scene>

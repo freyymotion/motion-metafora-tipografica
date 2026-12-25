@@ -1,0 +1,83 @@
+<?xml version='1.0' encoding='UTF-8' ?>
+<scene title="Novo projeto 13" width="1080" height="1920" exportWidth="1080" exportHeight="1920" precompose="dynamicResolution" bgcolor="#ff000000" totalTime="899" fps="30" depthOrder="true" amver="1002592" ffver="106" am="app.absentmotion" amplatform="android" retime="freeze" retimeAdaptFPS="false" modifiedTime="1798210909469">
+  <embedScene id="83070263" label="Agrupar e máscara 19" startTime="0" endTime="899" fillType="intrinsic">
+    <transform>
+      <location value="540.000000,932.382080,0.000000" />
+      <scale value="1.931620,1.931620" />
+    </transform>
+    <fillColor value="#FF000000" />
+    <effect id="absent.gaussianblur" locallyApplied="true">
+      <property name="strength" type="float">
+        <kf t="0.000000" v="0.280000" />
+        <kf t="0.778643" v="0.000000" e="cubicBezier 0.125 0.51842105 0.13131313 1.0" />
+      </property>
+    </effect>
+    <scene title="" width="722" height="1282" exportWidth="1920" exportHeight="1080" bgcolor="#00000000" totalTime="899" fps="30" modifiedTime="0" amver="850" ffver="107" am="com.alightcreative.motion/6.2.47" amplatform="ios" precompose="dynamicResolution" retime="off">
+      <text id="83070264" label="Com funil validado" parent="83070270" startTime="0" endTime="899" fillType="color" size="18.000000" font="imported?name=CalSans-Regular.ttf" wrapWidth="640" align="center" textMetrics="pixel">
+        <transform>
+          <location value="-0.000031,93.773438,0.000000" />
+          <scale value="0.823936,0.823936" />
+        </transform>
+        <fillColor value="#FF446555" />
+        <content>Com funil validado</content>
+      </text>
+      <text id="83070265" label="Captando os leads certos" parent="83070270" startTime="0" endTime="899" fillType="color" size="18.000000" font="imported?name=PlusJakartaSans-Medium.ttf" wrapWidth="880" align="center" textMetrics="pixel">
+        <transform>
+          <location value="0.000000,126.454285,0.000000" />
+          <scale value="0.506612,0.506612" />
+        </transform>
+        <content>Captando os leads certos</content>
+      </text>
+      <embedScene id="83070266" label="Agrupar e máscara 18" parent="83070270" startTime="0" endTime="899" fillType="intrinsic" outTime="899">
+        <transform>
+          <location value="-0.000031,-46.366894,0.000000" />
+          <scale value="0.259391,0.259391" />
+        </transform>
+        <fillColor value="#FF000000" />
+        <scene title="" width="722" height="1282" exportWidth="1920" exportHeight="1080" bgcolor="#00000000" totalTime="899" fps="30" modifiedTime="0" amver="850" ffver="107" am="com.alightcreative.motion/6.2.47" amplatform="ios" precompose="dynamicResolution" retime="off">
+          <shape id="83070267" label="Retângulo arredondado 1" startTime="0" endTime="899" fillType="color" s=".roundrect">
+            <transform>
+              <location value="360.000000,640.000000,0.000000" />
+              <scale value="3.065000,3.065000" />
+            </transform>
+            <fillColor value="#FF446555" />
+            <property name="cornerRadius" type="float" value="162.000000" />
+          </shape>
+          <shape id="83070269" label="Retângulo arredondado 1 Copy" startTime="0" endTime="899" fillType="color" blending="mask" s=".roundrect">
+            <transform>
+              <location value="360.000000,640.000000,0.000000" />
+              <scale value="3.065000,3.065000" />
+            </transform>
+            <fillColor value="#FFB959EF" />
+            <property name="cornerRadius" type="float" value="162.000000" />
+          </shape>
+          <text id="83070272" startTime="0" endTime="899" fillType="color" mediaFillMode="fill" size="40.000000" font="imported?name=Unbounded-SemiBold.ttf" wrapWidth="512" align="center" textMetrics="pixel">
+            <transform>
+              <location value="361.000000,641.000000,0.000000" />
+            </transform>
+            <fillColor value="#ffffffff" />
+            <content>LOGO</content>
+          </text>
+        </scene>
+      </embedScene>
+      <nullobj id="83070270" label="Nulo 1" startTime="0" endTime="899" fillType="none">
+        <transform>
+          <location>
+            <kf t="1.001112" v="360.000000,640.000000,0.000000" e="cubicBezier 0.056818184 0.81578946 0.071969695 1.0" />
+            <kf t="0.000000" v="360.000000,640.000000,-1158.166504" />
+          </location>
+          <scale>
+            <kf t="0.481646" v="1.000000,1.000000" />
+            <kf t="1.001112" v="0.000010,0.000010" e="cubicBezier 0.9419192 0.0 0.85858583 0.17894737" />
+          </scale>
+        </transform>
+      </nullobj>
+      <embedScene id="83070271" label="Grupo 1" startTime="0" endTime="899" fillType="intrinsic" blending="mask" outTime="899">
+        <transform>
+          <location value="360.000000,640.000000,0.000000" />
+        </transform>
+        <scene title="" width="720" height="1280" exportWidth="1920" exportHeight="1080" bgcolor="#00000000" totalTime="0" fps="30" modifiedTime="0" amver="850" ffver="107" am="com.alightcreative.motion/6.2.47" amplatform="ios" precompose="dynamicResolution" retime="freeze" />
+      </embedScene>
+    </scene>
+  </embedScene>
+</scene>

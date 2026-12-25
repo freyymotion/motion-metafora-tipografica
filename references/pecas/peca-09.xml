@@ -1,0 +1,130 @@
+<?xml version='1.0' encoding='UTF-8' ?>
+<scene title="Novo projeto 13" width="1080" height="1920" exportWidth="1080" exportHeight="1920" precompose="dynamicResolution" bgcolor="#ff000000" totalTime="2799" fps="30" depthOrder="true" amver="1002592" ffver="106" am="app.absentmotion" amplatform="android" retime="freeze" retimeAdaptFPS="false" modifiedTime="1798211474463">
+  <media uri="file:/data/user/0/app.absentmotion/files/media/p1798164234058/1000269065.png" filename="1000269065.png" title="1000269065.png" type="image/png" size="4585" orientation="0" infoUpdated="1798211445543" width="48" height="48" />
+  <embedScene id="83070360" label="Agrupar e máscara 21" startTime="0" endTime="2799" fillType="intrinsic">
+    <transform>
+      <location value="540.000000,960.000000,0.000000" />
+    </transform>
+    <fillColor value="#FF000000" />
+    <scene title="" width="1442" height="2562" exportWidth="1920" exportHeight="1080" bgcolor="#00000000" totalTime="2799" fps="30" modifiedTime="0" amver="864" ffver="107" am="com.alightcreative.motion/6.2.57" amplatform="ios" precompose="dynamicResolution" retime="off">
+      <shape id="83070361" parent="83070366" startTime="0" endTime="2799" fillType="media" fillImage="file:/data/user/0/app.absentmotion/files/media/p1798164234058/1000269065.png" mediaFillMode="fill" s=".rect" label="logo com opacidade">
+        <transform>
+          <location value="-9.847656,-79.796875,0.000000" />
+          <scale>
+            <kf t="0.000000" v="0.000001,0.000001" />
+            <kf t="0.408439" v="0.719608,0.719608" e="elastic 0.34299517 1.0 0.09613636 0.44988632" />
+          </scale>
+          <rotation>
+            <kf t="0.005754" v="5.487805" />
+            <kf t="0.994994" v="-9.230769" />
+          </rotation>
+        </transform>
+        <effect id="absent.solid" locallyApplied="true">
+          <property name="color" type="color" value="#FF5045DE" />
+          <property name="amount" type="float" value="1.000000" />
+          <property name="blend" type="float" value="0.000000" />
+        </effect>
+        <property name="size" type="vec2" value="720.000000,720.000000" />
+      </shape>
+      <shape id="83070362" label="Retângulo 2" parent="83070361" startTime="0" endTime="2799" clippingMask="true" fillType="gradient" s=".rect">
+        <transform>
+          <location value="22.710632,107.821991,0.000000" />
+          <scale value="1.389645,1.389645" />
+          <rotation value="-5.487805" />
+        </transform>
+        <fillColor value="#FF50823B" />
+        <gradient type="linear" startColor="#FF000000" endColor="#FF5045DE" start="0.476736,0.856756" end="0.571600,-0.046926" />
+        <property name="size" type="vec2" value="560.092163,483.410156" />
+      </shape>
+      <text id="83070363" label="Reduzindo totalmente a latência para seus usuários" parent="83070366" startTime="0" endTime="2799" fillType="color" size="18.000000" font="googlefonts?name=Cal Sans&amp;weight=400" wrapWidth="712" align="center" textMetrics="pixel">
+        <transform>
+          <location value="-1.000000,-1.000000,0.000000" />
+          <scale value="1.480239,1.480239" />
+        </transform>
+        <effect id="absent.textspacing" locallyApplied="false">
+          <property name="linespacing" type="float" value="0.803000" />
+        </effect>
+        <effect id="absent.texttransform" locallyApplied="false">
+          <property name="version" type="float" value="1.000000" />
+          <property name="start" type="float">
+            <kf t="0.000000" v="0.000000" />
+            <kf t="0.636426" v="1.000000" />
+          </property>
+          <property name="anchorTo" type="float" value="1.000000" />
+          <property name="scaleBy" type="float" value="-1.000000" />
+          <property name="alpha" type="float" value="-1.000000" />
+          <property name="easeIn" type="float" value="1.000000" />
+          <property name="easeOut" type="float" value="-1.000000" />
+          <property name="overlap" type="float" value="10.000000" />
+          <property name="style" type="float" value="1.000000" />
+        </effect>
+        <content>Reduzindo totalmente a latência para seus usuários</content>
+      </text>
+      <shape id="83070364" label="Círculo 1" startTime="0" endTime="2799" fillType="none" s=".circle">
+        <transform>
+          <location value="719.000000,1279.000000,0.000000" />
+          <scale>
+            <kf t="1.000357" v="1.000000,1.000000" e="cubicBezier 0.117149755 0.82954544 0.028985508 1.0" />
+            <kf t="0.000000" v="0.000001,0.000001" />
+          </scale>
+        </transform>
+        <fillColor value="#FF70CB7F" />
+        <effect id="absent.gaussianblur" locallyApplied="true">
+          <property name="strength" type="float" value="0.720000" />
+        </effect>
+        <path-stroke direction="centered" end-size="1.5">
+          <color value="#FF5045DE" />
+          <size>
+            <kf t="1.000357" v="0.000000" />
+            <kf t="0.000000" v="0.000000" />
+            <kf t="0.119328" v="22.000000" />
+          </size>
+        </path-stroke>
+        <property name="size" type="vec2" value="674.132080,1132.257935" />
+      </shape>
+      <shape id="83070365" label="Forma 1" parent="83070366" startTime="0" endTime="2799" fillType="none">
+        <transform>
+          <location value="-1.000000,-1.000000,0.000000" />
+        </transform>
+        <fillColor value="#FF725C5E" />
+        <effect id="absent.drawingprogress" locallyApplied="true">
+          <property name="start" type="float">
+            <kf t="0.524116" v="0.000000" />
+            <kf t="0.988567" v="1.000000" e="cubicBezier 0.23550725 0.3409091 0.0531401 0.92159086" />
+          </property>
+          <property name="end" type="float">
+            <kf t="0.857449" v="1.000000" e="cubicBezier 0.22826087 0.41931817 0.048309177 0.89318186" />
+            <kf t="0.345481" v="0.000000" />
+          </property>
+          <property name="style" type="float" value="1.000000" />
+        </effect>
+        <path-stroke direction="centered" end-size="1.5">
+          <color value="#FF5045DE" />
+          <size value="12.000000" />
+        </path-stroke>
+        <path d="M -187.0 104.0C -187.0 104.0, -67.62506 80.1875, 180.99994 81.5C 429.62494 82.8125, 494.5 104.0, 494.5 104.0L -187.0 104.0" />
+      </shape>
+      <nullobj id="83070366" label="Nulo 1" parent="83070367" startTime="0" endTime="2799" fillType="none">
+        <transform>
+          <location>
+            <kf t="0.988567" v="0.000000,0.000000,0.000000" e="cubicBezier 0.11231884 0.6965909 0.0 1.0" />
+            <kf t="0.000000" v="0.000000,482.000000,0.000000" />
+          </location>
+          <scale>
+            <kf t="0.000000" v="0.950000,0.950000" />
+            <kf t="1.000357" v="1.060000,1.060000" />
+          </scale>
+        </transform>
+      </nullobj>
+      <nullobj id="83070367" label="Nulo 2" startTime="1434" endTime="2799" fillType="none">
+        <transform>
+          <location value="720.000000,1280.000000,0.000000" />
+          <scale>
+            <kf t="0.439560" v="1.000000,1.000000" />
+            <kf t="1.000733" v="0.060000,0.060000" e="cubicBezier 0.7475846 0.0 0.8683575 0.04431818" />
+          </scale>
+        </transform>
+      </nullobj>
+    </scene>
+  </embedScene>
+</scene>

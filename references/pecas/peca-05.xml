@@ -1,0 +1,68 @@
+<?xml version='1.0' encoding='UTF-8' ?>
+<scene title="Novo projeto 13" width="1080" height="1920" exportWidth="1080" exportHeight="1920" precompose="dynamicResolution" bgcolor="#ff000000" totalTime="2133" fps="30" depthOrder="true" amver="1002592" ffver="106" am="app.absentmotion" amplatform="android" retime="freeze" retimeAdaptFPS="false" modifiedTime="1798210788601">
+  <embedScene id="83070259" label="Agrupar e máscara 14" startTime="0" endTime="2133" fillType="intrinsic" outTime="2133">
+    <transform>
+      <location value="540.000000,984.359314,0.000000" />
+      <scale value="1.658844,1.658844" />
+    </transform>
+    <fillColor value="#FF000000" />
+    <scene title="" width="722" height="1282" exportWidth="1920" exportHeight="1080" bgcolor="#00000000" totalTime="2333" fps="30" modifiedTime="0" amver="850" ffver="107" am="com.alightcreative.motion/6.2.47" amplatform="ios" precompose="dynamicResolution" retime="off">
+      <text id="83070260" label="Preencha seu formulário " parent="83070262" startTime="0" endTime="2333" fillType="color" size="18.000000" font="imported?name=PlusJakartaSans-Medium.ttf" wrapWidth="640" align="center" textMetrics="pixel">
+        <transform>
+          <location>
+            <kf t="0.390949" v="0.000000,0.000000,0.000000" />
+            <kf t="0.726864" v="0.000000,-32.000000,0.000000" e="local elastic 0.37815657 1.0 0.23201755 1.0" />
+          </location>
+          <scale value="0.592187,0.592187" />
+        </transform>
+        <effect id="absent.texttransform" locallyApplied="true">
+          <property name="version" type="float" value="1.000000" />
+          <property name="start" type="float">
+            <kf t="-0.003542" v="0.000000" />
+            <kf t="0.447880" v="1.000000" />
+          </property>
+          <property name="unit" type="float" value="1.000000" />
+          <property name="position" type="vec2">
+            <kf t="0.443206" v="0.000000,0.000000" e="cubicBezier 0.1729798 0.5026316 0.03409091 1.0" />
+            <kf t="0.005155" v="0.000000,347.000000" />
+          </property>
+          <property name="alpha" type="float" value="-1.000000" />
+          <property name="style" type="float" value="1.000000" />
+        </effect>
+        <content>Preencha seu formulário </content>
+      </text>
+      <text id="83070261" label="e marque sua reunião" parent="83070262" startTime="1067" endTime="2333" fillType="color" size="18.000000" font="imported?name=CalSans-Regular.ttf" wrapWidth="640" align="center" textMetrics="pixel">
+        <transform>
+          <location>
+            <kf t="0.736967" v="-7.262360,7.035400,0.000000" e="local elastic 0.2840909 1.0 0.4422807 1.0" />
+            <kf t="-0.026066" v="-7.262360,68.035278,0.000000" />
+          </location>
+          <opacity>
+            <kf t="0.131912" v="1.000000" />
+            <kf t="0.000000" v="0.150424" />
+          </opacity>
+        </transform>
+        <fillColor value="#FF446555" />
+        <effect id="absent.gaussianblur" locallyApplied="true">
+          <property name="strength" type="float">
+            <kf t="0.000000" v="0.215000" />
+            <kf t="0.447867" v="0.000000" e="cubicBezier 0.06691919 0.6 0.14141414 1.0" />
+          </property>
+        </effect>
+        <content>e marque sua reunião</content>
+      </text>
+      <nullobj id="83070262" label="Nulo 1" startTime="0" endTime="2333" fillType="none">
+        <transform>
+          <location>
+            <kf t="0.443206" v="360.000000,640.000000,0.000000" e="cubicBezier 0.07575758 0.76578945 0.021464646 1.0" />
+            <kf t="0.000000" v="360.000000,920.333374,0.000000" />
+          </location>
+          <scale>
+            <kf t="0.000000" v="1.000000,1.000000" />
+            <kf t="0.996979" v="0.880000,0.880000" />
+          </scale>
+        </transform>
+      </nullobj>
+    </scene>
+  </embedScene>
+</scene>

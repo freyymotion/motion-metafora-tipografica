@@ -1,0 +1,117 @@
+<?xml version='1.0' encoding='UTF-8' ?>
+<scene title="Rascunho CTA 2 palavra-chave" width="1080" height="1920" exportWidth="1080" exportHeight="1920" precompose="dynamicResolution" bgcolor="#ff000000" totalTime="2000" fps="30" depthOrder="true" amver="1002592" ffver="106" am="app.absentmotion" amplatform="android" retime="freeze" retimeAdaptFPS="false" modifiedTime="1798218269150">
+  <embedScene id="61784737" label="Grupo 2" startTime="0" endTime="2000">
+    <transform>
+      <location value="540.000000,843.818909,0.000000" />
+      <pivot value="0.000000,-160.000000" />
+    </transform>
+    <scene title="" width="1080" height="1920" exportWidth="1080" exportHeight="1920" bgcolor="#00000000" totalTime="2000" fps="30" retime="off">
+      <text id="120" label="Comenta aqui embaixo" startTime="0" endTime="2000" fillType="color" size="18" font="googlefonts?name=Plus Jakarta Sans&amp;weight=500" wrapWidth="900" align="center" textMetrics="pixel">
+        <transform>
+          <location>
+            <kf t="0" v="540,845,0" />
+            <kf t="0.450000" v="540,800,0" e="cubicBezier 0.13257575 0.65 0.061868686 1.0" />
+            <kf t="1.650000" v="540,800,0" />
+            <kf t="2.000000" v="540,715,0" e="cubicBezier 0.55 0.0 0.85 0.36" />
+          </location>
+          <scale value="1.150000,1.150000" />
+          <opacity>
+            <kf t="0" v="0" />
+            <kf t="0.200000" v="1" />
+            <kf t="1.650000" v="1" />
+            <kf t="1.950000" v="0" />
+          </opacity>
+        </transform>
+        <fillColor value="#FFA2A0B8" />
+        <effect id="absent.texttransform" locallyApplied="true">
+          <property name="version" type="float" value="1" />
+          <property name="start" type="float">
+            <kf t="0" v="0" />
+            <kf t="0.550000" v="1" />
+          </property>
+          <property name="anchorTo" type="float" value="1" />
+          <property name="scaleBy" type="float" value="-1" />
+          <property name="alpha" type="float" value="-1" />
+          <property name="easeIn" type="float" value="1" />
+          <property name="easeOut" type="float" value="-1" />
+          <property name="overlap" type="float" value="10" />
+          <property name="style" type="float" value="1" />
+        </effect>
+        <content>Comenta aqui embaixo</content>
+      </text>
+    </scene>
+  </embedScene>
+  <embedScene id="61784736" label="Grupo 1" startTime="466" endTime="2000" inTime="466">
+    <transform>
+      <location>
+        <kf t="0.000000" v="540.000000,860.096924,0.000000" />
+        <kf t="0.413299" v="540.000000,1022.173828,0.000000" e="elastic 0.5 1.0 0.0 0.2497158" />
+      </location>
+      <pivot value="0.000000,52.206055" />
+    </transform>
+    <scene title="" width="1080" height="1920" exportWidth="1080" exportHeight="1920" bgcolor="#00000000" totalTime="2000" fps="30" retime="off">
+      <shape id="121" label="balao-comentario" startTime="0" endTime="2000" s=".roundrect" fillType="color">
+        <transform>
+          <location>
+            <kf t="0" v="540,1055,0" />
+            <kf t="0.250000" v="540,1055,0" />
+            <kf t="0.750000" v="540,1010,0" e="elastic 0.34299517 1.0 0.23295456 0.7276137" />
+            <kf t="1.650000" v="540,1010,0" />
+            <kf t="2.000000" v="540,925,0" e="cubicBezier 0.55 0.0 0.85 0.36" />
+          </location>
+          <scale>
+            <kf t="0" v="0.550000,0.550000" />
+            <kf t="0.250000" v="0.550000,0.550000" />
+            <kf t="0.750000" v="1.000000,1.000000" e="elastic 0.34299517 1.0 0.23295456 0.7276137" />
+            <kf t="2.000000" v="1.000000,1.000000" />
+          </scale>
+          <opacity>
+            <kf t="0" v="0" />
+            <kf t="0.250000" v="0" />
+            <kf t="0.450000" v="1" />
+            <kf t="1.650000" v="1" />
+            <kf t="1.950000" v="0" />
+          </opacity>
+        </transform>
+        <fillColor value="#FFD9D9D9" />
+        <property name="size" type="vec2" value="366.469574,110.000000" />
+        <property name="cornerRadius" type="float" value="64" />
+      </shape>
+      <text id="61784738" label="EU QUERO" startTime="0" endTime="2000" fillType="color" size="18" font="googlefonts?name=Cal Sans&amp;weight=400" wrapWidth="900" align="center" textMetrics="pixel">
+        <transform>
+          <location>
+            <kf t="0" v="540,1055,0" />
+            <kf t="0.350000" v="540,1055,0" />
+            <kf t="0.750000" v="540,1010,0" e="elastic 0.34299517 1.0 0.23295456 0.7276137" />
+            <kf t="1.650000" v="540,1010,0" />
+            <kf t="2.000000" v="540,925,0" e="cubicBezier 0.55 0.0 0.85 0.36" />
+          </location>
+          <scale value="2.100000,2.100000" />
+          <opacity>
+            <kf t="0" v="0" />
+            <kf t="0.350000" v="0" />
+            <kf t="0.500000" v="1" />
+            <kf t="1.650000" v="1" />
+            <kf t="1.950000" v="0" />
+          </opacity>
+        </transform>
+        <fillColor value="#FF141239" />
+        <effect id="absent.texttransform" locallyApplied="true">
+          <property name="version" type="float" value="1" />
+          <property name="start" type="float">
+            <kf t="0.350000" v="0" />
+            <kf t="0.950000" v="1" />
+          </property>
+          <property name="anchorTo" type="float" value="1" />
+          <property name="scaleBy" type="float" value="-1" />
+          <property name="alpha" type="float" value="-1" />
+          <property name="easeIn" type="float" value="1" />
+          <property name="easeOut" type="float" value="-1" />
+          <property name="overlap" type="float" value="10" />
+          <property name="style" type="float" value="1" />
+        </effect>
+        <content>EU QUERO</content>
+      </text>
+    </scene>
+  </embedScene>
+</scene>

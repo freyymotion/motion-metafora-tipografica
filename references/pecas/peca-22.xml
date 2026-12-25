@@ -1,0 +1,125 @@
+<?xml version='1.0' encoding='UTF-8' ?>
+<scene title="Rascunho CTA 4 lateral" width="1080" height="1920" exportWidth="1080" exportHeight="1920" precompose="dynamicResolution" bgcolor="#ff000000" totalTime="4765" fps="30" depthOrder="true" amver="1002592" ffver="106" am="app.absentmotion" amplatform="android" retime="freeze" retimeAdaptFPS="false" modifiedTime="1798218439699">
+  <embedScene id="61784741" label="Grupo 2" startTime="0" endTime="4765">
+    <transform>
+      <location value="540.000000,960.000000,0.000000" />
+      <pivot value="0.000000,-14.628357" />
+    </transform>
+    <scene title="" width="1080" height="1920" exportWidth="1080" exportHeight="1920" bgcolor="#00000000" totalTime="4765" fps="30" retime="off">
+      <text id="140" label="Clica no link" startTime="0" endTime="4765" fillType="color" size="18" font="googlefonts?name=Cal Sans&amp;weight=400" wrapWidth="900" align="center" textMetrics="pixel">
+        <transform>
+          <location>
+            <kf t="0.000000" v="200,900,0" />
+            <kf t="0.188877" v="540,900,0" e="elastic 0.34299517 1.0 0.23295456 0.7276137" />
+            <kf t="0.650577" v="540,900,0" />
+            <kf t="0.818468" v="200,900,0" e="cubicBezier 0.55 0.0 0.85 0.36" />
+          </location>
+          <scale>
+            <kf t="0.000000" v="1.400000,1.400000" />
+            <kf t="0.188877" v="2.000000,2.000000" e="elastic 0.34299517 1.0 0.23295456 0.7276137" />
+            <kf t="0.650577" v="2.000000,2.000000" />
+            <kf t="0.818468" v="1.700000,1.700000" e="cubicBezier 0.55 0.0 0.85 0.36" />
+          </scale>
+          <opacity>
+            <kf t="0.000000" v="0" />
+            <kf t="0.104932" v="1" />
+            <kf t="0.650577" v="1" />
+            <kf t="0.818468" v="0" />
+          </opacity>
+        </transform>
+        <fillColor value="#FFFFFFFF" />
+        <effect id="absent.gaussianblur" locallyApplied="true">
+          <property name="strength" type="float">
+            <kf t="0.000000" v="0.625" />
+            <kf t="0.188877" v="0" />
+            <kf t="0.650577" v="0" />
+            <kf t="0.818468" v="0.625" />
+          </property>
+        </effect>
+        <content>Clica no link</content>
+      </text>
+      <shape id="141" label="linha roxa" startTime="0" endTime="4765" s=".roundrect" fillType="color">
+        <transform>
+          <location value="540,970,0" />
+          <scale value="1.000000,1.000000" />
+          <opacity>
+            <kf t="0.000000" v="0" />
+            <kf t="0.230850" v="0" />
+            <kf t="0.272822" v="1" />
+            <kf t="0.650577" v="1" />
+            <kf t="0.776495" v="0" />
+          </opacity>
+        </transform>
+        <fillColor value="#FF5045DE" />
+        <property name="size" type="vec2" value="180,3" />
+        <property name="cornerRadius" type="float" value="3" />
+        <effect id="absent.drawingprogress" locallyApplied="true">
+          <property name="start" type="float" value="0" />
+          <property name="end" type="float">
+            <kf t="0.230850" v="0" />
+            <kf t="0.398741" v="1" e="cubicBezier 0.13257575 0.65 0.061868686 1.0" />
+            <kf t="0.650577" v="1" />
+            <kf t="0.797482" v="0" e="cubicBezier 0.55 0.0 0.85 0.36" />
+          </property>
+        </effect>
+      </shape>
+      <embedScene id="61784740" label="Grupo 1" startTime="0" endTime="4765">
+        <transform>
+          <location value="540.000000,994.442139,0.000000" />
+          <pivot value="0.000000,80.000000" />
+        </transform>
+        <scene title="" width="1080" height="1920" exportWidth="1080" exportHeight="1920" bgcolor="#00000000" totalTime="4765" fps="30" retime="off">
+          <text id="142" label="e garante a tua" startTime="0" endTime="4765" fillType="color" size="18" font="googlefonts?name=Cal Sans&amp;weight=400" wrapWidth="900" align="center" textMetrics="pixel">
+            <transform>
+              <location>
+                <kf t="0.000000" v="880,1040,0" />
+                <kf t="0.062959" v="880,1040,0" />
+                <kf t="0.251836" v="540,1040,0" e="local elastic 0.32512626 1.0 0.47938597 0.7567544" />
+                <kf t="0.671563" v="540,1040,0" />
+                <kf t="0.818468" v="880,1040,0" e="cubicBezier 0.55 0.0 0.85 0.36" />
+              </location>
+              <scale>
+                <kf t="0.000000" v="1.300000,1.300000" />
+                <kf t="0.062959" v="1.300000,1.300000" />
+                <kf t="0.251836" v="1.900000,1.900000" e="local elastic 0.32512626 1.0 0.47938597 0.7567544" />
+                <kf t="0.671563" v="1.900000,1.900000" />
+                <kf t="0.818468" v="1.600000,1.600000" e="cubicBezier 0.55 0.0 0.85 0.36" />
+              </scale>
+              <opacity>
+                <kf t="0.000000" v="0" />
+                <kf t="0.062959" v="0" />
+                <kf t="0.167891" v="1" />
+                <kf t="0.671563" v="1" />
+                <kf t="0.818468" v="0" />
+              </opacity>
+            </transform>
+            <fillColor value="#FF5045DE" />
+            <effect id="absent.gaussianblur" locallyApplied="true">
+              <property name="strength" type="float">
+                <kf t="0.062959" v="0.625" />
+                <kf t="0.251836" v="0" />
+                <kf t="0.671563" v="0" />
+                <kf t="0.818468" v="0.625" />
+              </property>
+            </effect>
+            <effect id="absent.texttransform" locallyApplied="true">
+              <property name="version" type="float" value="1" />
+              <property name="start" type="float">
+                <kf t="0.062959" v="0" />
+                <kf t="0.272822" v="1" />
+              </property>
+              <property name="anchorTo" type="float" value="1" />
+              <property name="scaleBy" type="float" value="-1" />
+              <property name="alpha" type="float" value="-1" />
+              <property name="easeIn" type="float" value="1" />
+              <property name="easeOut" type="float" value="-1" />
+              <property name="overlap" type="float" value="10" />
+              <property name="style" type="float" value="1" />
+            </effect>
+            <content>e garante a tua</content>
+          </text>
+        </scene>
+      </embedScene>
+    </scene>
+  </embedScene>
+</scene>

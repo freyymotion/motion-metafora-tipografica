@@ -1,0 +1,122 @@
+<?xml version='1.0' encoding='UTF-8' ?>
+<scene title="Rascunho CTA 3 urgencia" width="1080" height="1920" exportWidth="1080" exportHeight="1920" precompose="dynamicResolution" bgcolor="#ff000000" totalTime="1800" fps="30" depthOrder="true" amver="1002592" ffver="106" am="app.absentmotion" amplatform="android" retime="freeze" retimeAdaptFPS="false" modifiedTime="1798218351745">
+  <embedScene id="61784739" label="Grupo 1" startTime="0" endTime="1800">
+    <transform>
+      <location value="540.000000,960.000000,0.000000" />
+      <pivot value="0.000000,34.225525" />
+    </transform>
+    <scene title="" width="1080" height="1920" exportWidth="1080" exportHeight="1920" bgcolor="#00000000" totalTime="1800" fps="30" retime="off">
+      <text id="1301" label="3" startTime="0" endTime="1800" fillType="color" size="18" font="googlefonts?name=Cal Sans&amp;weight=400" wrapWidth="900" align="center" textMetrics="pixel">
+        <transform>
+          <location>
+            <kf t="0" v="540,920,0" />
+            <kf t="1.550000" v="540,920,0" />
+            <kf t="1.800000" v="540,896,0" e="cubicBezier 0.55 0.0 1.0 0.45" />
+          </location>
+          <scale>
+            <kf t="0" v="0.000000,0.000000" />
+            <kf t="0.650000" v="2.200000,2.200000" e="elastic 0.34299517 1.0 0.23295456 0.7276137" />
+            <kf t="1.550000" v="2.200000,2.200000" />
+            <kf t="1.800000" v="1.850000,1.850000" e="cubicBezier 0.55 0.0 1.0 0.45" />
+          </scale>
+          <opacity>
+            <kf t="0" v="0" />
+            <kf t="0.150000" v="1" />
+            <kf t="1.550000" v="1" />
+            <kf t="1.800000" v="0" />
+          </opacity>
+        </transform>
+        <fillColor value="#FF5045DE" />
+        <effect id="absent.countupdown" locallyApplied="true">
+          <property name="add" type="float">
+            <kf t="0" v="7" />
+            <kf t="0.700000" v="0" e="cubicBezier 0.13257575 0.65 0.061868686 1.0" />
+          </property>
+        </effect>
+        <effect id="absent.gaussianblur" locallyApplied="true">
+          <property name="strength" type="float">
+            <kf t="0" v="0.625" />
+            <kf t="0.350000" v="0" />
+            <kf t="1.550000" v="0" />
+            <kf t="1.800000" v="0.625" />
+          </property>
+        </effect>
+        <content>3</content>
+      </text>
+      <text id="1302" label="vagas restantes" startTime="250" endTime="1800" fillType="color" size="18" font="googlefonts?name=Plus Jakarta Sans&amp;weight=500" wrapWidth="900" align="center" textMetrics="pixel">
+        <transform>
+          <location>
+            <kf t="0" v="540,1080,0" />
+            <kf t="0.400000" v="540,1040,0" e="cubicBezier 0.13257575 0.65 0.061868686 1.0" />
+            <kf t="1.300000" v="540,1040,0" />
+            <kf t="1.550000" v="540,1016,0" e="cubicBezier 0.55 0.0 1.0 0.45" />
+          </location>
+          <scale>
+            <kf t="0" v="1.300000,1.300000" />
+            <kf t="1.300000" v="1.300000,1.300000" />
+            <kf t="1.550000" v="1.140000,1.140000" e="cubicBezier 0.55 0.0 1.0 0.45" />
+          </scale>
+          <opacity>
+            <kf t="0" v="0" />
+            <kf t="0.150000" v="1" />
+            <kf t="1.300000" v="1" />
+            <kf t="1.550000" v="0" />
+          </opacity>
+        </transform>
+        <fillColor value="#FFFFFFFF" />
+        <effect id="absent.texttransform" locallyApplied="true">
+          <property name="version" type="float" value="1" />
+          <property name="start" type="float">
+            <kf t="0" v="0" />
+            <kf t="0.450000" v="1" />
+          </property>
+          <property name="anchorTo" type="float" value="1" />
+          <property name="scaleBy" type="float" value="-1" />
+          <property name="alpha" type="float" value="-1" />
+          <property name="easeIn" type="float" value="1" />
+          <property name="easeOut" type="float" value="-1" />
+          <property name="overlap" type="float" value="10" />
+          <property name="style" type="float" value="1" />
+        </effect>
+        <content>vagas restantes</content>
+      </text>
+      <text id="1303" label="antes que acabe" startTime="450" endTime="1800" fillType="color" size="18" font="googlefonts?name=Plus Jakarta Sans&amp;weight=500" wrapWidth="900" align="center" textMetrics="pixel">
+        <transform>
+          <location>
+            <kf t="0" v="540,1150,0" />
+            <kf t="0.400000" v="540,1110,0" e="cubicBezier 0.13257575 0.65 0.061868686 1.0" />
+            <kf t="1.100000" v="540,1110,0" />
+            <kf t="1.350000" v="540,1086,0" e="cubicBezier 0.55 0.0 1.0 0.45" />
+          </location>
+          <scale>
+            <kf t="0" v="1.000000,1.000000" />
+            <kf t="1.100000" v="1.000000,1.000000" />
+            <kf t="1.350000" v="0.880000,0.880000" e="cubicBezier 0.55 0.0 1.0 0.45" />
+          </scale>
+          <opacity>
+            <kf t="0" v="0" />
+            <kf t="0.150000" v="1" />
+            <kf t="1.100000" v="1" />
+            <kf t="1.350000" v="0" />
+          </opacity>
+        </transform>
+        <fillColor value="#FFA2A0B8" />
+        <effect id="absent.texttransform" locallyApplied="true">
+          <property name="version" type="float" value="1" />
+          <property name="start" type="float">
+            <kf t="0" v="0" />
+            <kf t="0.450000" v="1" />
+          </property>
+          <property name="anchorTo" type="float" value="1" />
+          <property name="scaleBy" type="float" value="-1" />
+          <property name="alpha" type="float" value="-1" />
+          <property name="easeIn" type="float" value="1" />
+          <property name="easeOut" type="float" value="-1" />
+          <property name="overlap" type="float" value="10" />
+          <property name="style" type="float" value="1" />
+        </effect>
+        <content>antes que acabe</content>
+      </text>
+    </scene>
+  </embedScene>
+</scene>

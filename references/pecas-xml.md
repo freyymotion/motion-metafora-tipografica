@@ -58,7 +58,7 @@ usuário. No lote das peças 20 a 23 ele reenviou o CTA botão
 idêntico ao da peça 19, que não virou peça nova, e os outros
 três fechamentos rascunhados não foram feitos.
 As fichas 02 a 23 guardam o caminho do export
-original em `/mnt/data/` e a análise completa. Ao montar XML a
+original em `references/pecas/` e a análise completa. Ao montar XML a
 partir de uma peça, partir do export original dela, não da ficha.
 
 ---
@@ -151,7 +151,7 @@ Arquivo: `01-marketing-start.xml`, cópia fiel do export recebido.
 
 # 02 Estratégias que funcionam
 
-Export original: `/mnt/data/file8056397497027967796.xml`
+Export original: `references/pecas/peca-02.xml`
 Canvas 1080x1920, 30fps, fundo preto, duração 2332ms.
 
 ## Ficha
@@ -191,7 +191,7 @@ Canvas 1080x1920, 30fps, fundo preto, duração 2332ms.
 
 # 03 CTA formulário e reunião
 
-Export original: `/mnt/data/file8449658429544801856.xml`
+Export original: `references/pecas/peca-03.xml`
 Canvas 1080x1920, 30fps, fundo preto, duração 2133ms.
 
 ## Ficha
@@ -231,7 +231,7 @@ Canvas 1080x1920, 30fps, fundo preto, duração 2133ms.
 
 # 04 Logo com benefício, encolhe até ponto
 
-Export original: `/mnt/data/file678479531834180644.xml`
+Export original: `references/pecas/peca-04.xml`
 Canvas 1080x1920, 30fps, fundo preto, duração 899ms.
 
 ## Ficha
@@ -269,7 +269,7 @@ Canvas 1080x1920, 30fps, fundo preto, duração 899ms.
 
 # 05 Categorias de público em pilha
 
-Export original: `/mnt/data/file7405981932484181528.xml`
+Export original: `references/pecas/peca-05.xml`
 Canvas 1080x1920, 30fps, fundo preto, duração 3132ms.
 
 ## Ficha
@@ -311,7 +311,7 @@ Canvas 1080x1920, 30fps, fundo preto, duração 3132ms.
 
 # 06 Apresentamos em vetor
 
-Export original: `/mnt/data/file7181849387667539730.xml`
+Export original: `references/pecas/peca-06.xml`
 Canvas 1080x1920, 30fps, fundo preto, duração 665ms.
 
 ## Ficha
@@ -350,7 +350,7 @@ Canvas 1080x1920, 30fps, fundo preto, duração 665ms.
 
 # 07 Benefício com logo e sublinhado desenhando
 
-Export original: `/mnt/data/file7461194127126024017.xml`
+Export original: `references/pecas/peca-07.xml`
 Canvas 1080x1920, 30fps, fundo preto, duração 2799ms.
 
 ## Ficha
@@ -396,7 +396,7 @@ Canvas 1080x1920, 30fps, fundo preto, duração 2799ms.
 
 # 08 Espera com pills de exemplo orbitando
 
-Export original: `/mnt/data/file2559470903055897169.xml`
+Export original: `references/pecas/peca-08.xml`
 Canvas 1080x1920, 30fps, fundo preto, duração 2000ms.
 
 ## Ficha
@@ -441,7 +441,7 @@ Canvas 1080x1920, 30fps, fundo preto, duração 2000ms.
 
 # 09 Dor em fundo branco com rabisco
 
-Export original: `/mnt/data/file7426413268782431454.xml`
+Export original: `references/pecas/peca-09.xml`
 Canvas 1080x1920, 30fps, fundo branco, duração 1499ms.
 
 ## Ficha
@@ -484,7 +484,7 @@ Canvas 1080x1920, 30fps, fundo branco, duração 1499ms.
 
 # Peça 10: Desempenho com gráfico e contador
 
-Export original: `/mnt/data/file6989767074756300373.xml`
+Export original: `references/pecas/peca-10.xml`
 Canvas 1080x1920, 30fps, fundo preto, duração total 1399ms.
 Chegou depois das 9 primeiras, por limite de envio.
 
@@ -547,7 +547,7 @@ Energia 5, é impacto rápido, não é cena de leitura.
 
 # Peça 11: Oportunidades partida
 
-Export original: `/mnt/data/file8610200213448043929.xml`
+Export original: `references/pecas/peca-11.xml`
 Canvas 1080x1920, 30fps, fundo preto, duração 899ms.
 
 ## O que é
@@ -578,7 +578,7 @@ Saída deslizando pra esquerda com fade e blur de volta.
 
 # Peça 12: Por causa de.. em vetor
 
-Export original: `/mnt/data/file3417938194123308794.xml`
+Export original: `references/pecas/peca-12.xml`
 Canvas 1080x1920, 30fps, fundo preto, duração 532ms.
 
 ## O que é
@@ -605,7 +605,7 @@ com blur direcional vertical forte (`absent.directionalblur`,
 
 # Peça 13: Hospedagem lenta
 
-Export original: `/mnt/data/file1160614782212340161.xml`
+Export original: `references/pecas/peca-13.xml`
 Canvas 1080x1920, 30fps, fundo preto, duração 1232ms.
 
 ## O que é
@@ -636,7 +636,7 @@ até ~0, sugando a peça pra dentro.
 
 # Peça 14: Servidores equipados com logo
 
-Export original: `/mnt/data/file5693553684032720748.xml`
+Export original: `references/pecas/peca-14.xml`
 Canvas 1080x1920, 30fps, fundo preto, duração 1099ms.
 
 ## O que é
@@ -665,7 +665,7 @@ vertical sobe forte e opacidade cai até sumir.
 
 # Peça 15: Rede de até 10 GB
 
-Export original: `/mnt/data/file6747962706183000891.xml`
+Export original: `references/pecas/peca-15.xml`
 Canvas 1080x1920, 30fps, fundo preto, duração 1532ms.
 
 ## O que é
@@ -693,7 +693,7 @@ fecha.
 
 # Peça 16: Velocidade e Resposta
 
-Export original: `/mnt/data/file5527740825415640256.xml`
+Export original: `references/pecas/peca-16.xml`
 Canvas 1080x1920, 30fps, fundo preto, duração 3100ms.
 
 ## O que é
@@ -728,7 +728,7 @@ conjunto descendo pra fora da tela com motion blur de câmera.
 
 # Peça 17: E quando a demanda aumenta..
 
-Export original: `/mnt/data/file7993865449759497761.xml`
+Export original: `references/pecas/peca-17.xml`
 Canvas 1080x1920, 30fps, fundo preto, duração 1132ms.
 
 ## O que é
@@ -755,7 +755,7 @@ centro, igual assinatura das peças 04 e 06.
 
 # Peça 18: Estrutura acompanha, Upgrade
 
-Export original: `/mnt/data/file1944731655765834839.xml`
+Export original: `references/pecas/peca-18.xml`
 Canvas 1080x1920, 30fps, fundo preto, duração 1399ms.
 
 ## O que é
@@ -784,7 +784,7 @@ bloco inteiro, texto sobe e some.
 
 # Peça 19: CTA botão, versão final do usuário
 
-Export original: `/mnt/data/file8970231592415893647.xml`
+Export original: `references/pecas/peca-19.xml`
 Canvas 1080x1920, 30fps, fundo preto, duração 3532ms.
 Nasceu do rascunho `rascunho-cta1-botao.xml` reeditado pelo
 usuário no AbsentMotion. Vale esta versão, não o rascunho.
@@ -825,7 +825,7 @@ rascunho da IA, acabamento do usuário.
 
 # Peça 20: CTA palavra-chave, versão final do usuário
 
-Export original: `/mnt/data/file814031054389704292.xml`
+Export original: `references/pecas/peca-20.xml`
 Canvas 1080x1920, 30fps, fundo preto, duração 2000ms.
 Nasceu do rascunho `rascunho-cta2-palavra-chave.xml` reeditado
 pelo usuário no AbsentMotion. Vale esta versão, não o rascunho.
@@ -861,7 +861,7 @@ dentro, entrando por texttransform overlap 10.
 
 # Peça 21: CTA urgência, versão do usuário
 
-Export original: `/mnt/data/file1543672746512524256.xml`
+Export original: `references/pecas/peca-21.xml`
 Canvas 1080x1920, 30fps, fundo preto, duração 1800ms.
 Nasceu do rascunho `rascunho-cta3-urgencia.xml` exportado pelo
 usuário no AbsentMotion. Vale esta versão, não o rascunho.
@@ -895,7 +895,7 @@ embaixo entrando por texttransform overlap 10.
 
 # Peça 22: CTA lateral, versão final do usuário
 
-Export original: `/mnt/data/file3454448004374929254.xml`
+Export original: `references/pecas/peca-22.xml`
 Canvas 1080x1920, 30fps, fundo preto, duração 4765ms.
 Nasceu do rascunho `rascunho-cta4-lateral.xml` reeditado pelo
 usuário no AbsentMotion. Vale esta versão, não o rascunho.
@@ -929,7 +929,7 @@ Na saída cada frase volta pro seu lado.
 
 # Peça 23: Fechamento assinatura, versão final do usuário
 
-Export original: `/mnt/data/file2052812054809548141.xml`
+Export original: `references/pecas/peca-23.xml`
 Canvas 1080x1920, 30fps, fundo preto, duração 4632ms.
 Nasceu do rascunho `rascunho-fech1-assinatura-hold.xml`
 reeditado pelo usuário no AbsentMotion. Vale esta versão, não

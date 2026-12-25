@@ -1,0 +1,97 @@
+<?xml version='1.0' encoding='UTF-8' ?>
+<scene title="Rascunho fechamento assinatura" width="1080" height="1920" exportWidth="1080" exportHeight="1920" precompose="dynamicResolution" bgcolor="#ff000000" totalTime="4632" fps="30" depthOrder="true" amver="1002592" ffver="106" am="app.absentmotion" amplatform="android" retime="freeze" retimeAdaptFPS="false" modifiedTime="1798218568580">
+  <embedScene id="61784744" label="Grupo 2" startTime="0" endTime="4632">
+    <transform>
+      <location value="540.000000,960.000000,0.000000" />
+      <pivot value="0.000000,-77.976990" />
+      <opacity>
+        <kf t="0.525259" v="1.000000" />
+        <kf t="0.993092" v="0.000000" />
+      </opacity>
+    </transform>
+    <scene title="" width="1080" height="1920" exportWidth="1080" exportHeight="1920" bgcolor="#00000000" totalTime="4632" fps="30" retime="off">
+      <embedScene id="61784742" label="Grupo 1" startTime="0" endTime="4632">
+        <transform>
+          <location value="540.000000,814.225403,0.000000" />
+          <pivot value="0.000000,-110.000000" />
+          <scale value="0.883783,0.883783" />
+        </transform>
+        <scene title="" width="1080" height="1920" exportWidth="1080" exportHeight="1920" bgcolor="#00000000" totalTime="4632" fps="30" retime="off">
+          <shape id="61784743" label="Círculo 1" startTime="0" endTime="4632" fillType="color" mediaFillMode="fill" s=".circle" parent="211">
+            <transform>
+              <location value="-0.282990,6.369202,0.000000" />
+              <scale value="0.885044,0.885044" />
+              <rotation value="0.000000" />
+            </transform>
+            <fillColor value="#ff3e63dd" />
+            <property name="size" type="vec2" value="100.000000,100.000000" />
+          </shape>
+          <text id="211" label="LOGO" startTime="0" endTime="4632" fillType="color" size="18" font="googlefonts?name=Cal Sans&amp;weight=400" wrapWidth="900" align="center" textMetrics="pixel">
+            <transform>
+              <location value="540,850,0" />
+              <scale>
+                <kf t="0.000000" v="0.000001,0.000001" />
+                <kf t="0.194301" v="2.000000,2.000000" e="elastic 0.34299517 1.0 0.23295456 0.7276137" />
+                <kf t="0.518135" v="2.000000,2.000000" />
+              </scale>
+              <rotation>
+                <kf t="0.000000" v="-6" />
+                <kf t="0.194301" v="0" e="elastic 0.34299517 1.0 0.23295456 0.7276137" />
+                <kf t="0.518135" v="0" />
+              </rotation>
+            </transform>
+            <fillColor value="#FFFFFFFF" />
+            <content>LOGO</content>
+          </text>
+        </scene>
+      </embedScene>
+      <text id="212" label="Seu slogan aqui" startTime="0" endTime="4632" fillType="color" size="18" font="googlefonts?name=Plus Jakarta Sans&amp;weight=500" wrapWidth="900" align="center" textMetrics="pixel">
+        <transform>
+          <location>
+            <kf t="0.108808" v="540,1060,0" />
+            <kf t="0.300518" v="540,1030,0" e="cubicBezier 0.13257575 0.65 0.061868686 1.0" />
+            <kf t="0.518135" v="540,1030,0" />
+          </location>
+          <scale value="1.150000,1.150000" />
+        </transform>
+        <fillColor value="#FFA2A0B8" />
+        <effect id="absent.texttransform" locallyApplied="true">
+          <property name="version" type="float" value="1" />
+          <property name="start" type="float">
+            <kf t="0.108808" v="0" />
+            <kf t="0.300518" v="1" />
+            <kf t="0.518135" v="1" />
+          </property>
+          <property name="anchorTo" type="float" value="1" />
+          <property name="scaleBy" type="float" value="-1" />
+          <property name="alpha" type="float" value="-1" />
+          <property name="easeIn" type="float" value="1" />
+          <property name="easeOut" type="float" value="-1" />
+          <property name="overlap" type="float" value="10" />
+          <property name="style" type="float" value="1" />
+        </effect>
+        <content>Seu slogan aqui</content>
+      </text>
+      <shape id="213" label="sublinhado slogan" startTime="0" endTime="4632" fillType="none">
+        <transform>
+          <location value="540,1095,0" />
+        </transform>
+        <fillColor value="#FF5045DE" />
+        <effect id="absent.drawingprogress" locallyApplied="true">
+          <property name="start" type="float" value="0" />
+          <property name="end" type="float">
+            <kf t="0.233161" v="0" />
+            <kf t="0.362694" v="1" e="cubicBezier 0.22826087 0.41931817 0.048309177 0.89318186" />
+            <kf t="0.518135" v="1" />
+          </property>
+          <property name="style" type="float" value="1" />
+        </effect>
+        <path-stroke direction="centered" end-size="1.5">
+          <color value="#FF5045DE" />
+          <size value="10" />
+        </path-stroke>
+        <path d="M -180 0C -80 -10, 80 -10, 180 0L -180 0" />
+      </shape>
+    </scene>
+  </embedScene>
+</scene>

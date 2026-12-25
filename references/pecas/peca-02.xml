@@ -1,0 +1,209 @@
+<?xml version='1.0' encoding='UTF-8' ?>
+<scene title="Novo projeto 15" width="1080" height="1920" exportWidth="1080" exportHeight="1920" precompose="dynamicResolution" bgcolor="#ff000000" totalTime="2000" fps="30" depthOrder="true" amver="1002592" ffver="106" am="app.absentmotion" amplatform="android" retime="freeze" retimeAdaptFPS="false" modifiedTime="1798210528851">
+  <embedScene id="83070226" label="Agrupar e máscara 5" startTime="0" endTime="2000" fillType="intrinsic" outTime="2000">
+    <transform>
+      <location value="539.241821,959.241821,0.000000" />
+      <scale value="2.010937,2.010937" />
+      <opacity>
+        <kf t="0.933500" v="1.000000" />
+        <kf t="1.000000" v="0.000000" />
+        <kf t="0.100000" v="1.000000" />
+        <kf t="0.000000" v="0.000000" />
+      </opacity>
+    </transform>
+    <fillColor value="#FF000000" />
+    <effect id="absent.gaussianblur" locallyApplied="true">
+      <property name="strength" type="float">
+        <kf t="0.883500" v="0.000000" />
+        <kf t="1.000000" v="0.730000" e="cubicBezier 0.6363636 0.0 0.79671717 0.26842105" />
+        <kf t="0.217000" v="0.000000" e="cubicBezier 0.16035354 0.46842104 0.09974747 1.0" />
+        <kf t="0.000000" v="0.685000" />
+      </property>
+    </effect>
+    <scene title="" width="722" height="1282" exportWidth="1920" exportHeight="1080" bgcolor="#00000000" totalTime="2000" fps="30" modifiedTime="0" amver="850" ffver="107" am="com.alightcreative.motion/6.2.47" amplatform="ios" precompose="dynamicResolution" retime="off">
+      <text id="83070228" label="Enquanto você espera por" parent="83070242" startTime="0" endTime="1999" fillType="color" size="18.000000" font="imported?name=PlusJakartaSans-Medium.ttf" wrapWidth="874" align="center" textMetrics="pixel">
+        <transform>
+          <location value="-2.602875,-31.174072,0.000000" />
+          <scale>
+            <kf t="0.567284" v="0.520505,0.520505" e="cubicBezier 0.0 1.0 0.16919191 1.0" />
+            <kf t="0.000000" v="0.008628,0.008628" />
+          </scale>
+          <rotation>
+            <kf t="0.567284" v="0.000000" e="cubicBezier 0.03787879 0.69736844 0.09090909 1.0" />
+            <kf t="-0.002175" v="-45.000000" />
+          </rotation>
+        </transform>
+        <effect id="absent.texttransform" locallyApplied="true">
+          <property name="version" type="float" value="1.000000" />
+          <property name="start" type="float">
+            <kf t="-0.009613" v="0.000000" />
+            <kf t="0.581110" v="1.000000" />
+          </property>
+          <property name="unit" type="float" value="1.000000" />
+          <property name="anchorTo" type="float" value="1.000000" />
+          <property name="alpha" type="float" value="-1.000000" />
+          <property name="style" type="float" value="1.000000" />
+        </effect>
+        <content>Enquanto você espera por</content>
+      </text>
+      <text id="83070229" label="Datas especiais " parent="83070242" startTime="934" endTime="1999" fillType="color" size="18.000000" font="imported?name=CalSans-Regular.ttf" wrapWidth="527" align="center" textMetrics="pixel">
+        <transform>
+          <location>
+            <kf t="0.969953" v="-3.092590,12.896973,0.000000" e="local elastic 0.25820708 1.0 0.46289474 0.7320175" />
+            <kf t="0.000000" v="0.000000,-46.905777,0.000000" />
+          </location>
+          <scale value="1.216865,1.216865" />
+          <opacity>
+            <kf t="0.281690" v="1.000000" />
+            <kf t="0.000000" v="0.000000" />
+          </opacity>
+        </transform>
+        <fillColor value="#FFFFE498" />
+        <effect id="absent.gaussianblur" locallyApplied="true">
+          <property name="strength" type="float">
+            <kf t="0.000000" v="0.625000" />
+            <kf t="0.747478" v="0.000000" e="cubicBezier 0.1199495 0.6105263 0.071969695 1.0" />
+          </property>
+        </effect>
+        <content>Datas especiais </content>
+      </text>
+      <shape id="83070230" label="Círculo 1" parent="83070231" startTime="0" endTime="1966" fillType="none" s=".circle">
+        <transform>
+          <scale value="2.980000,2.980000" />
+          <rotation>
+            <kf t="1.017294" v="0.000000" e="cubicBezier 0.11742424 0.5710526 0.0 1.0" />
+            <kf t="0.000000" v="-95.487808" />
+          </rotation>
+        </transform>
+        <fillColor value="#FFB448CA" />
+      </shape>
+      <nullobj id="83070231" label="Nulo 2" parent="83070242" startTime="0" endTime="1999" fillType="none">
+        <transform>
+          <rotation>
+            <kf t="0.000000" v="0.000000" />
+            <kf t="0.983992" v="8.780488" />
+          </rotation>
+        </transform>
+      </nullobj>
+      <embedScene id="83070232" label="Grupo 1" parent="83070230" startTime="0" endTime="1999" fillType="intrinsic" outTime="1999">
+        <transform>
+          <location value="56.306641,32.194263,0.000000" />
+          <scale>
+            <kf t="0.333667" v="0.460942,0.460942" e="cubicBezier 0.17676768 0.2868421 0.09469697 1.0" />
+            <kf t="0.000000" v="0.000001,0.000000" />
+          </scale>
+        </transform>
+        <fillColor value="#FF000000" />
+        <effect id="absent.parenthelper" locallyApplied="true">
+          <property name="scaleMode" type="float" value="1.000000" />
+          <property name="rotateMode" type="float" value="1.000000" />
+        </effect>
+        <scene title="" width="722" height="1282" exportWidth="1920" exportHeight="1080" bgcolor="#00000000" totalTime="1999" fps="30" modifiedTime="0" amver="850" ffver="107" am="com.alightcreative.motion/6.2.47" amplatform="ios" precompose="dynamicResolution" retime="off">
+          <shape id="83070233" label="Retângulo arredondado 1" startTime="0" endTime="1999" fillType="color" s=".roundrect">
+            <transform>
+              <location value="360.000000,640.000000,0.000000" />
+            </transform>
+            <property name="cornerRadius" type="float" value="152.000000" />
+            <property name="size" type="vec2" value="279.744751,94.553223" />
+          </shape>
+          <text id="83070234" label="Ano novo" startTime="0" endTime="1966" fillType="color" size="18.000000" font="imported?name=CalSans-Regular.ttf" wrapWidth="439" align="center" textMetrics="pixel">
+            <transform>
+              <location value="366.353149,665.549927,0.000000" />
+              <scale value="1.642369,1.642369" />
+            </transform>
+            <fillColor value="#FF192720" />
+            <content>Ano novo</content>
+          </text>
+        </scene>
+      </embedScene>
+      <embedScene id="83070235" label="Grupo 1 Copy" parent="83070230" startTime="0" endTime="1999" fillType="intrinsic" outTime="1999">
+        <transform>
+          <location value="-63.037468,-37.473381,0.000000" />
+          <scale>
+            <kf t="0.583792" v="0.460942,0.460942" e="cubicBezier 0.17297979 0.23684211 0.013888889 1.0" />
+            <kf t="0.083542" v="0.000003,0.000001" />
+          </scale>
+        </transform>
+        <fillColor value="#FF000000" />
+        <effect id="absent.parenthelper" locallyApplied="true">
+          <property name="scaleMode" type="float" value="1.000000" />
+          <property name="rotateMode" type="float" value="1.000000" />
+        </effect>
+        <scene title="" width="722" height="1282" exportWidth="1920" exportHeight="1080" bgcolor="#00000000" totalTime="1999" fps="30" modifiedTime="0" amver="850" ffver="107" am="com.alightcreative.motion/6.2.47" amplatform="ios" precompose="dynamicResolution" retime="off">
+          <shape id="83070236" label="Retângulo arredondado 1" startTime="0" endTime="1999" fillType="color" s=".roundrect">
+            <transform>
+              <location value="360.000000,640.000000,0.000000" />
+            </transform>
+            <fillColor value="#FFD71616" />
+            <property name="cornerRadius" type="float" value="152.000000" />
+            <property name="size" type="vec2" value="154.000000,94.553223" />
+          </shape>
+          <text id="83070237" label="Natal " startTime="0" endTime="1966" fillType="color" size="18.000000" font="imported?name=CalSans-Regular.ttf" wrapWidth="178" align="center" textMetrics="pixel">
+            <transform>
+              <location value="364.731598,664.445313,0.000000" />
+              <scale value="1.415462,1.415462" />
+            </transform>
+            <content>Natal </content>
+          </text>
+        </scene>
+      </embedScene>
+      <embedScene id="83070238" label="Grupo 1 Copy 2" parent="83070230" startTime="0" endTime="1999" fillType="intrinsic" outTime="1999">
+        <transform>
+          <location value="68.217842,-42.061283,0.000000" />
+          <scale>
+            <kf t="0.633817" v="0.370631,0.370631" e="cubicBezier 0.17929292 0.3105263 0.065656565 1.0" />
+            <kf t="0.183592" v="0.000002,0.000000" />
+          </scale>
+        </transform>
+        <fillColor value="#FF000000" />
+        <effect id="absent.parenthelper" locallyApplied="true">
+          <property name="scaleMode" type="float" value="1.000000" />
+          <property name="rotateMode" type="float" value="1.000000" />
+        </effect>
+        <scene title="" width="722" height="1282" exportWidth="1920" exportHeight="1080" bgcolor="#00000000" totalTime="1999" fps="30" modifiedTime="0" amver="850" ffver="107" am="com.alightcreative.motion/6.2.47" amplatform="ios" precompose="dynamicResolution" retime="off">
+          <shape id="83070239" label="Retângulo arredondado 1" startTime="0" endTime="1999" fillType="color" s=".roundrect">
+            <transform>
+              <location value="360.000000,640.000000,0.000000" />
+            </transform>
+            <fillColor value="#FFFF9D00" />
+            <property name="cornerRadius" type="float" value="152.000000" />
+            <property name="size" type="vec2" value="228.000000,94.553223" />
+          </shape>
+          <text id="83070240" label="Halloween" startTime="0" endTime="1966" fillType="color" size="18.000000" font="imported?name=CalSans-Regular.ttf" wrapWidth="390" align="center" textMetrics="pixel">
+            <transform>
+              <location value="365.360901,660.595947,0.000000" />
+              <scale value="1.415462,1.415462" />
+            </transform>
+            <fillColor value="#FF192720" />
+            <content>Halloween</content>
+          </text>
+        </scene>
+      </embedScene>
+      <shape id="83070241" label="Retângulo 2" parent="83070242" startTime="0" endTime="1999" fillType="gradient" s=".rect">
+        <transform>
+          <location value="0.000000,-38.933838,0.000000" />
+          <scale value="3.600000,6.400000" />
+        </transform>
+        <fillColor value="#FFB7FC63" />
+        <gradient type="radial" startColor="#00000000" endColor="#FF000000" start="0.510638,0.472340" end="0.892829,1.225532" />
+        <property name="size" type="vec2" value="113.000000,112.000000" />
+      </shape>
+      <nullobj id="83070242" label="Nulo 1" parent="83070243" startTime="0" endTime="1999" fillType="none">
+        <transform>
+          <location>
+            <kf t="1.000500" v="0.000000,0.000000,0.000000" e="cubicBezier 0.09974747 0.72105265 0.078282826 1.0" />
+            <kf t="-0.002176" v="-0.000031,303.166626,0.000000" />
+          </location>
+        </transform>
+      </nullobj>
+      <nullobj id="83070243" label="Nulo 3" startTime="1168" endTime="2000" fillType="none">
+        <transform>
+          <location>
+            <kf t="-0.001202" v="360.000000,640.000000,0.000000" />
+            <kf t="1.000000" v="360.000000,528.335938,0.000000" e="cubicBezier 0.87752527 0.0 0.8333333 0.3736842" />
+          </location>
+        </transform>
+      </nullobj>
+    </scene>
+  </embedScene>
+</scene>

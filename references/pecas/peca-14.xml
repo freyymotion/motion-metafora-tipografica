@@ -1,0 +1,182 @@
+<?xml version='1.0' encoding='UTF-8' ?>
+<scene title="Novo projeto 13" width="1080" height="1920" exportWidth="1080" exportHeight="1920" precompose="dynamicResolution" bgcolor="#ff000000" totalTime="1099" fps="30" depthOrder="true" amver="1002592" ffver="106" am="app.absentmotion" amplatform="android" retime="freeze" retimeAdaptFPS="false" modifiedTime="1798215206165">
+  <media uri="file:/data/user/0/app.absentmotion/files/media/p1798211139598/1000269076.png" filename="1000269076.png" title="1000269076.png" type="image/png" size="9048" orientation="0" infoUpdated="1798214518262" width="72" height="72" />
+  <embedScene id="84065631" label="Agrupar e máscara 15" startTime="0" endTime="1099" fillType="intrinsic" outTime="1066">
+    <transform>
+      <location value="540.000000,960.000000,0.000000" />
+      <opacity>
+        <kf t="0.594747" v="1.000000" />
+        <kf t="1.000938" v="0.000000" e="cubicBezier 0.7475846 0.0 0.7789855 0.5829545" />
+      </opacity>
+      <scale value="1.000000,1.000000" />
+      <rotation value="0.000000" />
+    </transform>
+    <fillColor value="#FF000000" />
+    <effect id="absent.directionalblur" locallyApplied="true">
+      <property name="blurLength" type="float">
+        <kf t="0.500938" v="0.000000" />
+        <kf t="1.000938" v="158.399994" e="cubicBezier 0.8562802 0.0 0.839372 0.225" />
+      </property>
+      <property name="angle" type="float" value="90.000000" />
+      <property name="spread" type="float" value="1.000000" />
+    </effect>
+    <scene title="" width="1442" height="2562" exportWidth="1920" exportHeight="1080" bgcolor="#00000000" totalTime="1066" fps="30" modifiedTime="0" amver="864" ffver="107" am="com.alightcreative.motion/6.2.57" amplatform="ios" precompose="dynamicResolution" retime="off">
+      <embedScene id="84065632" label="Grupo 2" parent="84065640" startTime="0" endTime="1066" fillType="intrinsic" outTime="1066">
+        <transform>
+          <location>
+            <kf t="0.500938" v="-17.661682,-31.943604,0.000000" />
+            <kf t="1.000938" v="3.580566,354.556335,0.000000" e="cubicBezier 0.8031401 0.0 0.84178746 0.2284091" />
+          </location>
+          <pivot value="0.000000,-81.676636" />
+          <scale value="1.047611,1.047611" />
+          <opacity value="0.257143" />
+        </transform>
+        <fillColor value="#FF000000" />
+        <scene title="" width="1442" height="2562" exportWidth="1920" exportHeight="1080" bgcolor="#00000000" totalTime="1066" fps="30" modifiedTime="0" amver="864" ffver="107" am="com.alightcreative.motion/6.2.57" amplatform="ios" precompose="dynamicResolution" retime="off">
+          <text id="84065633" label="Servidores" startTime="0" endTime="1066" fillType="color" size="64.000000" font="googlefonts?name=Cal Sans&amp;weight=400" wrapWidth="1280" align="center" textMetrics="pixel">
+            <transform>
+              <location value="754.500000,1147.000000,0.000000" />
+              <scale>
+                <kf t="0.000000" v="0.000001,0.000000" />
+                <kf t="0.665184" v="1.000000,1.000000" e="elastic 0.38647342 1.0 0.0 0.1561364" />
+              </scale>
+            </transform>
+            <fillColor value="#FF5045DE" />
+            <content>Servidores</content>
+          </text>
+          <text id="84065634" label="equipados" startTime="0" endTime="1066" fillType="color" size="64.000000" font="googlefonts?name=Cal Sans&amp;weight=400" wrapWidth="1280" align="center" textMetrics="pixel">
+            <transform>
+              <location>
+                <kf t="0.281426" v="747.527222,1259.500000,0.000000" />
+                <kf t="0.969981" v="754.500000,1524.500000,0.000000" e="cubicBezier 0.8731884 0.0 0.9094203 0.2284091" />
+              </location>
+              <scale>
+                <kf t="0.969981" v="1.050000,1.050000" e="elastic 0.43961355 1.0 0.1848864 0.26829553" />
+                <kf t="0.049947" v="0.000001,0.000000" />
+              </scale>
+            </transform>
+            <fillColor value="#FF5045DE" />
+            <content>equipados</content>
+          </text>
+        </scene>
+      </embedScene>
+      <shape id="84065635" label="Círculo 1" parent="84065640" startTime="0" endTime="1066" fillType="color" s=".circle">
+        <transform>
+          <location value="-1.000000,-1.000000,0.000000" />
+          <scale value="3.170000,3.170000" />
+        </transform>
+        <fillColor value="#FF141239" />
+      </shape>
+      <shape id="84065636" label="Círculo 1 Copy" parent="84065640" startTime="0" endTime="1066" fillType="none" s=".circle">
+        <transform>
+          <location value="-1.000000,-1.000000,0.000000" />
+          <scale value="3.170000,3.170000" />
+          <opacity value="0.459136" />
+        </transform>
+        <fillColor value="#FF5045DE" />
+        <effect id="absent.gaussianblur" locallyApplied="true">
+          <property name="strength" type="float" value="0.055000" />
+        </effect>
+        <path-stroke direction="centered" end-size="1.5">
+          <color value="#FF5045DE" />
+          <size value="6.000000" />
+        </path-stroke>
+      </shape>
+      <shape id="84065637" parent="84065640" startTime="0" endTime="1066" fillType="media" fillImage="file:/data/user/0/app.absentmotion/files/media/p1798211139598/1000269076.png" mediaFillMode="fill" s=".rect" label="logo">
+        <transform>
+          <location value="-1.000000,-21.500000,0.000000" />
+          <scale>
+            <kf t="0.969981" v="0.272222,0.272222" e="elastic 0.32729468 1.0 0.31306818 0.53" />
+            <kf t="0.000000" v="0.000001,0.000001" />
+          </scale>
+          <rotation>
+            <kf t="0.969981" v="0.000000" e="elastic 0.36352658 1.0 0.21693183 0.34306824" />
+            <kf t="0.000000" v="-24.230770" />
+          </rotation>
+        </transform>
+        <effect id="absent.solid" locallyApplied="true">
+          <property name="color" type="color" value="#FF5045DE" />
+          <property name="amount" type="float" value="1.000000" />
+          <property name="blend" type="float" value="0.000000" />
+        </effect>
+        <effect id="absent.smoothbevel" locallyApplied="false">
+          <property name="blur" type="float" value="6.000000" />
+          <property name="angle_d" type="float" value="135.000000" />
+          <property name="angle_s" type="float" value="135.000000" />
+          <property name="style" type="float" value="1.000000" />
+        </effect>
+        <property name="size" type="vec2" value="720.000000,720.000000" />
+      </shape>
+      <shape id="84065638" label="Círculo 2" startTime="0" endTime="1066" fillType="none" s=".circle">
+        <transform>
+          <location value="719.030945,1279.031006,0.000000" />
+          <scale>
+            <kf t="0.969981" v="5.610812,5.610812" e="cubicBezier 0.12198068 0.69204545 0.026570048 0.8636364" />
+            <kf t="0.000000" v="0.000005,0.000005" />
+          </scale>
+          <opacity value="0.163265" />
+        </transform>
+        <fillColor value="#FF98F195" />
+        <path-stroke direction="centered" end-size="1.5">
+          <color value="#FF5045DE" />
+          <size value="9.000000" />
+        </path-stroke>
+      </shape>
+      <shape id="84065639" label="Círculo 2 Copy" startTime="0" endTime="1066" fillType="none" s=".circle">
+        <transform>
+          <location value="719.030945,1279.031006,0.000000" />
+          <scale>
+            <kf t="1.000938" v="10.926064,10.926064" e="cubicBezier 0.15338165 0.76818186 0.15821256 1.0" />
+            <kf t="0.062852" v="0.000005,0.000005" />
+          </scale>
+          <opacity value="0.397959" />
+        </transform>
+        <fillColor value="#FF98F195" />
+        <path-stroke direction="centered" end-size="1.5">
+          <color value="#FF5045DE" />
+          <size value="9.000000" />
+        </path-stroke>
+      </shape>
+      <nullobj id="84065640" label="Nulo 1" parent="84065641" startTime="0" endTime="1066" fillType="none">
+        <transform>
+          <location>
+            <kf t="1.000938" v="0.000000,0.000000,0.000000" e="cubicBezier 0.08574879 0.8602273 0.16062802 1.0" />
+            <kf t="0.000000" v="0.000000,0.000000,-2500.000000" />
+          </location>
+        </transform>
+      </nullobj>
+      <nullobj id="84065641" label="Nulo 2" startTime="0" endTime="1066" fillType="none">
+        <transform>
+          <location>
+            <kf t="0.438086" v="720.000000,1280.000000,0.000000" />
+            <kf t="0.969981" v="716.500000,1695.500000,0.000000" e="cubicBezier 0.84661835 0.0 0.8442029 0.21136361" />
+          </location>
+          <scale>
+            <kf t="0.000000" v="1.000000,1.000000" />
+            <kf t="0.969981" v="0.960000,0.960000" />
+          </scale>
+        </transform>
+      </nullobj>
+      <text id="84065642" label="Com servidores equipados" parent="84065640" startTime="0" endTime="1066" fillType="color" size="18.000000" font="googlefonts?name=Montserrat&amp;weight=600" wrapWidth="524" align="center" textMetrics="pixel">
+        <transform>
+          <location value="0.047262,383.403564,0.000000" />
+          <scale value="0.878824,0.878824" />
+        </transform>
+        <effect id="absent.textspacing" locallyApplied="false">
+          <property name="linespacing" type="float" value="0.708000" />
+        </effect>
+        <effect id="absent.texttransform" locallyApplied="false">
+          <property name="version" type="float" value="1.000000" />
+          <property name="start" type="float">
+            <kf t="0.969981" v="1.000000" />
+            <kf t="0.000000" v="0.000000" />
+          </property>
+          <property name="unit" type="float" value="1.000000" />
+          <property name="alpha" type="float" value="-1.000000" />
+          <property name="style" type="float" value="1.000000" />
+        </effect>
+        <content>Com servidores equipados</content>
+      </text>
+    </scene>
+  </embedScene>
+</scene>

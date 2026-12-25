@@ -1,0 +1,119 @@
+<?xml version='1.0' encoding='UTF-8' ?>
+<scene title="Novo projeto 13" width="1080" height="1920" exportWidth="1080" exportHeight="1920" precompose="dynamicResolution" bgcolor="#ff000000" totalTime="1532" fps="30" depthOrder="true" amver="1002592" ffver="106" am="app.absentmotion" amplatform="android" retime="freeze" retimeAdaptFPS="false" modifiedTime="1798215253292">
+  <embedScene id="84065643" label="Agrupar e máscara 28" startTime="0" endTime="1532" fillType="intrinsic">
+    <transform>
+      <location value="540.000000,960.000000,0.000000" />
+      <scale value="1.000000,1.000000" />
+      <rotation value="0.000000" />
+    </transform>
+    <fillColor value="#FF000000" />
+    <scene title="" width="1442" height="2562" exportWidth="1920" exportHeight="1080" bgcolor="#00000000" totalTime="1565" fps="30" modifiedTime="0" amver="864" ffver="107" am="com.alightcreative.motion/6.2.57" amplatform="ios" precompose="dynamicResolution" retime="off">
+      <text id="84065644" label="Rede de até " parent="84065648" startTime="0" endTime="1565" fillType="color" size="21.000000" font="googlefonts?name=Cal Sans&amp;weight=400" wrapWidth="446" align="center" textMetrics="pixel">
+        <transform>
+          <location value="0.000000,-58.959229,0.000000" />
+          <scale value="1.201299,1.201299" />
+        </transform>
+        <content>Rede de até </content>
+      </text>
+      <text id="84065645" label="10 GB" parent="84065648" startTime="0" endTime="1565" fillType="color" size="55.000000" font="googlefonts?name=Cal Sans&amp;weight=400" wrapWidth="446" align="center" textMetrics="pixel">
+        <transform>
+          <location>
+            <kf t="0.979553" v="0.000000,110.107544,0.000000" e="cubicBezier 0.1147343 0.8125 0.08091787 1.0" />
+            <kf t="0.021086" v="0.000000,392.607544,0.000000" />
+          </location>
+          <scale value="1.973215,1.973215" />
+        </transform>
+        <fillColor value="#FF5045DE" />
+        <content>10 GB</content>
+      </text>
+      <shape id="84065646" label="Círculo 1" parent="84065648" startTime="0" endTime="1565" fillType="none" s=".circle">
+        <transform>
+          <location value="0.000000,76.000000,0.000000" />
+          <scale value="5.350000,5.350000" />
+        </transform>
+        <fillColor value="#FF5045DE" />
+        <effect id="absent.radialwipe" locallyApplied="true">
+          <property name="progress" type="float">
+            <kf t="1.000639" v="0.000000" e="cubicBezier 0.18478261 0.62386364 0.02173913 0.89431816" />
+            <kf t="0.000000" v="360.000000" />
+            <kf t="0.042173" v="360.000000" />
+          </property>
+          <property name="start" type="float">
+            <kf t="0.042173" v="0.000000" />
+            <kf t="0.988650" v="-452.000000" />
+          </property>
+          <property name="wedges" type="float" value="1.000000" />
+          <property name="symmetricFeather" type="bool" value="true" />
+        </effect>
+        <path-stroke direction="centered" end-size="1.5">
+          <color value="#FF5045DE" />
+          <size value="28.000000" />
+        </path-stroke>
+      </shape>
+      <shape id="84065647" label="Círculo 1 Copy" parent="84065648" startTime="0" endTime="1565" fillType="none" s=".circle">
+        <transform>
+          <location value="-6.881731,157.597595,0.000000" />
+          <scale value="10.620039,10.620039" />
+          <rotation value="-116.341461" />
+        </transform>
+        <fillColor value="#FF5045DE" />
+        <effect id="absent.radialwipe" locallyApplied="true">
+          <property name="progress" type="float">
+            <kf t="1.000639" v="0.000000" e="cubicBezier 0.18478261 0.62386364 0.02173913 0.89431816" />
+            <kf t="0.000000" v="360.000000" />
+            <kf t="0.042173" v="360.000000" />
+          </property>
+          <property name="start" type="float">
+            <kf t="0.042173" v="0.000000" />
+            <kf t="0.988650" v="-452.000000" />
+          </property>
+          <property name="wedges" type="float" value="1.000000" />
+          <property name="symmetricFeather" type="bool" value="true" />
+        </effect>
+        <effect id="absent.gaussianblur" locallyApplied="true">
+          <property name="strength" type="float" value="0.690000" />
+        </effect>
+        <path-stroke direction="centered" end-size="1.5">
+          <color value="#FF5045DE" />
+          <size value="28.000000" />
+        </path-stroke>
+      </shape>
+      <nullobj id="84065648" label="Nulo 2" parent="84065649" startTime="0" endTime="1565" fillType="none">
+        <transform>
+          <location>
+            <kf t="1.000639" v="-1.500000,-97.000000,0.000000" e="cubicBezier 0.107487924 0.86704546 0.10024154 0.98295456" />
+            <kf t="0.000000" v="0.000000,1420.500000,0.000000" />
+          </location>
+        </transform>
+      </nullobj>
+      <nullobj id="84065649" label="Nulo 3" startTime="0" endTime="1565" fillType="none">
+        <transform>
+          <location>
+            <kf t="1.000639" v="720.000000,1280.000000,0.000000" />
+            <kf t="0.000000" v="720.000000,1375.500000,0.000000" />
+          </location>
+          <scale>
+            <kf t="0.660064" v="1.000000,1.000000" />
+            <kf t="1.000639" v="0.000010,0.000010" e="cubicBezier 0.8586957 0.0 0.8297102 0.08863637" />
+          </scale>
+        </transform>
+      </nullobj>
+      <camera type="perspective" id="84065650" label="Câmera 2" startTime="0" endTime="1565" fillType="none">
+        <transform>
+          <location value="720.000000,1280.000000,-2217.025391" />
+        </transform>
+        <effect id="absent.motionblur" locallyApplied="true" />
+        <fov value="60.000000" />
+        <focus-blur enabled="false">
+          <strength value="0.500000" />
+          <depth-of-field value="221.702545" />
+          <distance value="2217.025391" />
+        </focus-blur>
+        <fog enabled="false">
+          <near-z value="2217.025391" />
+          <far-z value="4434.050781" />
+        </fog>
+      </camera>
+    </scene>
+  </embedScene>
+</scene>

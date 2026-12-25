@@ -1,0 +1,143 @@
+<?xml version='1.0' encoding='UTF-8' ?>
+<scene title="Marketing 2 - Start" width="1440" height="2560" exportWidth="1440" exportHeight="2560" bgcolor="#FF000000" totalTime="834" fps="30" modifiedTime="1798210294959" amver="850" ffver="107" am="app.absentmotion" amplatform="ios" precompose="dynamicResolution" retime="freeze" alightImport="true" alightPivots="true">
+  <bookmark t="834" />
+  <bookmark t="2434" />
+  <bookmark t="3967" />
+  <bookmark t="4934" />
+  <bookmark t="5834" />
+  <bookmark t="7200" />
+  <bookmark t="9200" />
+  <bookmark t="11534" />
+  <bookmark t="13867" />
+  <bookmark t="14500" />
+  <bookmark t="16267" />
+  <bookmark t="17134" />
+  <bookmark t="18034" />
+  <bookmark t="20600" />
+  <bookmark t="21667" />
+  <bookmark t="22767" />
+  <bookmark t="23934" />
+  <bookmark t="24834" />
+  <bookmark t="25700" />
+  <bookmark t="27367" />
+  <bookmark t="29800" />
+  <bookmark t="31734" />
+  <bookmark t="32800" />
+  <bookmark t="33834" />
+  <bookmark t="34934" />
+  <embedScene id="241" label="Agrupar e máscara 1" startTime="0" endTime="834" fillType="intrinsic" outTime="834">
+    <transform>
+      <location value="718.989075,1278.989014,0.000000" />
+      <scale value="2.010937,2.010937" />
+      <opacity>
+        <kf t="0.799760" v="1.000000" />
+        <kf t="42.046768" v="1.000000" />
+        <kf t="1.000000" v="0.000000" />
+      </opacity>
+    </transform>
+    <fillColor value="#FF000000" />
+    <effect id="absent.gaussianblur" locallyApplied="true">
+      <property name="strength" type="float">
+        <kf t="0.719424" v="0.000000" />
+        <kf t="1.000000" v="0.315000" e="cubicBezier 1.0 0.0 0.80176765 0.41842106" />
+        <kf t="0.400480" v="0.000000" e="cubicBezier 0.13257575 0.65 0.061868686 1.0" />
+        <kf t="0.000000" v="0.715000" />
+      </property>
+    </effect>
+    <scene title="" width="722" height="1282" exportWidth="1920" exportHeight="1080" bgcolor="#00000000" totalTime="834" fps="30" modifiedTime="0" amver="850" ffver="107" am="com.alightcreative.motion/6.2.47" amplatform="ios" precompose="dynamicResolution" retime="off">
+      <text id="4" label="Dono de e-commerce" parent="7" startTime="0" endTime="833" fillType="color" size="18.000000" font="imported?name=CalSans-Regular.ttf" wrapWidth="640" align="center" textMetrics="pixel">
+        <transform />
+        <effect id="absent.texttransform" locallyApplied="true">
+          <property name="version" type="float" value="1.000000" />
+          <property name="start" type="float">
+            <kf t="-0.016500" v="0.000000" />
+            <kf t="0.500500" v="1.000000" />
+          </property>
+          <property name="unit" type="float" value="1.000000" />
+          <property name="alpha" type="float" value="-1.000000" />
+          <property name="style" type="float" value="1.000000" />
+        </effect>
+        <content>Dono de e-commerce</content>
+      </text>
+      <shape id="6" label="Retângulo 1" parent="7" startTime="0" endTime="833" clippingMask="true" fillType="color" s=".rect">
+        <transform>
+          <location value="137.077850,7.262329,0.000000" />
+        </transform>
+        <fillColor value="#FF446555" />
+        <property name="size" type="vec2" value="199.858154,40.085083" />
+      </shape>
+      <nullobj id="7" label="Nulo 1" parent="9" startTime="0" endTime="834" speed="1.118705" fillType="none">
+        <transform>
+          <location>
+            <kf t="1.001072" v="0.000000,0.000000,0.000000" e="cubicBezier 0.07070707 0.72105265 0.12626262 1.0" />
+            <kf t="0.012503" v="0.000000,0.000000,-1192.999878" />
+          </location>
+          <scale value="0.850000,0.850000" />
+        </transform>
+      </nullobj>
+      <nullobj id="9" label="Nulo 2" startTime="367" endTime="833" fillType="none">
+        <transform>
+          <location>
+            <kf t="0.000000" v="360.000000,640.000000,0.000000" />
+            <kf t="1.002146" v="360.000000,502.999878,0.000000" e="cubicBezier 0.89772725 0.0 0.8181818 0.32368422" />
+          </location>
+        </transform>
+      </nullobj>
+      <embedScene id="10" label="Grupo 1" startTime="0" endTime="833" fillType="intrinsic" blending="mask" outTime="833">
+        <transform>
+          <location value="360.000000,640.000000,0.000000" />
+        </transform>
+        <scene title="" width="720" height="1280" exportWidth="1920" exportHeight="1080" bgcolor="#00000000" totalTime="0" fps="30" modifiedTime="0" amver="850" ffver="107" am="com.alightcreative.motion/6.2.47" amplatform="ios" precompose="dynamicResolution" retime="freeze" />
+      </embedScene>
+      <embedScene id="83070225" label="Grupo 2" startTime="0" endTime="832" parent="6" fillType="color">
+        <transform>
+          <location value="-152.748230,56.308376,0.000000" />
+          <pivot value="-14.319824,48.841187" />
+          <scale>
+            <kf t="0.000000" v="1.727361,1.727361" />
+            <kf t="0.640625" v="1.176471,1.176471" e="cubicBezier 0.0 0.0 0.17399377 1.0" />
+          </scale>
+          <rotation>
+            <kf t="0.360577" v="0.000000" />
+            <kf t="0.961538" v="-92.018196" e="cubicBezier 1.0 0.0 0.43347687 1.0" />
+          </rotation>
+          <opacity>
+            <kf t="0.480769" v="1.000000" />
+            <kf t="0.961538" v="0.000000" e="cubicBezier 0.8971684 0.0 1.0 0.105697095" />
+          </opacity>
+        </transform>
+        <scene title="" width="722" height="1282" exportWidth="722" exportHeight="1282" bgcolor="#00000000" totalTime="1365" fps="30" retime="off">
+          <shape id="83070223" label="Círculo 1" startTime="0" endTime="1365" fillType="color" mediaFillMode="fill" s=".circle">
+            <transform>
+              <location value="706.342407,50.908310,0.000000" />
+              <scale value="3.996473,3.996473" />
+            </transform>
+            <fillColor value="#ff7eb2e7" />
+            <property name="size" type="vec2" value="100.000000,100.000000" />
+            <effect id="absent.blur" hidden="false">
+              <property name="strength" type="float" value="300.0" />
+              <property name="shape" type="float" value="0.000000" />
+              <property name="iterations" type="float" value="3.000000" />
+              <property name="style" type="float" value="0.000000" />
+            </effect>
+          </shape>
+          <shape id="83070224" label="Cópia de Círculo 1" startTime="0" endTime="1365" fillType="color" mediaFillMode="fill" s=".circle">
+            <transform>
+              <location value="-10.623119,1326.415039,0.000000" />
+              <scale value="4.020063,4.020063" />
+            </transform>
+            <fillColor value="#ff7eb2e7" />
+            <property name="size" type="vec2" value="100.000000,100.000000" />
+            <effect id="absent.blur" hidden="false">
+              <property name="strength" type="float" value="300.0" />
+              <property name="shape" type="float" value="0.000000" />
+              <property name="iterations" type="float" value="3.000000" />
+              <property name="style" type="float" value="0.000000" />
+            </effect>
+          </shape>
+        </scene>
+        <fillColor value="#ff4a4d55" />
+      </embedScene>
+    </scene>
+  </embedScene>
+</scene>
