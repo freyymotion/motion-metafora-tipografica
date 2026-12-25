@@ -225,7 +225,7 @@ Leia só o que a tarefa pede, um nível de profundidade:
 - `references/rig-camera.md`: nulos, câmera global, emenda conectada, curvas, tempos, blur e palco escuro.
 - `references/movimento-fluido.md`: emenda entre cenas, continuidade de velocidade, origem ancorada, bounce só com momentum e simplicidade sem minimalismo.
 - `references/movimento-xml-usuario.md`: movimento lido do XML do usuário, curvas, tempos, direção encadeada e centro como passagem.
-- `references/xml/index.md`: catálogo das peças XML reais exportadas pelo usuário. Quando a entrega for XML editável, copiar a peça que serve pela função e trocar só o editável, sem reescrever animação do zero.
+- `references/pecas-xml.md`: catálogo e fichas das 23 peças XML reais exportadas pelo usuário, tudo num arquivo só. Quando a entrega for XML editável, copiar a peça que serve pela função e trocar só o editável, sem reescrever animação do zero.
 - `references/ritmo-e-sentido.md`: direção a partir de áudio ou roteiro, plano obrigatório por trecho, energia, limites de velocidade de cada peça e transição com sentido. Ler antes de escolher ou acelerar qualquer peça.
 - `references/encaixe-de-texto.md`: sistema de encaixe por quantidade de letras, capacidade medida das 23 peças, razão de encaixe e compensação de escala. Ler antes de trocar texto de qualquer peça da biblioteca.
 - `references/remotion.md`: motor de render oficial, tradução do rig e da emenda para Remotion, licença.
