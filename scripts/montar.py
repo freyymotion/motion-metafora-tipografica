@@ -237,6 +237,31 @@ def corte(el, alvo, original=None):
     return el
 
 
+TOL_MODO_MS = 100
+
+
+def decidir_modo(peca, alvo_ms):
+    """Decide como levar a peça até a duração-alvo. Retorna (modo, motivo).
+    natural: |alvo - duracao| <= 100. hold: alvo > duracao + 100.
+    corte: alvo < duracao - 100 e pouso_ms <= alvo <= corte_fim_ms (os dois precisam existir).
+    inviavel: qualquer outro caso, com o motivo."""
+    dur = peca["duracao_ms"]
+    pouso, corte = peca.get("pouso_ms"), peca.get("corte_fim_ms")
+    if abs(alvo_ms - dur) <= TOL_MODO_MS:
+        return "natural", f"alvo {alvo_ms}ms a até {TOL_MODO_MS}ms da duração {dur}ms"
+    if alvo_ms > dur + TOL_MODO_MS:
+        return "hold", f"alvo {alvo_ms}ms maior que a duração {dur}ms + {TOL_MODO_MS}"
+    if pouso is None:
+        return "inviavel", f"pouso_ms null: sem como garantir o texto legível em {alvo_ms}ms"
+    if corte is None:
+        return "inviavel", f"corte_fim_ms null: sem ponto de corte conhecido para {alvo_ms}ms"
+    if alvo_ms < pouso:
+        return "inviavel", f"alvo {alvo_ms}ms antes do pouso {pouso}ms"
+    if alvo_ms > corte:
+        return "inviavel", f"alvo {alvo_ms}ms depois do corte_fim {corte}ms: o fade começa antes do fim da frase"
+    return "corte", f"pouso {pouso}ms <= alvo {alvo_ms}ms <= corte_fim {corte}ms"
+
+
 def local_externo(el):
     for tr in el.findall("transform"):
         for p in tr.findall("location"):
