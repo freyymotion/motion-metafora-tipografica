@@ -17,6 +17,7 @@
         "fundo": "#FF000000"
       },
       "duracao_ms": 834,
+      "corte_fim_ms": 667,
       "slots_texto": [
         {
           "papel": "forte",
@@ -66,6 +67,7 @@
         "fundo": "#ff000000"
       },
       "duracao_ms": 2332,
+      "corte_fim_ms": 2000,
       "slots_texto": [
         {
           "papel": "apoio",
@@ -132,6 +134,7 @@
         "fundo": "#ff000000"
       },
       "duracao_ms": 2133,
+      "corte_fim_ms": 2133,
       "slots_texto": [
         {
           "papel": "passo_1",
@@ -198,6 +201,7 @@
         "fundo": "#ff000000"
       },
       "duracao_ms": 899,
+      "corte_fim_ms": null,
       "slots_texto": [
         {
           "papel": "beneficio",
@@ -281,6 +285,7 @@
         "fundo": "#ff000000"
       },
       "duracao_ms": 3132,
+      "corte_fim_ms": 2933,
       "slots_texto": [
         {
           "papel": "categoria",
@@ -464,6 +469,7 @@
         "fundo": "#ff000000"
       },
       "duracao_ms": 665,
+      "corte_fim_ms": null,
       "slots_texto": [],
       "texto_vetor_nao_editavel": "Apresentamos",
       "fontes": [],
@@ -494,6 +500,7 @@
         "fundo": "#ff000000"
       },
       "duracao_ms": 2799,
+      "corte_fim_ms": null,
       "slots_texto": [
         {
           "papel": "frase_longa",
@@ -553,6 +560,7 @@
         "fundo": "#ff000000"
       },
       "duracao_ms": 2000,
+      "corte_fim_ms": 1867,
       "slots_texto": [
         {
           "papel": "apoio",
@@ -649,6 +657,7 @@
         "fundo": "#ffffffff"
       },
       "duracao_ms": 1499,
+      "corte_fim_ms": null,
       "slots_texto": [
         {
           "papel": "apoio",
@@ -715,6 +724,7 @@
         "fundo": "#ff000000"
       },
       "duracao_ms": 1399,
+      "corte_fim_ms": null,
       "slots_texto": [
         {
           "papel": "contador",
@@ -808,6 +818,7 @@
         "fundo": "#ff000000"
       },
       "duracao_ms": 899,
+      "corte_fim_ms": 733,
       "slots_texto": [
         {
           "papel": "palavra_metade_1",
@@ -886,6 +897,7 @@
         "fundo": "#ff000000"
       },
       "duracao_ms": 532,
+      "corte_fim_ms": 366,
       "slots_texto": [],
       "texto_vetor_nao_editavel": "Por causa de..",
       "fontes": [],
@@ -916,6 +928,7 @@
         "fundo": "#ff000000"
       },
       "duracao_ms": 1232,
+      "corte_fim_ms": null,
       "slots_texto": [
         {
           "papel": "pill_duplicada",
@@ -995,6 +1008,7 @@
         "fundo": "#ff000000"
       },
       "duracao_ms": 1099,
+      "corte_fim_ms": 634,
       "slots_texto": [
         {
           "papel": "fantasma_1",
@@ -1081,6 +1095,7 @@
         "fundo": "#ff000000"
       },
       "duracao_ms": 1532,
+      "corte_fim_ms": null,
       "slots_texto": [
         {
           "papel": "apoio",
@@ -1140,6 +1155,7 @@
         "fundo": "#ff000000"
       },
       "duracao_ms": 3100,
+      "corte_fim_ms": null,
       "slots_texto": [
         {
           "papel": "palavra_forte_duplicada",
@@ -1247,6 +1263,7 @@
         "fundo": "#ff000000"
       },
       "duracao_ms": 1132,
+      "corte_fim_ms": null,
       "slots_texto": [],
       "texto_vetor_nao_editavel": "E quando a demanda aumenta..",
       "fontes": [],
@@ -1277,6 +1294,7 @@
         "fundo": "#ff000000"
       },
       "duracao_ms": 1399,
+      "corte_fim_ms": null,
       "slots_texto": [
         {
           "papel": "forte_1",
@@ -1346,6 +1364,7 @@
         "fundo": "#ff000000"
       },
       "duracao_ms": 3532,
+      "corte_fim_ms": 1700,
       "slots_texto": [
         {
           "papel": "chamada",
@@ -1405,6 +1424,7 @@
         "fundo": "#ff000000"
       },
       "duracao_ms": 2000,
+      "corte_fim_ms": null,
       "slots_texto": [
         {
           "papel": "apoio",
@@ -1471,6 +1491,7 @@
         "fundo": "#ff000000"
       },
       "duracao_ms": 1800,
+      "corte_fim_ms": null,
       "slots_texto": [
         {
           "papel": "numero",
@@ -1547,6 +1568,7 @@
         "fundo": "#ff000000"
       },
       "duracao_ms": 4765,
+      "corte_fim_ms": null,
       "slots_texto": [
         {
           "papel": "frase_1",
@@ -1606,6 +1628,7 @@
         "fundo": "#ff000000"
       },
       "duracao_ms": 4632,
+      "corte_fim_ms": 2433,
       "slots_texto": [
         {
           "papel": "logo",
@@ -1672,6 +1695,7 @@
         "fundo": "#ff000000"
       },
       "duracao_ms": 2099,
+      "corte_fim_ms": 1933,
       "slots_texto": [
         {
           "papel": "apoio",
@@ -1738,6 +1762,7 @@
         "fundo": "#ff000000"
       },
       "duracao_ms": 2199,
+      "corte_fim_ms": 1833,
       "slots_texto": [
         {
           "papel": "apoio",
@@ -1880,6 +1905,7 @@
         "fundo": "#ff000000"
       },
       "duracao_ms": 2532,
+      "corte_fim_ms": 2366,
       "slots_texto": [
         {
           "papel": "apoio",
@@ -1976,6 +2002,7 @@
         "fundo": "#ff000000"
       },
       "duracao_ms": 2865,
+      "corte_fim_ms": 2633,
       "slots_texto": [
         {
           "papel": "forte_ato1",
@@ -2086,6 +2113,7 @@
         "fundo": "#ff000000"
       },
       "duracao_ms": 2999,
+      "corte_fim_ms": null,
       "slots_texto": [
         {
           "papel": "titulo_ato1",
@@ -2266,6 +2294,7 @@
         "fundo": "#ff000000"
       },
       "duracao_ms": 3399,
+      "corte_fim_ms": null,
       "slots_texto": [
         {
           "papel": "apoio_ato1",
@@ -2412,6 +2441,7 @@
         "fundo": "#ff000000"
       },
       "duracao_ms": 2399,
+      "corte_fim_ms": 1800,
       "slots_texto": [
         {
           "papel": "apoio",
@@ -2521,6 +2551,7 @@
         "fundo": "#ff000000"
       },
       "duracao_ms": 2032,
+      "corte_fim_ms": 1700,
       "slots_texto": [
         {
           "papel": "apoio",
