@@ -665,6 +665,86 @@ def validar_xml(caminho, total_esperado, rel):
     return dict(ids=len(ids), parents=len(parents), total_ms=int(r.get("totalTime")), ultimo_fim_ms=max(fins) if fins else None)
 
 
+def montar_plano(cenas, caminho_saida, largura=1080, altura=1920, pecas=None):
+    """Gera o XML a partir do plano de planejar(cenas). Retorna (info, erros).
+    Com erro no plano (ou peça de principal ambíguo) não gera XML. Cada cena entra só com o embed
+    principal da peça (o que termina por último). Ordem: hold/corte com o alvo, depois startTime no
+    início acumulado e endTime em início + duracao_usada_ms. Natural só posiciona. Texto original."""
+    if pecas is None:
+        manifest = json.loads((RAIZ / "references/pecas.json").read_text(encoding="utf-8"))
+        pecas = {p["id"]: p for p in manifest["pecas"]}
+    plano, erros = planejar(cenas, pecas)
+    if erros:
+        return None, erros
+    base, blocos, proximo, inicio = None, [], 100001, 0
+    marcadores = []
+    for item in plano:
+        p = pecas[item["peca"]]
+        origem = ET.parse(RAIZ / p["arquivo"]).getroot()
+        embeds = [c for c in origem if c.tag == "embedScene"]
+        if not embeds:
+            erros.append(f"{item['frase']!r}: peça {item['peca']} sem embedScene")
+            continue
+        fim_max = max(int(c.get("endTime")) for c in embeds)
+        topo = [c for c in embeds if int(c.get("endTime")) == fim_max]
+        if len(topo) > 1:
+            erros.append(f"{item['frase']!r}: peça {item['peca']} com principal ambíguo ({', '.join(c.get('label') or '?' for c in topo)})")
+            continue
+        if base is None:
+            base = origem
+        el = copy.deepcopy(topo[0])
+        if item["modo"] == "hold":
+            hold(el, item["alvo_ms"])
+        elif item["modo"] == "corte":
+            corte(el, item["alvo_ms"])
+        f = largura / int(origem.get("width"))
+        if abs(altura / int(origem.get("height")) - f) > 1e-6:
+            erros.append(f"{item['frase']!r}: proporção do canvas da peça {item['peca']} diferente de {largura}x{altura}")
+            continue
+        fator_canvas(el, f)
+        el.set("startTime", str(inicio))
+        el.set("endTime", str(inicio + item["duracao_usada_ms"]))
+        for m in origem:
+            if m.tag == "media":
+                blocos.append(copy.deepcopy(m))
+        idmap = {}
+        for e in el.iter():
+            if e.get("id") is not None and e.get("id").isdigit() and e.get("id") not in idmap:
+                idmap[e.get("id")] = str(proximo)
+                proximo += 1
+        for e in el.iter():
+            for a, v in list(e.attrib.items()):
+                if a in ("id", "parent", "noiseId") or (len(v) >= 6 and v.isdigit()):
+                    if a == "id" and not v.isdigit():
+                        continue
+                    if v in idmap:
+                        e.set(a, idmap[v])
+        blocos.append(el)
+        marcadores.append(inicio)
+        inicio += item["duracao_usada_ms"]
+    if erros or base is None:
+        return None, erros or ["nenhuma cena válida"]
+    saida = ET.Element("scene")
+    saida.attrib.update(base.attrib)
+    saida.set("title", "plano")
+    for a in ("width", "exportWidth"):
+        saida.set(a, str(largura))
+    for a in ("height", "exportHeight"):
+        saida.set(a, str(altura))
+    saida.set("totalTime", str(inicio))
+    for t in marcadores:
+        ET.SubElement(saida, "bookmark").set("t", str(t))
+    for b in blocos:
+        saida.append(b)
+    ET.indent(saida, space="  ")
+    Path(caminho_saida).parent.mkdir(parents=True, exist_ok=True)
+    ET.ElementTree(saida).write(caminho_saida, encoding="utf-8", xml_declaration=True)
+    rel = Rel()
+    info = validar_xml(caminho_saida, inicio, rel)
+    info["plano"] = plano
+    return info, rel.erros
+
+
 def main():
     ap = argparse.ArgumentParser(description=__doc__, formatter_class=argparse.RawDescriptionHelpFormatter)
     ap.add_argument("plano")
