@@ -371,29 +371,23 @@ def hold(el, alvo, original=None, ponto_ms=None, duracao_ms=None, pouso_ms=None)
             ET.SubElement(prop, "kf", at)
     return el
 # ---------- LIMPEZA de não usados ----------
-def limpar_nao_usados(el):
+def limpar_nao_usados(el, midias_missing=()):
     """Remove do elemento (recursivo, até estabilizar): slot de texto omitido
     (content vazio), elemento desativado (enabled=false) ou invisível
-    (hidden=true), mídia missing que ninguém referencia e grupo (embedScene)
-    que ficou vazio. Mantém invisível/desativado só se for máscara
-    (clippingMask), pai de camada usada ou referenciado por efeito/atributo.
+    (hidden=true), forma cuja mídia está missing (não renderiza; a referência
+    da própria forma à mídia não conta como uso) junto com a mídia, mídia
+    missing que ninguém referencia e grupo (embedScene) que ficou vazio.
+    Mantém só se for máscara (clippingMask), pai de camada usada ou
+    referenciado por efeito/atributo de outra camada.
+    `midias_missing`: URIs missing conhecidas fora da árvore (media da peça).
     Retorna a lista de descrições do que removeu."""
     removidos = []
-
-    def protegidos():
-        pais_usados = {e.get("parent") for e in el.iter() if e.get("parent")}
-        refs = set()
-        for e in el.iter():
-            for a, v in e.attrib.items():
-                if a not in ("id", "parent"):
-                    refs.add(v)
-        return pais_usados, refs
-
     mudou = True
     while mudou:
         mudou = False
         pais = {c: p for p in el.iter() for c in p}
-        pais_usados, refs = protegidos()
+        missing = set(midias_missing) | {e.get("uri") for e in el.iter()
+                                         if e.tag == "media" and e.get("missing") == "true"}
         uris_usadas = {v for e in el.iter() if e.tag != "media"
                        for a, v in e.attrib.items() if a in ("fillImage", "uri")}
         for e in list(el.iter()):
@@ -402,6 +396,8 @@ def limpar_nao_usados(el):
             motivo = None
             if e.tag == "text" and not (e.findtext("content") or "").strip():
                 motivo = "slot de texto omitido"
+            elif e.tag != "media" and e.get("fillImage") in missing:
+                motivo = "forma com mídia missing"
             elif e.tag == "media" and e.get("missing") == "true" and e.get("uri") not in uris_usadas:
                 motivo = "mídia missing sem uso"
             elif e.get("enabled") == "false" or e.get("hidden") == "true":
@@ -411,17 +407,21 @@ def limpar_nao_usados(el):
                 filhos = [c for c in sc if c.tag not in ("bookmark", "media")] if sc is not None else []
                 if not filhos:
                     motivo = "grupo vazio"
-            if motivo is None:
+            if motivo is None or e.get("clippingMask") == "true":
                 continue
-            if e.get("clippingMask") == "true":
-                continue
-            if e.get("id") and (e.get("id") in pais_usados or e.get("id") in refs):
-                continue
+            if e.get("id"):
+                dentro = set(e.iter())
+                fora = [x for x in el.iter() if x not in dentro]
+                if any(x.get("parent") == e.get("id") for x in fora):
+                    continue
+                if any(v == e.get("id") for x in fora for a, v in x.attrib.items() if a not in ("id", "parent")):
+                    continue
             pais[e].remove(e)
             removidos.append(f"{motivo}: {e.tag} {e.get('label') or e.get('filename') or ''}".strip())
             mudou = True
             break
     return removidos
+
 def corte(el, alvo, original=None):
     """Encurta a cena interna para `alvo` ms. Remapeia kf como no hold, remove kf com t original
     > alvo/original e, em cada propriedade que cruza o corte, insere kf em t=1.0 com o valor
@@ -797,7 +797,8 @@ def montar(plano, raiz, rel):
             linha.append(f"{papel}:{lo}->{ln}" + (f" (esc ÷{comp:.2f})" if comp != 1.0 else ""))
 
         # ---- limpeza de não usados ----
-        removidos = [r for filho in filhos for r in limpar_nao_usados(filho)]
+        missing = {d["uri"] for d in p.get("dependencias_midia", []) if d.get("missing")}
+        removidos = [r for filho in filhos for r in limpar_nao_usados(filho, missing)]
         if removidos:
             rel.aviso(f"cena {n} peça {pid}: limpeza removeu {len(removidos)} elemento(s) não usado(s): "
                       + "; ".join(removidos))
@@ -990,7 +991,8 @@ def montar_plano(cenas, caminho_saida, largura=1080, altura=1920, pecas=None):
         fator_canvas(el, f)
         el.set("startTime", str(inicio))
         el.set("endTime", str(inicio + item["duracao_usada_ms"]))
-        removidos = limpar_nao_usados(el)
+        missing = {m.get("uri") for m in origem if m.tag == "media" and m.get("missing") == "true"}
+        removidos = limpar_nao_usados(el, missing)
         uris_usadas = {v for e in el.iter() if e.tag != "media"
                        for a, v in e.attrib.items() if a in ("fillImage", "uri")}
         for m in origem:
