@@ -58,14 +58,14 @@ entre catálogo, manifest e XMLs, rodar `python3 scripts/validar_pecas.py`
 | 21 CTA urgência | `references/pecas/peca-21.xml` | Número contando pra baixo | 4 | 1800ms | Encolhe, sobe, blur e fade |
 | 22 CTA lateral | `references/pecas/peca-22.xml` | Frases se encontrando dos lados | 3 | 4765ms | Cada frase volta pro seu lado, cauda preta cortar |
 | 23 Fechamento assinatura | `references/pecas/peca-23.xml` | Logo em círculo com slogan | 3 | 4632ms | Hold até 2,43s, depois fade longo |
-| 24 Na frente das pessoas certas | `references/pecas/peca-24.xml` | Frase de posicionamento em dois níveis (inferida do texto) | não medida | 2099ms | não medida |
-| 25 Venda realizada com notificação | `references/pecas/peca-25.xml` | Prova de resultado com notificação de venda e transferência (inferida do texto) | não medida | 2199ms | não medida |
-| 26 Estratégia exclusiva com serviços | `references/pecas/peca-26.xml` | Promessa com lista de serviços (inferida do texto) | não medida | 2532ms | não medida |
-| 27 Onde tudo é simples | `references/pecas/peca-27.xml` | Benefício de simplicidade em frases curtas (inferida do texto) | não medida | 2865ms | não medida |
-| 28 Agendamento já está organizado | `references/pecas/peca-28.xml` | Benefício de agendamento com card de data e consulta (inferida do texto) | não medida | 2999ms | não medida |
-| 29 Agenda on-line, você escolhe o horário | `references/pecas/peca-29.xml` | Benefício de agenda on-line (inferida do texto) | não medida | 3399ms | não medida |
-| 30 Atendimento on-line sem sair de casa | `references/pecas/peca-30.xml` | Benefício de atendimento on-line (inferida do texto) | não medida | 2399ms | não medida |
-| 31 Direto pela plataforma | `references/pecas/peca-31.xml` | Benefício de uso direto pela plataforma (inferida do texto) | não medida | 2032ms | não medida |
+| 24 Posicionamento com público certo | `references/pecas/peca-24.xml` | Promessa em dois níveis com ícones de pessoa | 3 | 2099ms | Sobe com blur e fade nos últimos ~370ms |
+| 25 Notificação de venda | `references/pecas/peca-25.xml` | Prova: card de notificação de venda com frase de apoio | 4 | 2199ms | Encolhe até ponto enquanto desliza pra direita, fade nos últimos ~670ms |
+| 26 Estratégia com serviços em pills | `references/pecas/peca-26.xml` | Promessa em dois níveis com lista de serviços em pills | 3 | 2532ms | Fade de ~200ms (2336 a 2533ms) com o bloco ainda subindo, sem movimento de saída |
+| 27 Intuitiva, simples e direto ao ponto | `references/pecas/peca-27.xml` | Promessa em três batidas curtas | 5 | 2865ms | Texto vai pro lado encolhendo a 0,18 e se espreme até uma linha; fade final de ~230ms (2633 a 2866ms) |
+| 28 Um minuto: agendamento organizado | `references/pecas/peca-28.xml` | Prova e UI: card de agendamento com frase em cinco atos | 5 | 2999ms | Câmera sobe e o círculo vermelho inunda; "Organizado" fecha e o grupo some em fade de ~230ms (2733 a 2966ms) |
+| 29 Atendimento com agenda on-line | `references/pecas/peca-29.xml` | Promessa em dois atos: atendimento e agenda on-line | 4 | 3399ms | Bulge + blur + fade em ~1s (1634 a 2600ms locais, ~2,4 a 3,4s) |
+| 30 Atendimento on-line com painel de barras | `references/pecas/peca-30.xml` | UI: painel com gráfico de barras animado e frase | 4 | 2399ms | Painel desce com flip em Y (rotY até -62,8°), blur e fade (1,6 a 2,4s) |
+| 31 Direto pela plataforma | `references/pecas/peca-31.xml` | UI: mockup de telas deslizando com frase curta | 3 | 2032ms | Fade com blur de ~330ms (1699 a 2032ms); o flip já chegou plano |
 
 A peça 01 chegou duas vezes, a segunda cópia é idêntica e não
 virou peça nova. A peça 10 chegou depois, por limite de envio,
@@ -74,7 +74,7 @@ As peças 19 a 23 nasceram de rascunhos da IA reeditados pelo
 usuário. No lote das peças 20 a 23 ele reenviou o CTA botão
 idêntico ao da peça 19, que não virou peça nova, e os outros
 três fechamentos rascunhados não foram feitos.
-As fichas 02 a 23 guardam o caminho do arquivo
+As peças 24 a 31 chegaram juntas no lote `projeto_xml.zip` e foram medidas só pelo XML. As fichas 02 a 31 guardam o caminho do arquivo
 real de cada peça em `references/pecas/` e a análise completa. Ao montar
 XML a partir de uma peça, partir do arquivo real dela, indicado no
 manifest e na ficha, não do número do arquivo.
@@ -983,136 +983,296 @@ roxo se desenhando.
 
 ---
 
-# Peça 24:24 Na frente das pessoas certas
+# Peça 24:24 Posicionamento com público certo
 
 Export original: `references/pecas/peca-24.xml`
 Canvas 1080x1920, 30fps, fundo #ff000000, duração 2099ms.
-Chegou no lote `projeto_xml.zip` como `projeto parte nao sei 1.xml`, sem nome de peça. Nome e função acima são inferidos do texto, não do usuário.
+Chegou no lote `projeto_xml.zip` sem nome de peça. Nome e função vêm da leitura do XML (keyframes, efeitos, camadas), **sem render no app**: formas e tempos são lidos do arquivo.
 
-## O que é
+## Ficha
 
-Peça nova, versão do usuário, ainda sem análise de movimento. Energia, saída e
-limites de velocidade não foram medidos: ler o XML antes de montar.
-
-## Conteúdo real do XML
-
-- **Textos** (2 slots, ordem do XML): 'Ele só está na frente das '; 'pessoas certas'.
-- **Fontes**: PlusJakartaSans-Medium.ttf, Boldstrom-z87Ml.ttf.
+- **Função**: Promessa em dois níveis com ícones de pessoa.
+- **Energia**: 3. 
+- **Texto que cabe** (razão 0,65 a 1,15 do original):
+  - `apoio`: "Ele só está na frente das", 20 letras, encaixa direto de 13 a 23
+  - `forte`: "pessoas certas", 13 letras, encaixa direto de 8 a 15
+- **Acelerar**: não; a palavra forte só termina de assentar perto de 2069ms, colada na saída.
+- **Desacelerar**: não esticar; faltaria hold e o texttransform da palavra forte é longo demais pra encurtar.
+- **Fontes**: PlusJakartaSans-Medium.ttf (fora do repo), Boldstrom-z87Ml.ttf (fora do repo).
 - **Mídia**: nenhuma.
+- **Saída**: Sobe com blur e fade nos últimos ~370ms.
+
+## Movimento
+
+- **0 a 1100ms**: apoio "Ele só está na frente das" (PlusJakartaSans-Medium, escala 0,76) se revela por `texttransform` (start 0→1 até ~1100ms) e, entre 1033 e 1367ms, sobe de y -11,6 para -36 (curva `cubicBezier 0.375 0 0 1`) pra abrir espaço.
+- **1133 a 2069ms**: palavra forte "pessoas certas" (Boldstrom-z87Ml, amarelo-limão `#E6F447`, escala 1,15) se revela por `texttransform` até 2069ms. Um retângulo da mesma cor por baixo desenha com `absent.wipe` (end -0,004→1, 1320 a 2067ms): marca-texto sob a palavra.
+- **Ícones de pessoa**: três grupos de círculos com máscara (um círculo grande de ombros e um menor de cabeça, ordem de leitura do XML) dão pop de escala 0 para ~0,13 a 0,21: um lima `#C0CC3A` (0 a ~1100ms, gira de 135° para 0°) e dois índigo `#03008B` (1033 a 1567ms e 1233 a 1989ms). Leitura de forma feita pelo XML, sem render.
+- **Câmera**: nulo pai entra deslizando da direita (x 601→0 interno, 0 a 2100ms) e cresce de 0,68 para 0,9 (767 a 1933ms), com respiro de escala 1,36→0,73→1,36 e giro até -27,7° no nulo dos ícones.
+- **Saída**: nulos sobem o bloco (y 640→439 interno, 1633 a 2100ms), blur 0→0,57 a partir de 1733ms e opacidade 1→0 de 1933 a 2100ms. Não há hold: a palavra forte termina de se revelar quando a saída já começou.
+
+## Editável e cuidado
+
+- Editável: os dois textos e a cor `#E6F447` da palavra forte e do marca-texto (trocar juntas).
+- Fontes **fora do repo**: `PlusJakartaSans-Medium.ttf` e `Boldstrom-z87Ml.ttf` (fonte de display incomum). Sem o arquivo, o app troca por padrão e a largura muda.
+- Sem mídia. Sem texto em vetor. Os ícones de pessoa são formas, não trocam por logo.
+- Parecida com a 02 (promessa em dois níveis), não repetida: aqui a entrada é lateral, com ícones e marca-texto, e não em profundidade.
 
 ---
 
-# Peça 25:25 Venda realizada com notificação
+# Peça 25:25 Notificação de venda
 
 Export original: `references/pecas/peca-25.xml`
 Canvas 1080x1920, 30fps, fundo #ff000000, duração 2199ms.
-Chegou no lote `projeto_xml.zip` como `projeto parte nao sei 2.xml`, sem nome de peça. Nome e função acima são inferidos do texto, não do usuário.
+Chegou no lote `projeto_xml.zip` sem nome de peça. Nome e função vêm da leitura do XML (keyframes, efeitos, camadas), **sem render no app**: formas e tempos são lidos do arquivo.
 
-## O que é
+## Ficha
 
-Peça nova, versão do usuário, ainda sem análise de movimento. Energia, saída e
-limites de velocidade não foram medidos: ler o XML antes de montar.
-
-## Conteúdo real do XML
-
-- **Textos** (7 slots, ordem do XML): 'Quando eu entendi como o marketing realmente funciona'; 'Venda Realizada'; 'agora'; 'Você recebeu uma transferência de R$750'; 'Venda Realizada'; 'agora'; 'Você recebeu uma transferência de R$750'.
-- **Fontes**: CalSans-Regular.ttf, PlusJakartaSans-Medium.ttf, PlusJakartaSans-Bold.ttf.
+- **Função**: Prova: card de notificação de venda com frase de apoio.
+- **Energia**: 4. 
+- **Texto que cabe** (razão 0,65 a 1,15 do original):
+  - `apoio`: "Quando eu entendi como o marketing realmente funciona", 46 letras, encaixa direto de 30 a 53
+  - `card_titulo`: "Venda Realizada", 14 letras, encaixa direto de 9 a 16
+  - `card_hora`: "agora", 5 letras, encaixa direto de 3 a 6
+  - `card_corpo`: "Você recebeu uma transferência de R$750", 33 letras, encaixa direto de 21 a 38
+  - `card_titulo_copia`: "Venda Realizada", 14 letras, encaixa direto de 9 a 16
+  - `card_hora_copia`: "agora", 5 letras, encaixa direto de 3 a 6
+  - `card_corpo_copia`: "Você recebeu uma transferência de R$750", 33 letras, encaixa direto de 21 a 38
+- **Acelerar**: pouco; a frase de apoio já entra em movimento contínuo (1,8s).
+- **Desacelerar**: só se a locução pedir: o miolo legível é curto (~1000 a 1500ms), antes do encolhimento.
+- **Fontes**: CalSans-Regular.ttf (fora do repo), PlusJakartaSans-Medium.ttf (fora do repo), PlusJakartaSans-Bold.ttf (fora do repo).
 - **Mídia**: ED65EF5961B4509FF15A68C06804AA1E4F1E562F.PNG, F580B05EB552309C9C52C0DAB22FE2D44A2F0DE8.JPG.
+- **Saída**: Encolhe até ponto enquanto desliza pra direita, fade nos últimos ~670ms.
+
+## Movimento
+
+- **0 a 966ms**: blur do grupo 0,54→0 (foco entrando).
+- **0 a 2199ms**: frase de apoio "Quando eu entendi como o marketing realmente funciona" (CalSans, escala 0,61) entra por `texttransform` com `position` x de -1080 para 0, ou seja, vem da esquerda durante a peça inteira, com `textspacing`.
+- **Card**: "Venda Realizada" + "agora" + "Você recebeu uma transferência de R$750" dentro de um retângulo arredondado, com ícone recolorido por `absent.solid` (mídia). Existe uma cópia maior e levemente desfocada (blur 0,135, escala 0,86) por trás do card (a "sombra" em eco). Os dois grupos são filhos do mesmo nulo.
+- **Nulo da câmera**: x -130→336 interno (0 a 2200ms), deriva contínua pra direita; o ícone anda de x -203→24,6.
+- **Saída**: de 1533 a 2200ms o nulo encolhe de 1,01 até ~0 (ponto) e a opacidade do grupo cai de 1 a 0 entre 1833 e 2200ms.
+
+## Editável e cuidado
+
+- Editável: frase de apoio e os 3 textos do card. **Os 3 textos do card existem duas vezes** (card e cópia desfocada), trocar nos dois.
+- Valor "R$750" é do exemplo, trocar por valor real do roteiro.
+- **Mídia**: 1 PNG e 1 JPG com caminho local do celular (`file:/data/user/0/app.absentmotion/...`). Sem eles o card abre com ícone e foto faltando.
+- Fontes **fora do repo**: `CalSans-Regular.ttf`, `PlusJakartaSans-Medium.ttf`, `PlusJakartaSans-Bold.ttf`.
+- Sem texto em vetor. É a única peça da biblioteca com card de notificação.
+- Cor do texto do card `#7F7F7F`: conferir contraste com o fundo do card antes de reusar.
 
 ---
 
-# Peça 26:26 Estratégia exclusiva com serviços
+# Peça 26:26 Estratégia com serviços em pills
 
 Export original: `references/pecas/peca-26.xml`
 Canvas 1080x1920, 30fps, fundo #ff000000, duração 2532ms.
-Chegou no lote `projeto_xml.zip` como `projeto parte nao sei 3.xml`, sem nome de peça. Nome e função acima são inferidos do texto, não do usuário.
+Chegou no lote `projeto_xml.zip` sem nome de peça. Nome e função vêm da leitura do XML (keyframes, efeitos, camadas), **sem render no app**: formas e tempos são lidos do arquivo.
 
-## O que é
+## Ficha
 
-Peça nova, versão do usuário, ainda sem análise de movimento. Energia, saída e
-limites de velocidade não foram medidos: ler o XML antes de montar.
-
-## Conteúdo real do XML
-
-- **Textos** (5 slots, ordem do XML): 'Você terá uma estratégia '; 'exclusiva para o seu mercado'; 'Marketing de Conteúdo'; 'Google Ads '; 'Automação'.
-- **Fontes**: PlusJakartaSans-Medium.ttf, CalSans-Regular.ttf.
+- **Função**: Promessa em dois níveis com lista de serviços em pills.
+- **Energia**: 3. 
+- **Texto que cabe** (razão 0,65 a 1,15 do original):
+  - `apoio`: "Você terá uma estratégia", 21 letras, encaixa direto de 14 a 24
+  - `forte`: "exclusiva para o seu mercado", 24 letras, encaixa direto de 16 a 28
+  - `pill`: "Marketing de Conteúdo", 19 letras, encaixa direto de 12 a 22
+  - `pill`: "Google Ads", 9 letras, encaixa direto de 6 a 10
+  - `pill`: "Automação", 9 letras, encaixa direto de 6 a 10
+- **Acelerar**: pouco; as pills precisam de ~1,8s pra entrar.
+- **Desacelerar**: sim, no fim: o bloco já está legível depois de ~1800ms e o fade só começa em 2336ms.
+- **Fontes**: PlusJakartaSans-Medium.ttf (fora do repo), CalSans-Regular.ttf (fora do repo).
 - **Mídia**: nenhuma.
+- **Saída**: Fade de ~200ms (2336 a 2533ms) com o bloco ainda subindo, sem movimento de saída.
+
+## Movimento
+
+- **0 a 592ms**: blur 0,875→0 e opacidade 0→1 (0 a 296ms).
+- **Fundo próprio**: retângulo `#547940` escala 3,6x6,4 cobre a tela inteira (verde-oliva) por cima do preto do canvas. Trocar o fundo = trocar esse retângulo.
+- **Textos**: apoio "Você terá uma estratégia" (PlusJakartaSans-Medium, escala 0,68) e forte "exclusiva para o seu mercado" (CalSans, `#446555`, escala 0,74) sem efeito de texto; um retângulo `#446555` com `absent.wipe` (end -0,01→1 em ~2,5s) corre por baixo.
+- **Pills inclinadas** entram em escala 0→cheia com easing elástico, em ordem "Automação" (0 a 934ms, -6,9°), "Google Ads" (234 a 1467ms, 14,3°) e "Marketing de Conteúdo" (667 a 1767ms, -9,2°). Cada pill é um retângulo arredondado `#446555` com texto dentro.
+- **Nulo único**: sobe de y 1000→640 interno (0 a 2566ms) com escala 1→1,08, deriva contínua.
+- **Saída**: só fade final; a peça não tem movimento de saída.
+
+## Editável e cuidado
+
+- Editável: apoio, forte e os 3 textos de pill. **Largura da pill é fixa**: texto novo maior que o original (21, 9 e 9 letras) pede ajustar o `size` do roundrect junto, como nas pills da peça 08.
+- Fontes **fora do repo**: `PlusJakartaSans-Medium.ttf` e `CalSans-Regular.ttf`.
+- Sem mídia, sem vetor. É a mais limpa de copiar do lote.
+- Cor `#446555` (verde-azulado) é a mesma do passo 2 da peça 03: mapear pra cor da marca nos 5 lugares (forte, wipe, 3 pills) e o fundo `#547940`.
 
 ---
 
-# Peça 27:27 Onde tudo é simples
+# Peça 27:27 Intuitiva, simples e direto ao ponto
 
 Export original: `references/pecas/peca-27.xml`
 Canvas 1080x1920, 30fps, fundo #ff000000, duração 2865ms.
-Chegou no lote `projeto_xml.zip` como `projeto parte nao sei 3 (1).xml`, sem nome de peça. Nome e função acima são inferidos do texto, não do usuário.
+Chegou no lote `projeto_xml.zip` sem nome de peça. Nome e função vêm da leitura do XML (keyframes, efeitos, camadas), **sem render no app**: formas e tempos são lidos do arquivo.
 
-## O que é
+## Ficha
 
-Peça nova, versão do usuário, ainda sem análise de movimento. Energia, saída e
-limites de velocidade não foram medidos: ler o XML antes de montar.
-
-## Conteúdo real do XML
-
-- **Textos** (7 slots, ordem do XML): 'intuitiva '; 'Onde tudo é'; 'simples '; 'simples '; 'Direto ao ponto'; 'Direto ao ponto'; 'Direto ao ponto'.
-- **Fontes**: Cal Sans.
+- **Função**: Promessa em três batidas curtas.
+- **Energia**: 5. 
+- **Texto que cabe** (razão 0,65 a 1,15 do original):
+  - `forte_ato1`: "intuitiva", 9 letras, encaixa direto de 6 a 10
+  - `apoio_ato2`: "Onde tudo é", 9 letras, encaixa direto de 6 a 10
+  - `forte_ato2`: "simples", 7 letras, encaixa direto de 5 a 8
+  - `forte_ato2_copia`: "simples", 7 letras, encaixa direto de 5 a 8
+  - `forte_ato3`: "Direto ao ponto", 13 letras, encaixa direto de 8 a 15
+  - `forte_ato3_copia`: "Direto ao ponto", 13 letras, encaixa direto de 8 a 15
+  - `forte_ato3_copia_2`: "Direto ao ponto", 13 letras, encaixa direto de 8 a 15
+- **Acelerar**: não; já são 3 atos em 2,9s, com 0,5 a 0,8s por ato.
+- **Desacelerar**: não esticar. Se o roteiro pede lento, usar só um ato (cortar a peça por ato) ou trocar de peça.
+- **Fontes**: Cal Sans (Google Fonts).
 - **Mídia**: nenhuma.
+- **Saída**: Texto vai pro lado encolhendo a 0,18 e se espreme até uma linha; fade final de ~230ms (2633 a 2866ms).
+
+## Movimento
+
+- **Ato 1, ~200 a 765ms**: "intuitiva" (CalSans, vermelho `#CD1D28`, size 32) sobe de baixo (y 318→23 interno) com squash vertical (escala 0,9x2,91→0,9x0,9) e `texttransform` 0→1 em 566ms. Três riscos vetoriais desenham em volta com `absent.drawingprogress`, e dois círculos (rosa `#B8738F` e roxo `#A53EE3`) abrem de ~0 para 3,2 e 6,1 com `absent.radialwipe`. Efeito `timequant` deixa o movimento em quadros travados.
+- **Ato 2, ~766 a 1599ms**: "Onde tudo é" desliza da direita (x 304→-59 interno, 834ms) e "simples" (escala 4,16) entra girando de -20,8° para 0 esticando de 0,36x4,16 para 4,16, vindo de x 797→343. `timequant` cai de 32 para 23 fps. Fecha com íris (círculo `exclude` 8,9→0, ~1200 a 1599ms).
+- **Ato 3, ~1600 a 2865ms**: "Direto ao ponto" aparece em três cópias fatiadas por `absent.wipe` que deslizam de x 250→0 interno com alpha 0→1 e piscam de opacidade (efeito glitch). Um disco vermelho encolhe de 3,29 para 0,49 e dois anéis claros (`#D4AEDB`, opacidade 0,29→0) expandem até 14,6x e 54,3x.
+- **Em paralelo, 0 a 1599ms**: fundo lavanda `#A6B4E9` e um ponto com rastro (`movealongpath` + `echo`) correndo por um traço vetorial.
+- **Saída**: nulo do texto vai pra direita encolhendo (x 0→184, escala 1→0,18, ~1533 a 2500ms), depois se espreme na horizontal até uma linha e sobe (~2557 a 2875ms); fade do grupo de 2633 a 2866ms.
+
+## Editável e cuidado
+
+- Editável: 3 frases e a cor vermelha `#CD1D28`. **"simples" existe 2x e "Direto ao ponto" 3x** (cópias do efeito glitch): trocar em todas.
+- "Onde tudo é simples" e "intuitiva" são frases ligadas pelo sentido: texto novo tem que continuar fazendo sentido em 3 batidas.
+- Sem mídia. Fontes Google Fonts (Cal Sans), sem arquivo no repo.
+- 5 formas vetoriais (riscos, trilha, ponto) são desenho, não palavras.
+- **Posição externa deslocada do centro** (embed em x 568,9, y 974,3 e escala 1,467): conferir o frame de pouso antes de montar.
+- Mesmo motivo de risco da 28 (3 riscos com os mesmos tempos de desenho, rotação diferente).
 
 ---
 
-# Peça 28:28 Agendamento já está organizado
+# Peça 28:28 Um minuto: agendamento organizado
 
 Export original: `references/pecas/peca-28.xml`
 Canvas 1080x1920, 30fps, fundo #ff000000, duração 2999ms.
-Chegou no lote `projeto_xml.zip` como `projeto parte nao sei 4.xml`, sem nome de peça. Nome e função acima são inferidos do texto, não do usuário.
+Chegou no lote `projeto_xml.zip` sem nome de peça. Nome e função vêm da leitura do XML (keyframes, efeitos, camadas), **sem render no app**: formas e tempos são lidos do arquivo.
 
-## O que é
+## Ficha
 
-Peça nova, versão do usuário, ainda sem análise de movimento. Energia, saída e
-limites de velocidade não foram medidos: ler o XML antes de montar.
-
-## Conteúdo real do XML
-
-- **Textos** (11 slots, ordem do XML): 'Um minuto'; 'Seu'; 'Um minuto'; 'agendamento'; 'Agendamento '; '14 de Maio - 2026'; 'Oftalmologista '; 'JÁ ESTÁ'; 'Já '; 'está'; 'Organizado '.
-- **Fontes**: Cal Sans, Montserrat, Montserrat.
+- **Função**: Prova e UI: card de agendamento com frase em cinco atos.
+- **Energia**: 5. 
+- **Texto que cabe** (razão 0,65 a 1,15 do original):
+  - `titulo_ato1`: "Um minuto", 8 letras, encaixa direto de 5 a 9
+  - `apoio_ato1`: "Seu", 3 letras, encaixa direto de 2 a 3
+  - `titulo_ato1_copia`: "Um minuto", 8 letras, encaixa direto de 5 a 9
+  - `forte_ato1`: "agendamento", 11 letras, encaixa direto de 7 a 13
+  - `card_titulo`: "Agendamento", 11 letras, encaixa direto de 7 a 13
+  - `card_data`: "14 de Maio - 2026", 12 letras, encaixa direto de 8 a 14
+  - `card_pill`: "Oftalmologista", 14 letras, encaixa direto de 9 a 16
+  - `faixa_ato3`: "JÁ ESTÁ", 6 letras, encaixa direto de 4 a 7
+  - `forte_ato3_a`: "Já", 2 letras, encaixa direto de 1 a 2
+  - `forte_ato3_b`: "está", 4 letras, encaixa direto de 3 a 5
+  - `forte_ato4`: "Organizado", 10 letras, encaixa direto de 6 a 12
+- **Acelerar**: não; é a peça mais densa do lote (5 atos em 3s).
+- **Desacelerar**: cortar por ato em vez de esticar: o ato 1 ("Um minuto / Seu agendamento") funciona sozinho em ~1,1s.
+- **Fontes**: Cal Sans (Google Fonts), Montserrat (Google Fonts), Montserrat (Google Fonts).
 - **Mídia**: 7E086A0613F45D7B59A033FAB297E1799CCA985B.png.
+- **Saída**: Câmera sobe e o círculo vermelho inunda; "Organizado" fecha e o grupo some em fade de ~230ms (2733 a 2966ms).
+
+## Movimento
+
+- **0 a 632ms**: `absent.radialblur` zoom 0,38→0 e nulo em profundidade z -1090→0 (134 a 767ms): entrada vindo de trás.
+- **134 a 566ms**: "Um minuto" (CalSans, `#CD1D28`) aparece com `absent.wipe` e uma cópia deslocada. De 567 a 1100ms entram "Seu" e "agendamento" em fade; os nulos deslocam o conjunto pra esquerda (x 0→-292, escala 1→0,72).
+- **367 a ~1500ms**: card "Agendamento / 14 de Maio - 2026 / Oftalmologista" (retângulo arredondado vermelho, pill ciano `#5CF6F4` com "Oftalmologista" e um ícone recolorido por `absent.solid`) pipoca de escala 0 para 0,65 girando de 41,7° para 0, e o `absent.flip` inclina em 3D devagar (eixo 37°→319° até ~2950ms). Três riscos (`drawingprogress`) desenham em volta.
+- **1067 a 2101ms**: faixa vermelha sobe (y 1580→749) com "JÁ ESTÁ" correndo; "Já" e "está" (size 80) sobem de y 450/699 para -84/82 e aparecem em fade (1200 a 1534ms). Círculo cresce de 2,17 para 17,7 (1500 a 2253ms) e inunda a tela. Um ponto com rastro (`movealongpath` + `echo`) percorre a cena.
+- **1900 a 2999ms**: ato final em fundo `#B9AE89`: "Organizado" (escala 0→0,9, gira 7,7°→0, letterspacing -1,9→0) sobe de y 860→0, com anéis `radialwipe` vermelhos e outro ponto com rastro.
+- **Câmera**: nulos sobem o conjunto ("tudo" y 0→-403 até 1958ms, nulo 6 y 0→-324 até 2560ms). Saída: opacidade 1→0 de 2733 a 2966ms.
+
+## Editável e cuidado
+
+- Editável: 11 textos. **"Um minuto" existe 2x. "JÁ ESTÁ" (faixa) e "Já" + "está" (size 80) dizem a mesma coisa**: trocar juntos.
+- Card tem dados do exemplo (14 de Maio - 2026, Oftalmologista): trocar por dados do roteiro ou tirar.
+- **Mídia**: 1 PNG 840x840 `blocked-am-internal` (`missing=true`), não viaja com o XML.
+- Fontes Google Fonts (Cal Sans, Montserrat 500/600).
+- 6 formas vetoriais (riscos, ícone, trilhas) são desenho; nenhum texto em vetor.
+- Posição externa deslocada do centro (x 551,2; y 914,5): conferir o pouso.
+- Mesmo motivo de risco da 27 e mesmo ponto com rastro das 27, 29 e 31.
 
 ---
 
-# Peça 29:29 Agenda on-line, você escolhe o horário
+# Peça 29:29 Atendimento com agenda on-line
 
 Export original: `references/pecas/peca-29.xml`
 Canvas 1080x1920, 30fps, fundo #ff000000, duração 3399ms.
-Chegou no lote `projeto_xml.zip` como `projeto parte nao sei 4 (1).xml`, sem nome de peça. Nome e função acima são inferidos do texto, não do usuário.
+Chegou no lote `projeto_xml.zip` sem nome de peça. Nome e função vêm da leitura do XML (keyframes, efeitos, camadas), **sem render no app**: formas e tempos são lidos do arquivo.
 
-## O que é
+## Ficha
 
-Peça nova, versão do usuário, ainda sem análise de movimento. Energia, saída e
-limites de velocidade não foram medidos: ler o XML antes de montar.
-
-## Conteúdo real do XML
-
-- **Textos** (9 slots, ordem do XML): 'Com o'; 'atendimento '; 'sendo..'; 'sendo..'; 'Agenda on-line '; 'Você escolhe o'; 'Você escolhe o'; 'Você escolhe o'; 'horário '.
-- **Fontes**: Montserrat, Cal Sans.
+- **Função**: Promessa em dois atos: atendimento e agenda on-line.
+- **Energia**: 4. 
+- **Texto que cabe** (razão 0,65 a 1,15 do original):
+  - `apoio_ato1`: "Com o", 4 letras, encaixa direto de 3 a 5
+  - `forte_ato1`: "atendimento", 11 letras, encaixa direto de 7 a 13
+  - `eco_ato1`: "sendo..", 5 letras, encaixa direto de 3 a 6
+  - `eco_ato1_copia`: "sendo..", 5 letras, encaixa direto de 3 a 6
+  - `forte_ato2`: "Agenda on-line", 12 letras, encaixa direto de 8 a 14
+  - `apoio_ato2`: "Você escolhe o", 12 letras, encaixa direto de 8 a 14
+  - `apoio_ato2_copia`: "Você escolhe o", 12 letras, encaixa direto de 8 a 14
+  - `apoio_ato2_copia_2`: "Você escolhe o", 12 letras, encaixa direto de 8 a 14
+  - `forte_ato2_b`: "horário", 7 letras, encaixa direto de 5 a 8
+- **Acelerar**: sim, o ato 2 tem ~1s de hold legível (aprox. 2,0 a 2,4s absolutos) que dá pra encurtar.
+- **Desacelerar**: o ato 2 aguenta um hold maior antes do bulge de saída, sem esticar entrada nem saída.
+- **Fontes**: Montserrat (Google Fonts), Cal Sans (Google Fonts).
 - **Mídia**: B660C98091217799377F13C14784F30DA5A569BB.png.
+- **Saída**: Bulge + blur + fade em ~1s (1634 a 2600ms locais, ~2,4 a 3,4s).
+
+## Movimento
+
+- **Ato 1, 0 a 932ms**: grupo em fade 0→1 (166ms) e nulo cai de y 376→640 interno. "Com o" (cinza, Montserrat) desliza pra esquerda com `rastertransform` e letterspacing 1,8→0. "atendimento" (CalSans, `#CD1D28`, escala 1,65) cai de y -153→41 esticando de 0,07x1,65 pra 1,65 com `texttransform`. "sendo.." (duas cópias cinza) entra a partir de 500ms deslizando pra direita. Um sublinhado dourado (`#D0B83A`) desenha parcialmente (0→0,3).
+- **Transição ~800ms**: o nulo do ato 1 sai pra esquerda (x 0→-460, 269 a 933ms) e o ato 2 já entra por cima (overlap de ~130ms).
+- **Ato 2, ~800 a 3399ms**: retângulo cinza `#EAEAEA` entra em fade (300ms), segura e some até 2567ms locais. "Agenda on-line" (CalSans) abre com `radialwipe` num retângulo arredondado e um ícone de rotação vermelho pipoca (escala 0→1→0). "Você escolhe o" cai em três fatias com `wipe` + `rastertransform` (y -347→0) e "horário" (vermelho) desce de y 568→617.
+- **Ponto com rastro** (`movealongpath` + `echo`) cruza o ato 2.
+- **Saída**: `bulge` 0→0,4 e 0→-1, blur 0→0,71 (a partir de ~2034ms locais) e fade do grupo de 2300 a 2600ms locais (~2,4 a 3,4s absolutos).
+
+## Editável e cuidado
+
+- Editável: 9 textos. **"sendo.." existe 2x e "Você escolhe o" 3x** (cópias do efeito de fatia): trocar em todas.
+- "atendimento sendo.." é uma frase com reticências aberta pra outra frase: texto novo tem que ter essa abertura.
+- **Mídia**: 1 PNG 1650x1650 `blocked-am-internal` (`missing=true`).
+- Fontes Google Fonts (Montserrat 500, Cal Sans).
+- Sem texto em vetor. Duas formas vetoriais (sublinhado e trilha).
+- Parte de uma série (28 a 31) do mesmo projeto de agendamento on-line.
 
 ---
 
-# Peça 30:30 Atendimento on-line sem sair de casa
+# Peça 30:30 Atendimento on-line com painel de barras
 
 Export original: `references/pecas/peca-30.xml`
 Canvas 1080x1920, 30fps, fundo #ff000000, duração 2399ms.
-Chegou no lote `projeto_xml.zip` como `projeto parte nao sei 4 (2).xml`, sem nome de peça. Nome e função acima são inferidos do texto, não do usuário.
+Chegou no lote `projeto_xml.zip` sem nome de peça. Nome e função vêm da leitura do XML (keyframes, efeitos, camadas), **sem render no app**: formas e tempos são lidos do arquivo.
 
-## O que é
+## Ficha
 
-Peça nova, versão do usuário, ainda sem análise de movimento. Energia, saída e
-limites de velocidade não foram medidos: ler o XML antes de montar.
-
-## Conteúdo real do XML
-
-- **Textos** (2 slots, ordem do XML): 'atendimento on-line '; 'Sem sair de casa '.
-- **Fontes**: Montserrat, Cal Sans.
+- **Função**: UI: painel com gráfico de barras animado e frase.
+- **Energia**: 4. 
+- **Texto que cabe** (razão 0,65 a 1,15 do original):
+  - `apoio`: "atendimento on-line", 17 letras, encaixa direto de 11 a 20
+  - `forte`: "Sem sair de casa", 13 letras, encaixa direto de 8 a 15
+- **Acelerar**: não; já sai a ~1,6s.
+- **Desacelerar**: o painel fica legível de ~1,2 a 1,6s; dá pra segurar um pouco ali.
+- **Fontes**: Montserrat (Google Fonts), Cal Sans (Google Fonts).
 - **Mídia**: 38F19E574E6515B116BA7D48B69559E31369EF13.png, 7E086A0613F45D7B59A033FAB297E1799CCA985B.png, 8E111FC2D7F6864E37C7B55C137257CA2E5C0C48.png, 2FAFB41ABBE95A91B687F24D482446F46D364103.png.
+- **Saída**: Painel desce com flip em Y (rotY até -62,8°), blur e fade (1,6 a 2,4s).
+
+## Movimento
+
+- **0 a 667ms**: nulo de câmera vem de z -551→0 (push-in); nulo de parallax z -518→397 até 1567ms.
+- **Painel**: retângulo arredondado escuro `#141414` com botão vermelho (escala 0,70→0,97, fade 400 a 734ms), uma forma recolorida por `absent.solid` que cresce de 0 a 1,03 em ~1,1s e **barras `#4B8EA1` que crescem em Y** (0→0,91, 0 a 867ms) e "respiram" (nulos com escala Y 1→0,2→1 entre 499 e 1674ms). Forma `#8692C5` gira até 11° e o grupo todo gira até -38° (1634 a 2354ms).
+- **Textos**: "atendimento on-line" (cinza, Montserrat) desliza de x -147→3 (634 a 1743ms) e encolhe pra metade ao sumir (1534 a 2322ms); "Sem sair de casa" (CalSans, vermelho) entra da direita (x 212→-3, 700 a 2334ms) com `texttransform`.
+- **Anéis magenta `#CA43D9`** (opacidade 0,27) crescem de ~0,3 para 5,1 e 6,6 (500 a 2365ms).
+- **Saída**: nulo desce (y 640→1080, 1167 a 2300ms), `absent.flip` rotY 0→-62,8° (1589 a 2367ms), blur 0→0,56 (1860 a 2367ms) e fade 1825 a 2367ms.
+
+## Editável e cuidado
+
+- Editável: só 2 textos (17 e 13 letras). O resto é painel visual fixo.
+- **Mídia**: 4 PNG `blocked-am-internal` (512x512, 840x840, 3024x1905 e 597x77), todos `missing=true`. Sem eles o painel perde ícones, tela e barra. O 3024x1905 e o 840x840 são os mesmos arquivos das peças 31 e 28.
+- Fontes Google Fonts (Montserrat 500, Cal Sans).
+- Uma forma vetorial (trilha). Sem texto em vetor.
+- Irmã da 31: mesma saída em flip + blur, mesma imagem de tela.
 
 ---
 
@@ -1120,15 +1280,32 @@ limites de velocidade não foram medidos: ler o XML antes de montar.
 
 Export original: `references/pecas/peca-31.xml`
 Canvas 1080x1920, 30fps, fundo #ff000000, duração 2032ms.
-Chegou no lote `projeto_xml.zip` como `projeto parte nao sei 4 (3).xml`, sem nome de peça. Nome e função acima são inferidos do texto, não do usuário.
+Chegou no lote `projeto_xml.zip` sem nome de peça. Nome e função vêm da leitura do XML (keyframes, efeitos, camadas), **sem render no app**: formas e tempos são lidos do arquivo.
 
-## O que é
+## Ficha
 
-Peça nova, versão do usuário, ainda sem análise de movimento. Energia, saída e
-limites de velocidade não foram medidos: ler o XML antes de montar.
-
-## Conteúdo real do XML
-
-- **Textos** (2 slots, ordem do XML): 'Direto pela '; 'plataforma '.
-- **Fontes**: Montserrat, Cal Sans.
+- **Função**: UI: mockup de telas deslizando com frase curta.
+- **Energia**: 3. 
+- **Texto que cabe** (razão 0,65 a 1,15 do original):
+  - `apoio`: "Direto pela", 10 letras, encaixa direto de 6 a 12
+  - `forte`: "plataforma", 10 letras, encaixa direto de 6 a 12
+- **Acelerar**: não; o texto só tem ~1,5s depois do vazio inicial.
+- **Desacelerar**: não esticar; se precisar, cortar os 500ms iniciais (a peça já nasce de 0,5s de ponto verde).
+- **Fontes**: Montserrat (Google Fonts), Cal Sans (Google Fonts).
 - **Mídia**: 8E111FC2D7F6864E37C7B55C137257CA2E5C0C48.png, 70CEEABA17CA2B97D8FEFB3353D89E256ABE4068.png, FD7C91A6F2818931E1B1BBD40CD8EE8ECB79676E.png, 405CE6E961DCFCEE94D142E0D6E548B03199C96E.jpg.
+- **Saída**: Fade com blur de ~330ms (1699 a 2032ms); o flip já chegou plano.
+
+## Movimento
+
+- **0 a 500ms: vazio de texto**. O embed principal começa em 500ms; antes só aparecem o fundo verde `#3CA777` e o ponto com rastro (vermelho, escala 0→0,3→0 em 1633ms, `movealongpath` + `echo`).
+- **500 a 2032ms**: o grupo entra com `absent.flip` rotY -55,6°→0 e blur 0,605→0 (até 1532ms), vindo de x 172→0 interno e escala 1→0,93. "Direto pela" (cinza, Montserrat) desliza de x 42→-83 (1034ms) e "plataforma" (CalSans, vermelho) fica ao lado. Telas (mídia) deslizam da direita pra esquerda (x 379→176).
+- **Ondas verdes `#93CA54`** (opacidade 1→0) crescem de ~0 para 3,5x e 5,4x (500 a 2033ms).
+- **Saída**: nulo sobe y 640→534 (915 a 1533ms), blur volta a 0,455 e opacidade 1→0 de 1699 a 2032ms.
+
+## Editável e cuidado
+
+- Editável: só "Direto pela" e "plataforma" (10 letras cada).
+- **Mídia**: 4 arquivos `blocked-am-internal` (3024x1905, 1920x1080, 1326x2664 e 1168x2129), todos `missing=true`: são screenshots de telas. Sem eles sobra um card vazio.
+- Fontes Google Fonts (Montserrat 500, Cal Sans).
+- Um embed extra de 1545x2309 (as telas) e uma forma vetorial (trilha).
+- Sem texto em vetor. Prioridade baixa: função de UI já coberta melhor pela 30.
