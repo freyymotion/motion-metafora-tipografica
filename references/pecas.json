@@ -1,6 +1,6 @@
 {
   "schema_version": 1,
-  "descricao": "Manifest das 23 pecas da biblioteca. id e o numero do catalogo (identidade pela funcao/conteudo); arquivo e o XML real que contem essa peca. Campos null = nao medido/nao confirmado, nao chutar.",
+  "descricao": "Manifest das 31 pecas da biblioteca. id e o numero do catalogo (identidade pela funcao/conteudo); arquivo e o XML real que contem essa peca. Campos null = nao medido/nao confirmado, nao chutar.",
   "fonte_dos_dados": "Conteudo real dos XMLs em references/pecas/ + funcao/energia/saida do catalogo em references/pecas-xml.md",
   "pecas": [
     {
@@ -1649,6 +1649,944 @@
       "catalogo": {
         "arquivo_na_tabela": "23-fechamento-assinatura.md",
         "export_original_na_ficha": "references/pecas/peca-23.xml",
+        "confere_com_arquivo_real": true
+      },
+      "rotacionada_no_catalogo": false,
+      "pouso_bbox": null,
+      "papeis_cor": null,
+      "ponto_corte_ms": null,
+      "trecho_esticavel": null,
+      "licenca": null
+    },
+    {
+      "id": "24",
+      "nome": "Na frente das pessoas certas",
+      "arquivo": "references/pecas/peca-24.xml",
+      "funcao": "Frase de posicionamento em dois níveis (inferida do texto)",
+      "energia": null,
+      "saida": null,
+      "canvas": {
+        "largura": 1080,
+        "altura": 1920,
+        "fps": 30,
+        "fundo": "#ff000000"
+      },
+      "duracao_ms": 2099,
+      "slots_texto": [
+        {
+          "papel": null,
+          "label": "Ele só está na frente das ",
+          "texto_original": "Ele só está na frente das ",
+          "letras": 20,
+          "editavel": true,
+          "fonte": "PlusJakartaSans-Medium.ttf",
+          "tamanho": 18.0,
+          "wrap_width": 640
+        },
+        {
+          "papel": null,
+          "label": "pessoas certas",
+          "texto_original": "pessoas certas",
+          "letras": 13,
+          "editavel": true,
+          "fonte": "Boldstrom-z87Ml.ttf",
+          "tamanho": 18.0,
+          "wrap_width": 640
+        }
+      ],
+      "texto_vetor_nao_editavel": null,
+      "fontes": [
+        {
+          "nome": "PlusJakartaSans-Medium.ttf",
+          "origem": "imported",
+          "arquivo": "PlusJakartaSans-Medium.ttf",
+          "peso": null,
+          "bruta": "imported?name=PlusJakartaSans-Medium.ttf"
+        },
+        {
+          "nome": "Boldstrom-z87Ml.ttf",
+          "origem": "imported",
+          "arquivo": "Boldstrom-z87Ml.ttf",
+          "peso": null,
+          "bruta": "imported?name=Boldstrom-z87Ml.ttf"
+        }
+      ],
+      "dependencias_midia": [],
+      "catalogo": {
+        "arquivo_na_tabela": "references/pecas/peca-24.xml",
+        "export_original_na_ficha": "references/pecas/peca-24.xml",
+        "confere_com_arquivo_real": true
+      },
+      "rotacionada_no_catalogo": false,
+      "pouso_bbox": null,
+      "papeis_cor": null,
+      "ponto_corte_ms": null,
+      "trecho_esticavel": null,
+      "licenca": null
+    },
+    {
+      "id": "25",
+      "nome": "Venda realizada com notificação",
+      "arquivo": "references/pecas/peca-25.xml",
+      "funcao": "Prova de resultado com notificação de venda e transferência (inferida do texto)",
+      "energia": null,
+      "saida": null,
+      "canvas": {
+        "largura": 1080,
+        "altura": 1920,
+        "fps": 30,
+        "fundo": "#ff000000"
+      },
+      "duracao_ms": 2199,
+      "slots_texto": [
+        {
+          "papel": null,
+          "label": "Quando eu entendi como o marketing realmente funciona",
+          "texto_original": "Quando eu entendi como o marketing realmente funciona",
+          "letras": 46,
+          "editavel": true,
+          "fonte": "CalSans-Regular.ttf",
+          "tamanho": 18.0,
+          "wrap_width": 850
+        },
+        {
+          "papel": null,
+          "label": "Venda Realizada",
+          "texto_original": "Venda Realizada",
+          "letras": 14,
+          "editavel": true,
+          "fonte": "CalSans-Regular.ttf",
+          "tamanho": 18.0,
+          "wrap_width": 641
+        },
+        {
+          "papel": null,
+          "label": "agora",
+          "texto_original": "agora",
+          "letras": 5,
+          "editavel": true,
+          "fonte": "PlusJakartaSans-Medium.ttf",
+          "tamanho": 18.0,
+          "wrap_width": 159
+        },
+        {
+          "papel": null,
+          "label": "Você recebeu uma transferência de R$750",
+          "texto_original": "Você recebeu uma transferência de R$750",
+          "letras": 33,
+          "editavel": true,
+          "fonte": "PlusJakartaSans-Bold.ttf",
+          "tamanho": 18.0,
+          "wrap_width": 1244
+        },
+        {
+          "papel": null,
+          "label": "Venda Realizada",
+          "texto_original": "Venda Realizada",
+          "letras": 14,
+          "editavel": true,
+          "fonte": "CalSans-Regular.ttf",
+          "tamanho": 18.0,
+          "wrap_width": 641
+        },
+        {
+          "papel": null,
+          "label": "agora",
+          "texto_original": "agora",
+          "letras": 5,
+          "editavel": true,
+          "fonte": "PlusJakartaSans-Medium.ttf",
+          "tamanho": 18.0,
+          "wrap_width": 159
+        },
+        {
+          "papel": null,
+          "label": "Você recebeu uma transferência de R$750",
+          "texto_original": "Você recebeu uma transferência de R$750",
+          "letras": 33,
+          "editavel": true,
+          "fonte": "PlusJakartaSans-Bold.ttf",
+          "tamanho": 18.0,
+          "wrap_width": 1244
+        }
+      ],
+      "texto_vetor_nao_editavel": null,
+      "fontes": [
+        {
+          "nome": "CalSans-Regular.ttf",
+          "origem": "imported",
+          "arquivo": "CalSans-Regular.ttf",
+          "peso": null,
+          "bruta": "imported?name=CalSans-Regular.ttf"
+        },
+        {
+          "nome": "PlusJakartaSans-Medium.ttf",
+          "origem": "imported",
+          "arquivo": "PlusJakartaSans-Medium.ttf",
+          "peso": null,
+          "bruta": "imported?name=PlusJakartaSans-Medium.ttf"
+        },
+        {
+          "nome": "PlusJakartaSans-Bold.ttf",
+          "origem": "imported",
+          "arquivo": "PlusJakartaSans-Bold.ttf",
+          "peso": null,
+          "bruta": "imported?name=PlusJakartaSans-Bold.ttf"
+        }
+      ],
+      "dependencias_midia": [
+        {
+          "arquivo": "ED65EF5961B4509FF15A68C06804AA1E4F1E562F.PNG",
+          "tipo": "image/png",
+          "uri": "file:/data/user/0/app.absentmotion/files/media/p1798120972036/ED65EF5961B4509FF15A68C06804AA1E4F1E562F_1.PNG",
+          "uri_tipo": "caminho_local_celular",
+          "missing": null,
+          "largura": null,
+          "altura": null
+        },
+        {
+          "arquivo": "F580B05EB552309C9C52C0DAB22FE2D44A2F0DE8.JPG",
+          "tipo": "image/jpeg",
+          "uri": "file:/data/user/0/app.absentmotion/files/media/p1798120972036/F580B05EB552309C9C52C0DAB22FE2D44A2F0DE8_1.JPG",
+          "uri_tipo": "caminho_local_celular",
+          "missing": null,
+          "largura": null,
+          "altura": null
+        }
+      ],
+      "catalogo": {
+        "arquivo_na_tabela": "references/pecas/peca-25.xml",
+        "export_original_na_ficha": "references/pecas/peca-25.xml",
+        "confere_com_arquivo_real": true
+      },
+      "rotacionada_no_catalogo": false,
+      "pouso_bbox": null,
+      "papeis_cor": null,
+      "ponto_corte_ms": null,
+      "trecho_esticavel": null,
+      "licenca": null
+    },
+    {
+      "id": "26",
+      "nome": "Estratégia exclusiva com serviços",
+      "arquivo": "references/pecas/peca-26.xml",
+      "funcao": "Promessa com lista de serviços (inferida do texto)",
+      "energia": null,
+      "saida": null,
+      "canvas": {
+        "largura": 1080,
+        "altura": 1920,
+        "fps": 30,
+        "fundo": "#ff000000"
+      },
+      "duracao_ms": 2532,
+      "slots_texto": [
+        {
+          "papel": null,
+          "label": "Você terá uma estratégia ",
+          "texto_original": "Você terá uma estratégia ",
+          "letras": 21,
+          "editavel": true,
+          "fonte": "PlusJakartaSans-Medium.ttf",
+          "tamanho": 18.0,
+          "wrap_width": 837
+        },
+        {
+          "papel": null,
+          "label": "exclusiva para o seu mercado",
+          "texto_original": "exclusiva para o seu mercado",
+          "letras": 24,
+          "editavel": true,
+          "fonte": "CalSans-Regular.ttf",
+          "tamanho": 18.0,
+          "wrap_width": 837
+        },
+        {
+          "papel": null,
+          "label": "Marketing de Conteúdo",
+          "texto_original": "Marketing de Conteúdo",
+          "letras": 19,
+          "editavel": true,
+          "fonte": "CalSans-Regular.ttf",
+          "tamanho": 18.0,
+          "wrap_width": 640
+        },
+        {
+          "papel": null,
+          "label": "Google Ads ",
+          "texto_original": "Google Ads ",
+          "letras": 9,
+          "editavel": true,
+          "fonte": "CalSans-Regular.ttf",
+          "tamanho": 18.0,
+          "wrap_width": 640
+        },
+        {
+          "papel": null,
+          "label": "Automação",
+          "texto_original": "Automação",
+          "letras": 9,
+          "editavel": true,
+          "fonte": "CalSans-Regular.ttf",
+          "tamanho": 18.0,
+          "wrap_width": 640
+        }
+      ],
+      "texto_vetor_nao_editavel": null,
+      "fontes": [
+        {
+          "nome": "PlusJakartaSans-Medium.ttf",
+          "origem": "imported",
+          "arquivo": "PlusJakartaSans-Medium.ttf",
+          "peso": null,
+          "bruta": "imported?name=PlusJakartaSans-Medium.ttf"
+        },
+        {
+          "nome": "CalSans-Regular.ttf",
+          "origem": "imported",
+          "arquivo": "CalSans-Regular.ttf",
+          "peso": null,
+          "bruta": "imported?name=CalSans-Regular.ttf"
+        }
+      ],
+      "dependencias_midia": [],
+      "catalogo": {
+        "arquivo_na_tabela": "references/pecas/peca-26.xml",
+        "export_original_na_ficha": "references/pecas/peca-26.xml",
+        "confere_com_arquivo_real": true
+      },
+      "rotacionada_no_catalogo": false,
+      "pouso_bbox": null,
+      "papeis_cor": null,
+      "ponto_corte_ms": null,
+      "trecho_esticavel": null,
+      "licenca": null
+    },
+    {
+      "id": "27",
+      "nome": "Onde tudo é simples",
+      "arquivo": "references/pecas/peca-27.xml",
+      "funcao": "Benefício de simplicidade em frases curtas (inferida do texto)",
+      "energia": null,
+      "saida": null,
+      "canvas": {
+        "largura": 1080,
+        "altura": 1920,
+        "fps": 30,
+        "fundo": "#ff000000"
+      },
+      "duracao_ms": 2865,
+      "slots_texto": [
+        {
+          "papel": null,
+          "label": "intuitiva ",
+          "texto_original": "intuitiva ",
+          "letras": 9,
+          "editavel": true,
+          "fonte": "Cal Sans",
+          "tamanho": 32.0,
+          "wrap_width": 371
+        },
+        {
+          "papel": null,
+          "label": "Onde tudo é",
+          "texto_original": "Onde tudo é",
+          "letras": 9,
+          "editavel": true,
+          "fonte": "Cal Sans",
+          "tamanho": 18.0,
+          "wrap_width": 314
+        },
+        {
+          "papel": null,
+          "label": "simples ",
+          "texto_original": "simples ",
+          "letras": 7,
+          "editavel": true,
+          "fonte": "Cal Sans",
+          "tamanho": 18.0,
+          "wrap_width": 314
+        },
+        {
+          "papel": null,
+          "label": "simples ",
+          "texto_original": "simples ",
+          "letras": 7,
+          "editavel": true,
+          "fonte": "Cal Sans",
+          "tamanho": 18.0,
+          "wrap_width": 314
+        },
+        {
+          "papel": null,
+          "label": "Direto ao ponto",
+          "texto_original": "Direto ao ponto",
+          "letras": 13,
+          "editavel": true,
+          "fonte": "Cal Sans",
+          "tamanho": 18.0,
+          "wrap_width": 551
+        },
+        {
+          "papel": null,
+          "label": "Direto ao ponto",
+          "texto_original": "Direto ao ponto",
+          "letras": 13,
+          "editavel": true,
+          "fonte": "Cal Sans",
+          "tamanho": 18.0,
+          "wrap_width": 543
+        },
+        {
+          "papel": null,
+          "label": "Direto ao ponto",
+          "texto_original": "Direto ao ponto",
+          "letras": 13,
+          "editavel": true,
+          "fonte": "Cal Sans",
+          "tamanho": 18.0,
+          "wrap_width": 553
+        }
+      ],
+      "texto_vetor_nao_editavel": null,
+      "fontes": [
+        {
+          "nome": "Cal Sans",
+          "origem": "googlefonts",
+          "arquivo": null,
+          "peso": 400,
+          "bruta": "googlefonts?name=Cal Sans&weight=400"
+        }
+      ],
+      "dependencias_midia": [],
+      "catalogo": {
+        "arquivo_na_tabela": "references/pecas/peca-27.xml",
+        "export_original_na_ficha": "references/pecas/peca-27.xml",
+        "confere_com_arquivo_real": true
+      },
+      "rotacionada_no_catalogo": false,
+      "pouso_bbox": null,
+      "papeis_cor": null,
+      "ponto_corte_ms": null,
+      "trecho_esticavel": null,
+      "licenca": null
+    },
+    {
+      "id": "28",
+      "nome": "Agendamento já está organizado",
+      "arquivo": "references/pecas/peca-28.xml",
+      "funcao": "Benefício de agendamento com card de data e consulta (inferida do texto)",
+      "energia": null,
+      "saida": null,
+      "canvas": {
+        "largura": 1080,
+        "altura": 1920,
+        "fps": 30,
+        "fundo": "#ff000000"
+      },
+      "duracao_ms": 2999,
+      "slots_texto": [
+        {
+          "papel": null,
+          "label": "Um minuto",
+          "texto_original": "Um minuto",
+          "letras": 8,
+          "editavel": true,
+          "fonte": "Cal Sans",
+          "tamanho": 18.0,
+          "wrap_width": 866
+        },
+        {
+          "papel": null,
+          "label": "Seu",
+          "texto_original": "Seu",
+          "letras": 3,
+          "editavel": true,
+          "fonte": "Cal Sans",
+          "tamanho": 18.0,
+          "wrap_width": 165
+        },
+        {
+          "papel": null,
+          "label": "Um minuto",
+          "texto_original": "Um minuto",
+          "letras": 8,
+          "editavel": true,
+          "fonte": "Cal Sans",
+          "tamanho": 18.0,
+          "wrap_width": 866
+        },
+        {
+          "papel": null,
+          "label": "agendamento",
+          "texto_original": "agendamento",
+          "letras": 11,
+          "editavel": true,
+          "fonte": "Cal Sans",
+          "tamanho": 18.0,
+          "wrap_width": 866
+        },
+        {
+          "papel": null,
+          "label": "Agendamento ",
+          "texto_original": "Agendamento ",
+          "letras": 11,
+          "editavel": true,
+          "fonte": "Cal Sans",
+          "tamanho": 18.0,
+          "wrap_width": 641
+        },
+        {
+          "papel": null,
+          "label": "14 de Maio - 2026",
+          "texto_original": "14 de Maio - 2026",
+          "letras": 12,
+          "editavel": true,
+          "fonte": "Montserrat",
+          "tamanho": 18.0,
+          "wrap_width": 641
+        },
+        {
+          "papel": null,
+          "label": "Oftalmologista ",
+          "texto_original": "Oftalmologista ",
+          "letras": 14,
+          "editavel": true,
+          "fonte": "Montserrat",
+          "tamanho": 18.0,
+          "wrap_width": 641
+        },
+        {
+          "papel": null,
+          "label": "JÁ ESTÁ",
+          "texto_original": "JÁ ESTÁ",
+          "letras": 6,
+          "editavel": true,
+          "fonte": "Cal Sans",
+          "tamanho": 18.0,
+          "wrap_width": 289
+        },
+        {
+          "papel": null,
+          "label": "Já ",
+          "texto_original": "Já ",
+          "letras": 2,
+          "editavel": true,
+          "fonte": "Cal Sans",
+          "tamanho": 80.0,
+          "wrap_width": 266
+        },
+        {
+          "papel": null,
+          "label": "está",
+          "texto_original": "está",
+          "letras": 4,
+          "editavel": true,
+          "fonte": "Cal Sans",
+          "tamanho": 80.0,
+          "wrap_width": 561
+        },
+        {
+          "papel": null,
+          "label": "Organizado ",
+          "texto_original": "Organizado ",
+          "letras": 10,
+          "editavel": true,
+          "fonte": "Cal Sans",
+          "tamanho": 18.0,
+          "wrap_width": 632
+        }
+      ],
+      "texto_vetor_nao_editavel": null,
+      "fontes": [
+        {
+          "nome": "Cal Sans",
+          "origem": "googlefonts",
+          "arquivo": null,
+          "peso": 400,
+          "bruta": "googlefonts?name=Cal Sans&weight=400"
+        },
+        {
+          "nome": "Montserrat",
+          "origem": "googlefonts",
+          "arquivo": null,
+          "peso": 500,
+          "bruta": "googlefonts?name=Montserrat&weight=500"
+        },
+        {
+          "nome": "Montserrat",
+          "origem": "googlefonts",
+          "arquivo": null,
+          "peso": 600,
+          "bruta": "googlefonts?name=Montserrat&weight=600"
+        }
+      ],
+      "dependencias_midia": [
+        {
+          "arquivo": "7E086A0613F45D7B59A033FAB297E1799CCA985B.png",
+          "tipo": "image/png",
+          "uri": "blocked-am-internal:///7E086A0613F45D7B59A033FAB297E1799CCA985B.png",
+          "uri_tipo": "interna_bloqueada",
+          "missing": true,
+          "largura": null,
+          "altura": null
+        }
+      ],
+      "catalogo": {
+        "arquivo_na_tabela": "references/pecas/peca-28.xml",
+        "export_original_na_ficha": "references/pecas/peca-28.xml",
+        "confere_com_arquivo_real": true
+      },
+      "rotacionada_no_catalogo": false,
+      "pouso_bbox": null,
+      "papeis_cor": null,
+      "ponto_corte_ms": null,
+      "trecho_esticavel": null,
+      "licenca": null
+    },
+    {
+      "id": "29",
+      "nome": "Agenda on-line, você escolhe o horário",
+      "arquivo": "references/pecas/peca-29.xml",
+      "funcao": "Benefício de agenda on-line (inferida do texto)",
+      "energia": null,
+      "saida": null,
+      "canvas": {
+        "largura": 1080,
+        "altura": 1920,
+        "fps": 30,
+        "fundo": "#ff000000"
+      },
+      "duracao_ms": 3399,
+      "slots_texto": [
+        {
+          "papel": null,
+          "label": "Com o",
+          "texto_original": "Com o",
+          "letras": 4,
+          "editavel": true,
+          "fonte": "Montserrat",
+          "tamanho": 18.0,
+          "wrap_width": 406
+        },
+        {
+          "papel": null,
+          "label": "atendimento ",
+          "texto_original": "atendimento ",
+          "letras": 11,
+          "editavel": true,
+          "fonte": "Cal Sans",
+          "tamanho": 18.0,
+          "wrap_width": 338
+        },
+        {
+          "papel": null,
+          "label": "sendo..",
+          "texto_original": "sendo..",
+          "letras": 5,
+          "editavel": true,
+          "fonte": "Cal Sans",
+          "tamanho": 18.0,
+          "wrap_width": 203
+        },
+        {
+          "papel": null,
+          "label": "sendo..",
+          "texto_original": "sendo..",
+          "letras": 5,
+          "editavel": true,
+          "fonte": "Cal Sans",
+          "tamanho": 18.0,
+          "wrap_width": 203
+        },
+        {
+          "papel": null,
+          "label": "Agenda on-line ",
+          "texto_original": "Agenda on-line ",
+          "letras": 12,
+          "editavel": true,
+          "fonte": "Cal Sans",
+          "tamanho": 18.0,
+          "wrap_width": 400
+        },
+        {
+          "papel": null,
+          "label": "Você escolhe o",
+          "texto_original": "Você escolhe o",
+          "letras": 12,
+          "editavel": true,
+          "fonte": "Montserrat",
+          "tamanho": 18.0,
+          "wrap_width": 640
+        },
+        {
+          "papel": null,
+          "label": "Você escolhe o",
+          "texto_original": "Você escolhe o",
+          "letras": 12,
+          "editavel": true,
+          "fonte": "Montserrat",
+          "tamanho": 18.0,
+          "wrap_width": 640
+        },
+        {
+          "papel": null,
+          "label": "Você escolhe o",
+          "texto_original": "Você escolhe o",
+          "letras": 12,
+          "editavel": true,
+          "fonte": "Montserrat",
+          "tamanho": 18.0,
+          "wrap_width": 640
+        },
+        {
+          "papel": null,
+          "label": "horário ",
+          "texto_original": "horário ",
+          "letras": 7,
+          "editavel": true,
+          "fonte": "Cal Sans",
+          "tamanho": 18.0,
+          "wrap_width": 212
+        }
+      ],
+      "texto_vetor_nao_editavel": null,
+      "fontes": [
+        {
+          "nome": "Montserrat",
+          "origem": "googlefonts",
+          "arquivo": null,
+          "peso": 500,
+          "bruta": "googlefonts?name=Montserrat&weight=500"
+        },
+        {
+          "nome": "Cal Sans",
+          "origem": "googlefonts",
+          "arquivo": null,
+          "peso": 400,
+          "bruta": "googlefonts?name=Cal Sans&weight=400"
+        }
+      ],
+      "dependencias_midia": [
+        {
+          "arquivo": "B660C98091217799377F13C14784F30DA5A569BB.png",
+          "tipo": "image/png",
+          "uri": "blocked-am-internal:///B660C98091217799377F13C14784F30DA5A569BB.png",
+          "uri_tipo": "interna_bloqueada",
+          "missing": true,
+          "largura": null,
+          "altura": null
+        }
+      ],
+      "catalogo": {
+        "arquivo_na_tabela": "references/pecas/peca-29.xml",
+        "export_original_na_ficha": "references/pecas/peca-29.xml",
+        "confere_com_arquivo_real": true
+      },
+      "rotacionada_no_catalogo": false,
+      "pouso_bbox": null,
+      "papeis_cor": null,
+      "ponto_corte_ms": null,
+      "trecho_esticavel": null,
+      "licenca": null
+    },
+    {
+      "id": "30",
+      "nome": "Atendimento on-line sem sair de casa",
+      "arquivo": "references/pecas/peca-30.xml",
+      "funcao": "Benefício de atendimento on-line (inferida do texto)",
+      "energia": null,
+      "saida": null,
+      "canvas": {
+        "largura": 1080,
+        "altura": 1920,
+        "fps": 30,
+        "fundo": "#ff000000"
+      },
+      "duracao_ms": 2399,
+      "slots_texto": [
+        {
+          "papel": null,
+          "label": "atendimento on-line ",
+          "texto_original": "atendimento on-line ",
+          "letras": 17,
+          "editavel": true,
+          "fonte": "Montserrat",
+          "tamanho": 18.0,
+          "wrap_width": 640
+        },
+        {
+          "papel": null,
+          "label": "Sem sair de casa ",
+          "texto_original": "Sem sair de casa ",
+          "letras": 13,
+          "editavel": true,
+          "fonte": "Cal Sans",
+          "tamanho": 18.0,
+          "wrap_width": 640
+        }
+      ],
+      "texto_vetor_nao_editavel": null,
+      "fontes": [
+        {
+          "nome": "Montserrat",
+          "origem": "googlefonts",
+          "arquivo": null,
+          "peso": 500,
+          "bruta": "googlefonts?name=Montserrat&weight=500"
+        },
+        {
+          "nome": "Cal Sans",
+          "origem": "googlefonts",
+          "arquivo": null,
+          "peso": 400,
+          "bruta": "googlefonts?name=Cal Sans&weight=400"
+        }
+      ],
+      "dependencias_midia": [
+        {
+          "arquivo": "38F19E574E6515B116BA7D48B69559E31369EF13.png",
+          "tipo": "image/png",
+          "uri": "blocked-am-internal:///38F19E574E6515B116BA7D48B69559E31369EF13.png",
+          "uri_tipo": "interna_bloqueada",
+          "missing": true,
+          "largura": null,
+          "altura": null
+        },
+        {
+          "arquivo": "7E086A0613F45D7B59A033FAB297E1799CCA985B.png",
+          "tipo": "image/png",
+          "uri": "blocked-am-internal:///7E086A0613F45D7B59A033FAB297E1799CCA985B.png",
+          "uri_tipo": "interna_bloqueada",
+          "missing": true,
+          "largura": null,
+          "altura": null
+        },
+        {
+          "arquivo": "8E111FC2D7F6864E37C7B55C137257CA2E5C0C48.png",
+          "tipo": "image/png",
+          "uri": "blocked-am-internal:///8E111FC2D7F6864E37C7B55C137257CA2E5C0C48.png",
+          "uri_tipo": "interna_bloqueada",
+          "missing": true,
+          "largura": null,
+          "altura": null
+        },
+        {
+          "arquivo": "2FAFB41ABBE95A91B687F24D482446F46D364103.png",
+          "tipo": "image/png",
+          "uri": "blocked-am-internal:///2FAFB41ABBE95A91B687F24D482446F46D364103.png",
+          "uri_tipo": "interna_bloqueada",
+          "missing": true,
+          "largura": null,
+          "altura": null
+        }
+      ],
+      "catalogo": {
+        "arquivo_na_tabela": "references/pecas/peca-30.xml",
+        "export_original_na_ficha": "references/pecas/peca-30.xml",
+        "confere_com_arquivo_real": true
+      },
+      "rotacionada_no_catalogo": false,
+      "pouso_bbox": null,
+      "papeis_cor": null,
+      "ponto_corte_ms": null,
+      "trecho_esticavel": null,
+      "licenca": null
+    },
+    {
+      "id": "31",
+      "nome": "Direto pela plataforma",
+      "arquivo": "references/pecas/peca-31.xml",
+      "funcao": "Benefício de uso direto pela plataforma (inferida do texto)",
+      "energia": null,
+      "saida": null,
+      "canvas": {
+        "largura": 1080,
+        "altura": 1920,
+        "fps": 30,
+        "fundo": "#ff000000"
+      },
+      "duracao_ms": 2032,
+      "slots_texto": [
+        {
+          "papel": null,
+          "label": "Direto pela ",
+          "texto_original": "Direto pela ",
+          "letras": 10,
+          "editavel": true,
+          "fonte": "Montserrat",
+          "tamanho": 18.0,
+          "wrap_width": 640
+        },
+        {
+          "papel": null,
+          "label": "plataforma ",
+          "texto_original": "plataforma ",
+          "letras": 10,
+          "editavel": true,
+          "fonte": "Cal Sans",
+          "tamanho": 18.0,
+          "wrap_width": 307
+        }
+      ],
+      "texto_vetor_nao_editavel": null,
+      "fontes": [
+        {
+          "nome": "Montserrat",
+          "origem": "googlefonts",
+          "arquivo": null,
+          "peso": 500,
+          "bruta": "googlefonts?name=Montserrat&weight=500"
+        },
+        {
+          "nome": "Cal Sans",
+          "origem": "googlefonts",
+          "arquivo": null,
+          "peso": 400,
+          "bruta": "googlefonts?name=Cal Sans&weight=400"
+        }
+      ],
+      "dependencias_midia": [
+        {
+          "arquivo": "8E111FC2D7F6864E37C7B55C137257CA2E5C0C48.png",
+          "tipo": "image/png",
+          "uri": "blocked-am-internal:///8E111FC2D7F6864E37C7B55C137257CA2E5C0C48.png",
+          "uri_tipo": "interna_bloqueada",
+          "missing": true,
+          "largura": null,
+          "altura": null
+        },
+        {
+          "arquivo": "70CEEABA17CA2B97D8FEFB3353D89E256ABE4068.png",
+          "tipo": "image/png",
+          "uri": "blocked-am-internal:///70CEEABA17CA2B97D8FEFB3353D89E256ABE4068.png",
+          "uri_tipo": "interna_bloqueada",
+          "missing": true,
+          "largura": null,
+          "altura": null
+        },
+        {
+          "arquivo": "FD7C91A6F2818931E1B1BBD40CD8EE8ECB79676E.png",
+          "tipo": "image/png",
+          "uri": "blocked-am-internal:///FD7C91A6F2818931E1B1BBD40CD8EE8ECB79676E.png",
+          "uri_tipo": "interna_bloqueada",
+          "missing": true,
+          "largura": null,
+          "altura": null
+        },
+        {
+          "arquivo": "405CE6E961DCFCEE94D142E0D6E548B03199C96E.jpg",
+          "tipo": "image/jpeg",
+          "uri": "blocked-am-internal:///405CE6E961DCFCEE94D142E0D6E548B03199C96E.jpg",
+          "uri_tipo": "interna_bloqueada",
+          "missing": true,
+          "largura": null,
+          "altura": null
+        }
+      ],
+      "catalogo": {
+        "arquivo_na_tabela": "references/pecas/peca-31.xml",
+        "export_original_na_ficha": "references/pecas/peca-31.xml",
         "confere_com_arquivo_real": true
       },
       "rotacionada_no_catalogo": false,

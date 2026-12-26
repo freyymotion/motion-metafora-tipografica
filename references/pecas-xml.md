@@ -58,6 +58,14 @@ entre catálogo, manifest e XMLs, rodar `python3 scripts/validar_pecas.py`
 | 21 CTA urgência | `references/pecas/peca-21.xml` | Número contando pra baixo | 4 | 1800ms | Encolhe, sobe, blur e fade |
 | 22 CTA lateral | `references/pecas/peca-22.xml` | Frases se encontrando dos lados | 3 | 4765ms | Cada frase volta pro seu lado, cauda preta cortar |
 | 23 Fechamento assinatura | `references/pecas/peca-23.xml` | Logo em círculo com slogan | 3 | 4632ms | Hold até 2,43s, depois fade longo |
+| 24 Na frente das pessoas certas | `references/pecas/peca-24.xml` | Frase de posicionamento em dois níveis (inferida do texto) | não medida | 2099ms | não medida |
+| 25 Venda realizada com notificação | `references/pecas/peca-25.xml` | Prova de resultado com notificação de venda e transferência (inferida do texto) | não medida | 2199ms | não medida |
+| 26 Estratégia exclusiva com serviços | `references/pecas/peca-26.xml` | Promessa com lista de serviços (inferida do texto) | não medida | 2532ms | não medida |
+| 27 Onde tudo é simples | `references/pecas/peca-27.xml` | Benefício de simplicidade em frases curtas (inferida do texto) | não medida | 2865ms | não medida |
+| 28 Agendamento já está organizado | `references/pecas/peca-28.xml` | Benefício de agendamento com card de data e consulta (inferida do texto) | não medida | 2999ms | não medida |
+| 29 Agenda on-line, você escolhe o horário | `references/pecas/peca-29.xml` | Benefício de agenda on-line (inferida do texto) | não medida | 3399ms | não medida |
+| 30 Atendimento on-line sem sair de casa | `references/pecas/peca-30.xml` | Benefício de atendimento on-line (inferida do texto) | não medida | 2399ms | não medida |
+| 31 Direto pela plataforma | `references/pecas/peca-31.xml` | Benefício de uso direto pela plataforma (inferida do texto) | não medida | 2032ms | não medida |
 
 A peça 01 chegou duas vezes, a segunda cópia é idêntica e não
 virou peça nova. A peça 10 chegou depois, por limite de envio,
@@ -972,3 +980,155 @@ roxo se desenhando.
 - Círculo azul e sublinhado roxo são cores diferentes: ao
   trocar a cor da marca, trocar os dois se a ideia for uma cor
   só.
+
+---
+
+# Peça 24:24 Na frente das pessoas certas
+
+Export original: `references/pecas/peca-24.xml`
+Canvas 1080x1920, 30fps, fundo #ff000000, duração 2099ms.
+Chegou no lote `projeto_xml.zip` como `projeto parte nao sei 1.xml`, sem nome de peça. Nome e função acima são inferidos do texto, não do usuário.
+
+## O que é
+
+Peça nova, versão do usuário, ainda sem análise de movimento. Energia, saída e
+limites de velocidade não foram medidos: ler o XML antes de montar.
+
+## Conteúdo real do XML
+
+- **Textos** (2 slots, ordem do XML): 'Ele só está na frente das '; 'pessoas certas'.
+- **Fontes**: PlusJakartaSans-Medium.ttf, Boldstrom-z87Ml.ttf.
+- **Mídia**: nenhuma.
+
+---
+
+# Peça 25:25 Venda realizada com notificação
+
+Export original: `references/pecas/peca-25.xml`
+Canvas 1080x1920, 30fps, fundo #ff000000, duração 2199ms.
+Chegou no lote `projeto_xml.zip` como `projeto parte nao sei 2.xml`, sem nome de peça. Nome e função acima são inferidos do texto, não do usuário.
+
+## O que é
+
+Peça nova, versão do usuário, ainda sem análise de movimento. Energia, saída e
+limites de velocidade não foram medidos: ler o XML antes de montar.
+
+## Conteúdo real do XML
+
+- **Textos** (7 slots, ordem do XML): 'Quando eu entendi como o marketing realmente funciona'; 'Venda Realizada'; 'agora'; 'Você recebeu uma transferência de R$750'; 'Venda Realizada'; 'agora'; 'Você recebeu uma transferência de R$750'.
+- **Fontes**: CalSans-Regular.ttf, PlusJakartaSans-Medium.ttf, PlusJakartaSans-Bold.ttf.
+- **Mídia**: ED65EF5961B4509FF15A68C06804AA1E4F1E562F.PNG, F580B05EB552309C9C52C0DAB22FE2D44A2F0DE8.JPG.
+
+---
+
+# Peça 26:26 Estratégia exclusiva com serviços
+
+Export original: `references/pecas/peca-26.xml`
+Canvas 1080x1920, 30fps, fundo #ff000000, duração 2532ms.
+Chegou no lote `projeto_xml.zip` como `projeto parte nao sei 3.xml`, sem nome de peça. Nome e função acima são inferidos do texto, não do usuário.
+
+## O que é
+
+Peça nova, versão do usuário, ainda sem análise de movimento. Energia, saída e
+limites de velocidade não foram medidos: ler o XML antes de montar.
+
+## Conteúdo real do XML
+
+- **Textos** (5 slots, ordem do XML): 'Você terá uma estratégia '; 'exclusiva para o seu mercado'; 'Marketing de Conteúdo'; 'Google Ads '; 'Automação'.
+- **Fontes**: PlusJakartaSans-Medium.ttf, CalSans-Regular.ttf.
+- **Mídia**: nenhuma.
+
+---
+
+# Peça 27:27 Onde tudo é simples
+
+Export original: `references/pecas/peca-27.xml`
+Canvas 1080x1920, 30fps, fundo #ff000000, duração 2865ms.
+Chegou no lote `projeto_xml.zip` como `projeto parte nao sei 3 (1).xml`, sem nome de peça. Nome e função acima são inferidos do texto, não do usuário.
+
+## O que é
+
+Peça nova, versão do usuário, ainda sem análise de movimento. Energia, saída e
+limites de velocidade não foram medidos: ler o XML antes de montar.
+
+## Conteúdo real do XML
+
+- **Textos** (7 slots, ordem do XML): 'intuitiva '; 'Onde tudo é'; 'simples '; 'simples '; 'Direto ao ponto'; 'Direto ao ponto'; 'Direto ao ponto'.
+- **Fontes**: Cal Sans.
+- **Mídia**: nenhuma.
+
+---
+
+# Peça 28:28 Agendamento já está organizado
+
+Export original: `references/pecas/peca-28.xml`
+Canvas 1080x1920, 30fps, fundo #ff000000, duração 2999ms.
+Chegou no lote `projeto_xml.zip` como `projeto parte nao sei 4.xml`, sem nome de peça. Nome e função acima são inferidos do texto, não do usuário.
+
+## O que é
+
+Peça nova, versão do usuário, ainda sem análise de movimento. Energia, saída e
+limites de velocidade não foram medidos: ler o XML antes de montar.
+
+## Conteúdo real do XML
+
+- **Textos** (11 slots, ordem do XML): 'Um minuto'; 'Seu'; 'Um minuto'; 'agendamento'; 'Agendamento '; '14 de Maio - 2026'; 'Oftalmologista '; 'JÁ ESTÁ'; 'Já '; 'está'; 'Organizado '.
+- **Fontes**: Cal Sans, Montserrat, Montserrat.
+- **Mídia**: 7E086A0613F45D7B59A033FAB297E1799CCA985B.png.
+
+---
+
+# Peça 29:29 Agenda on-line, você escolhe o horário
+
+Export original: `references/pecas/peca-29.xml`
+Canvas 1080x1920, 30fps, fundo #ff000000, duração 3399ms.
+Chegou no lote `projeto_xml.zip` como `projeto parte nao sei 4 (1).xml`, sem nome de peça. Nome e função acima são inferidos do texto, não do usuário.
+
+## O que é
+
+Peça nova, versão do usuário, ainda sem análise de movimento. Energia, saída e
+limites de velocidade não foram medidos: ler o XML antes de montar.
+
+## Conteúdo real do XML
+
+- **Textos** (9 slots, ordem do XML): 'Com o'; 'atendimento '; 'sendo..'; 'sendo..'; 'Agenda on-line '; 'Você escolhe o'; 'Você escolhe o'; 'Você escolhe o'; 'horário '.
+- **Fontes**: Montserrat, Cal Sans.
+- **Mídia**: B660C98091217799377F13C14784F30DA5A569BB.png.
+
+---
+
+# Peça 30:30 Atendimento on-line sem sair de casa
+
+Export original: `references/pecas/peca-30.xml`
+Canvas 1080x1920, 30fps, fundo #ff000000, duração 2399ms.
+Chegou no lote `projeto_xml.zip` como `projeto parte nao sei 4 (2).xml`, sem nome de peça. Nome e função acima são inferidos do texto, não do usuário.
+
+## O que é
+
+Peça nova, versão do usuário, ainda sem análise de movimento. Energia, saída e
+limites de velocidade não foram medidos: ler o XML antes de montar.
+
+## Conteúdo real do XML
+
+- **Textos** (2 slots, ordem do XML): 'atendimento on-line '; 'Sem sair de casa '.
+- **Fontes**: Montserrat, Cal Sans.
+- **Mídia**: 38F19E574E6515B116BA7D48B69559E31369EF13.png, 7E086A0613F45D7B59A033FAB297E1799CCA985B.png, 8E111FC2D7F6864E37C7B55C137257CA2E5C0C48.png, 2FAFB41ABBE95A91B687F24D482446F46D364103.png.
+
+---
+
+# Peça 31:31 Direto pela plataforma
+
+Export original: `references/pecas/peca-31.xml`
+Canvas 1080x1920, 30fps, fundo #ff000000, duração 2032ms.
+Chegou no lote `projeto_xml.zip` como `projeto parte nao sei 4 (3).xml`, sem nome de peça. Nome e função acima são inferidos do texto, não do usuário.
+
+## O que é
+
+Peça nova, versão do usuário, ainda sem análise de movimento. Energia, saída e
+limites de velocidade não foram medidos: ler o XML antes de montar.
+
+## Conteúdo real do XML
+
+- **Textos** (2 slots, ordem do XML): 'Direto pela '; 'plataforma '.
+- **Fontes**: Montserrat, Cal Sans.
+- **Mídia**: 8E111FC2D7F6864E37C7B55C137257CA2E5C0C48.png, 70CEEABA17CA2B97D8FEFB3353D89E256ABE4068.png, FD7C91A6F2818931E1B1BBD40CD8EE8ECB79676E.png, 405CE6E961DCFCEE94D142E0D6E548B03199C96E.jpg.

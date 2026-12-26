@@ -1,0 +1,534 @@
+<?xml version='1.0' encoding='UTF-8' ?>
+<scene title="projeto parte nao sei 4" width="1080" height="1920" exportWidth="1080" exportHeight="1920" precompose="dynamicResolution" bgcolor="#ff000000" totalTime="3399" fps="30" depthOrder="true" amver="1002592" ffver="106" am="app.absentmotion" amplatform="android" retime="freeze" retimeAdaptFPS="false" modifiedTime="1798254325640">
+  <media uri="blocked-am-internal:///B660C98091217799377F13C14784F30DA5A569BB.png" type="image/png" size="38621" infoUpdated="1787543958121" width="1650" height="1650" missing="true" />
+  <embedScene id="16483032" label="Agrupar e máscara 13" startTime="0" endTime="932" fillType="intrinsic" outTime="932">
+    <transform>
+      <location value="551.214111,914.542358,0.000000" />
+      <scale value="1.726340,1.726340" />
+      <opacity>
+        <kf t="0.178112" v="1.000000" />
+        <kf t="0.000000" v="0.000000" />
+      </opacity>
+    </transform>
+    <fillColor value="#FF000000" />
+    <scene title="" width="722" height="1282" exportWidth="1920" exportHeight="1080" bgcolor="#00000000" totalTime="932" fps="30" modifiedTime="0" amver="865" ffver="107" am="com.alightcreative.motion/6.2.58" amplatform="ios" precompose="dynamicResolution" retime="off">
+      <text id="16483033" label="Com o" parent="16483034" startTime="0" endTime="932" fillType="color" size="18.000000" font="googlefonts?name=Montserrat&amp;weight=500" wrapWidth="406" align="left" textMetrics="pixel">
+        <transform>
+          <location>
+            <kf t="0.965665" v="-68.698364,-6.291260,0.000000" e="elastic 0.3076324 1.0 0.4299123 1.0" />
+            <kf t="0.000000" v="36.822021,-6.291260,0.000000" />
+          </location>
+          <scale value="0.878532,0.878532" />
+          <opacity value="0.520638" />
+        </transform>
+        <fillColor value="#FF7F7F7F" />
+        <effect id="absent.rastertransform" locallyApplied="true">
+          <property name="style" type="float" value="1.000000" />
+        </effect>
+        <effect id="absent.textspacing" locallyApplied="false">
+          <property name="letterspacing" type="float">
+            <kf t="1.001073" v="0.000000" e="cubicBezier 0.17990655 0.47894737 0.17990653 0.8657895" />
+            <kf t="-0.001610" v="1.810000" />
+          </property>
+        </effect>
+        <effect id="absent.rastertransform" locallyApplied="true">
+          <property name="offset" type="vec2">
+            <kf t="0.321888" v="0.000000,0.000000" />
+            <kf t="1.011022" v="-266.000000,0.000000" e="cubicBezier 0.8123053 0.0 0.7764797 0.44210526" />
+          </property>
+          <property name="style" type="float" value="1.000000" />
+        </effect>
+        <content>Com o</content>
+      </text>
+      <nullobj id="16483034" label="Nulo 4" parent="16483039" startTime="0" endTime="932" fillType="none">
+        <transform>
+          <location>
+            <kf t="1.001073" v="0.000000,0.000000,0.000000" e="cubicBezier 0.014797509 0.5842105 0.028816199 1.0" />
+            <kf t="0.000000" v="0.000000,-336.999817,0.000000" />
+          </location>
+        </transform>
+      </nullobj>
+      <shape id="16483035" label="Forma 1" parent="16483036" startTime="0" endTime="932" fillType="none">
+        <transform>
+          <location value="61.277424,-14.121826,0.000000" />
+          <scale value="0.644360,0.644360" />
+        </transform>
+        <fillColor value="#FFD0B83A" />
+        <effect id="absent.drawingprogress" locallyApplied="true">
+          <property name="start" type="float">
+            <kf t="0.107296" v="0.000000" />
+            <kf t="1.004745" v="0.296000" />
+          </property>
+          <property name="end" type="float">
+            <kf t="1.001073" v="1.000000" e="cubicBezier 0.25467288 0.24473684 0.08956386 0.8894737" />
+            <kf t="0.001305" v="0.000000" />
+          </property>
+          <property name="style" type="float" value="1.000000" />
+        </effect>
+        <path-stroke direction="centered" end-size="1.5">
+          <color value="#FFCD1D28" />
+          <size value="7.000000" />
+        </path-stroke>
+        <path d="M 63.999992 71.00001L -281.32812 70.99997L 63.999992 71.00001" />
+      </shape>
+      <text id="16483036" label="atendimento " parent="16483039" startTime="0" endTime="932" fillType="color" size="18.000000" font="googlefonts?name=Cal Sans&amp;weight=400" wrapWidth="338" align="left" textMetrics="pixel">
+        <transform>
+          <location>
+            <kf t="1.001073" v="32.637604,41.179871,0.000000" e="elastic 0.3216511 1.0 0.41754386 0.8474561" />
+            <kf t="0.000000" v="32.637604,-152.579529,0.000000" />
+          </location>
+          <scale>
+            <kf t="0.965665" v="1.654898,1.654898" e="elastic 0.3309969 1.0 0.28561404 0.7114035" />
+            <kf t="0.002289" v="0.073964,1.654898" />
+          </scale>
+        </transform>
+        <fillColor value="#FFCD1D28" />
+        <effect id="absent.texttransform" locallyApplied="false">
+          <property name="version" type="float" value="1.000000" />
+          <property name="start" type="float">
+            <kf t="0.000000" v="0.000000" />
+            <kf t="1.001073" v="1.000000" />
+          </property>
+          <property name="anchorTo" type="float" value="1.000000" />
+          <property name="scaleBy" type="float" value="-1.000000" />
+          <property name="alpha" type="float" value="-1.000000" />
+          <property name="easeIn" type="float" value="1.000000" />
+          <property name="easeOut" type="float" value="-1.000000" />
+          <property name="overlap" type="float" value="10.000000" />
+          <property name="style" type="float" value="1.000000" />
+        </effect>
+        <content>atendimento </content>
+      </text>
+      <text id="16483037" label="sendo.." parent="16483039" startTime="500" endTime="732" fillType="color" size="18.000000" font="googlefonts?name=Cal Sans&amp;weight=400" wrapWidth="203" align="left" textMetrics="pixel">
+        <transform>
+          <location>
+            <kf t="1.866380" v="227.491516,92.082458,0.000000" e="cubicBezier 0.15498443 0.63684213 0.112928346 1.0" />
+            <kf t="-2.155172" v="61.158081,92.082397,0.000000" />
+          </location>
+          <scale value="0.780113,0.780113" />
+          <opacity>
+            <kf t="-0.146552" v="1.000000" />
+            <kf t="-2.155172" v="0.000000" />
+          </opacity>
+        </transform>
+        <fillColor value="#FF7F7F7F" />
+        <effect id="absent.texttransform" locallyApplied="false">
+          <property name="version" type="float" value="1.000000" />
+          <property name="start" type="float">
+            <kf t="0.000000" v="0.000000" />
+            <kf t="2.326871" v="1.000000" e="cubicBezier 0.24221183 0.38157895 0.34034267 0.89736843" />
+          </property>
+          <property name="offset" type="float">
+            <kf t="0.000000" v="0.000000" />
+            <kf t="1.790862" v="0.647000" e="cyclic 0.20004451 0.0 0.5 0.0 0.0" />
+          </property>
+          <property name="anchorTo" type="float" value="1.000000" />
+          <property name="alpha" type="float" value="-1.000000" />
+          <property name="style" type="float" value="1.000000" />
+        </effect>
+        <content>sendo..</content>
+      </text>
+      <text id="16483038" label="sendo.." parent="16483039" startTime="733" endTime="932" fillType="color" size="18.000000" font="googlefonts?name=Cal Sans&amp;weight=400" wrapWidth="203" align="left" textMetrics="pixel">
+        <transform>
+          <location>
+            <kf t="1.005026" v="227.491516,92.082458,0.000000" e="cubicBezier 0.15498443 0.63684213 0.112928346 1.0" />
+            <kf t="-3.683417" v="61.158081,92.082397,0.000000" />
+          </location>
+          <scale value="0.780113,0.780113" />
+          <opacity>
+            <kf t="-1.341709" v="1.000000" />
+            <kf t="-3.683417" v="0.000000" />
+          </opacity>
+        </transform>
+        <fillColor value="#FF7F7F7F" />
+        <content>sendo..</content>
+      </text>
+      <nullobj id="16483039" label="Nulo 5" parent="16483040" startTime="0" endTime="932" fillType="none">
+        <transform>
+          <location>
+            <kf t="1.001073" v="-460.328125,-13.666626,0.000000" e="cubicBezier 0.7982866 0.0 0.8933022 0.14210527" />
+            <kf t="0.288156" v="0.000000,-13.666626,0.000000" />
+          </location>
+          <scale>
+            <kf t="0.000000" v="1.000000,1.000000" />
+            <kf t="0.965665" v="0.920000,0.920000" />
+          </scale>
+        </transform>
+      </nullobj>
+      <nullobj id="16483040" label="Nulo 2" startTime="0" endTime="932" fillType="none">
+        <transform>
+          <location>
+            <kf t="1.001073" v="360.000000,640.000000,0.000000" e="elastic 0.34267914 1.0 0.30210525 0.7031579" />
+            <kf t="0.000000" v="362.315430,376.000000,0.000000" />
+          </location>
+        </transform>
+      </nullobj>
+    </scene>
+  </embedScene>
+  <embedScene id="16483041" label="Agrupar e máscara 23" startTime="800" endTime="3399" fillType="intrinsic" outTime="2599">
+    <transform>
+      <location value="540.000000,960.000000,0.000000" />
+      <scale value="1.459970,1.459970" />
+    </transform>
+    <fillColor value="#FF000000" />
+    <scene title="" width="722" height="1282" exportWidth="1920" exportHeight="1080" bgcolor="#00000000" totalTime="2599" fps="30" modifiedTime="0" amver="865" ffver="107" am="com.alightcreative.motion/6.2.58" amplatform="ios" precompose="dynamicResolution" retime="off">
+      <shape id="16483042" label="Retângulo 4" startTime="0" endTime="2599" fillType="color" s=".rect">
+        <transform>
+          <location value="360.000000,640.000000,0.000000" />
+          <opacity>
+            <kf t="0.115429" v="1.000000" />
+            <kf t="0.000000" v="0.000000" />
+            <kf t="0.564448" v="1.000000" />
+            <kf t="0.987688" v="0.000000" />
+          </opacity>
+        </transform>
+        <fillColor value="#FFEAEAEA" />
+        <property name="size" type="vec2" value="595.299438,959.052734" />
+      </shape>
+      <embedScene id="16483043" label="Grupo 4" parent="16483056" startTime="300" endTime="2599" fillType="intrinsic">
+        <transform>
+          <location>
+            <kf t="0.391475" v="16.997009,0.000000,0.000000" />
+          </location>
+          <pivot value="16.997009,0.000000" />
+          <opacity>
+            <kf t="0.869943" v="1.000000" />
+            <kf t="1.000435" v="0.000000" />
+          </opacity>
+        </transform>
+        <fillColor value="#FF000000" />
+        <effect id="absent.bulge" locallyApplied="true">
+          <property name="amount" type="float">
+            <kf t="0.580252" v="0.000000" />
+            <kf t="0.992535" v="0.400000" e="cubicBezier 0.4727414 0.0 0.07009346 0.99473685" />
+          </property>
+          <property name="reach" type="float" value="1.000000" />
+          <property name="curve" type="float" value="1.000000" />
+        </effect>
+        <effect id="absent.bulge" locallyApplied="true">
+          <property name="amount" type="float">
+            <kf t="0.638104" v="0.000000" />
+            <kf t="0.992535" v="-1.000000" e="cubicBezier 0.8169782 0.0 0.8107476 0.0" />
+          </property>
+          <property name="radius" type="float" value="0.510000" />
+          <property name="reach" type="float" value="1.000000" />
+          <property name="curve" type="float" value="1.000000" />
+        </effect>
+        <effect id="absent.gaussianblur" locallyApplied="true">
+          <property name="strength" type="float">
+            <kf t="0.754241" v="0.000000" />
+            <kf t="0.992535" v="0.710000" e="cubicBezier 0.86214954 0.0 0.8123053 0.38157895" />
+          </property>
+        </effect>
+        <scene title="" width="722" height="1282" exportWidth="1920" exportHeight="1080" bgcolor="#00000000" totalTime="2299" fps="30" modifiedTime="0" amver="865" ffver="107" am="com.alightcreative.motion/6.2.58" amplatform="ios" precompose="dynamicResolution" retime="off">
+          <shape id="16483044" label="Retângulo arredondado 1" startTime="0" endTime="2299" fillType="color" s=".roundrect">
+            <transform>
+              <location value="360.000000,640.000000,0.000000" />
+            </transform>
+            <fillColor>
+              <kf t="0.464115" v="#007DA979" />
+              <kf t="0.594606" v="#FFCD1D28" />
+            </fillColor>
+            <effect id="absent.radialwipe" locallyApplied="true">
+              <property name="progress" type="float">
+                <kf t="0.420618" v="0.000000" e="cubicBezier 0.10046729 0.49473685 0.05140187 0.8657895" />
+                <kf t="0.002733" v="360.000000" />
+              </property>
+              <property name="start" type="float">
+                <kf t="0.000000" v="0.000000" />
+                <kf t="0.437888" v="-267.000000" e="cubicBezier 0.117601246 0.5105263 0.19080997 0.9157895" />
+              </property>
+              <property name="wedges" type="float" value="1.000000" />
+              <property name="symmetricFeather" type="bool" value="true" />
+            </effect>
+            <path-stroke direction="centered" end-size="1.5">
+              <color value="#FFCD1D28" />
+              <size>
+                <kf t="0.423528" v="25.000000" />
+                <kf t="0.554075" v="0.000000" e="cubicBezier 0.48364487 0.30789474 0.0 1.0" />
+              </size>
+            </path-stroke>
+            <property name="cornerRadius" type="float">
+              <kf t="0.319269" v="221.000000" />
+              <kf t="0.725098" v="62.000000" e="cubicBezier 0.85747665 0.0 0.0 1.0" />
+            </property>
+            <property name="size" type="vec2">
+              <kf t="0.420618" v="180.000000,180.000000" />
+              <kf t="0.840694" v="258.000000,100.000000" e="local elastic 0.31152648 1.0 0.40929824 1.0" />
+            </property>
+          </shape>
+          <text id="16483045" label="Agenda on-line " startTime="1167" endTime="2299" fillType="color" size="18.000000" font="googlefonts?name=Cal Sans&amp;weight=400" wrapWidth="400" align="left" textMetrics="pixel">
+            <transform>
+              <location value="426.335602,640.000000,0.000000" />
+              <scale value="0.800792,0.800792" />
+            </transform>
+            <content>Agenda on-line </content>
+          </text>
+          <shape id="16483046" startTime="1167" endTime="2299" fillType="media" fillImage="blocked-am-internal:///B660C98091217799377F13C14784F30DA5A569BB.png" mediaFillMode="fill" s=".rect">
+            <transform>
+              <location value="207.281586,642.121704,0.000000" />
+              <scale value="0.109391,0.109391" />
+            </transform>
+            <property name="size" type="vec2" value="360.000000,360.000000" />
+          </shape>
+          <embedScene id="16483047" label="Grupo 3" startTime="0" endTime="1166" fillType="intrinsic">
+            <transform>
+              <location value="360.785492,595.889282,0.000000" />
+              <pivot value="0.785492,-44.110718" />
+              <scale>
+                <kf t="0.514580" v="1.000000,1.000000" e="elastic 0.37305295 1.0 0.35570177 1.0" />
+                <kf t="0.000000" v="0.000007,0.000006" />
+                <kf t="1.000858" v="0.000007,0.000006" e="cubicBezier 0.8652648 0.0 0.8637072 0.0" />
+              </scale>
+            </transform>
+            <fillColor value="#FF000000" />
+            <scene title="" width="722" height="1282" exportWidth="1920" exportHeight="1080" bgcolor="#00000000" totalTime="1166" fps="30" modifiedTime="0" amver="865" ffver="107" am="com.alightcreative.motion/6.2.58" amplatform="ios" precompose="dynamicResolution" retime="off">
+              <shape id="16483048" label="Círculo 2" startTime="0" endTime="1166" fillType="color" s=".circle">
+                <transform>
+                  <location value="354.843750,645.561523,0.000000" />
+                  <scale value="0.219715,0.219715" />
+                </transform>
+                <fillColor value="#FFCD1D28" />
+              </shape>
+              <shape id="16483049" label="Retângulo arredondado 2" startTime="0" endTime="1166" fillType="color" s=".roundrect">
+                <transform>
+                  <location value="354.843750,640.825500,0.000000" />
+                  <pivot value="0.000000,90.333328" />
+                  <scale value="0.564969,0.564969" />
+                  <rotation>
+                    <kf t="0.972556" v="0.000000" e="cubicBezier 0.27803737 0.30526316 0.0 1.0" />
+                    <kf t="0.000000" v="-327.073181" />
+                  </rotation>
+                </transform>
+                <fillColor value="#FFCD1D28" />
+                <property name="size" type="vec2" value="16.496887,116.014343" />
+              </shape>
+              <shape id="16483050" label="Retângulo arredondado 2 Copy" startTime="0" endTime="1166" fillType="color" s=".roundrect">
+                <transform>
+                  <location value="354.843750,648.631287,0.000000" />
+                  <pivot value="0.000000,90.333328" />
+                  <scale value="0.393725,0.393725" />
+                  <rotation>
+                    <kf t="1.000858" v="86.707314" e="cubicBezier 0.069314644 0.6105263 0.030373832 1.0" />
+                    <kf t="0.000000" v="-57.073170" />
+                  </rotation>
+                </transform>
+                <fillColor value="#FFCD1D28" />
+                <property name="size" type="vec2" value="16.496887,116.014343" />
+              </shape>
+            </scene>
+          </embedScene>
+        </scene>
+      </embedScene>
+      <embedScene id="16483051" label="Grupo 3" parent="16483056" startTime="300" endTime="1466" fillType="intrinsic">
+        <transform>
+          <location value="240.217667,0.000000,0.000000" />
+          <pivot value="-58.855026,0.000000" />
+          <scale>
+            <kf t="0.498248" v="2.777778,2.777778" />
+            <kf t="0.886792" v="0.000003,0.000001" e="reverse elastic 0.31308413 1.0 0.35570177 1.0" />
+          </scale>
+          <rotation>
+            <kf t="0.886792" v="0.000000" e="elastic 0.32554516 1.0 0.45464912 1.0" />
+            <kf t="-0.028302" v="-24.230770" />
+          </rotation>
+        </transform>
+        <fillColor value="#FF000000" />
+        <scene title="" width="722" height="1282" exportWidth="1920" exportHeight="1080" bgcolor="#00000000" totalTime="1166" fps="30" modifiedTime="0" amver="865" ffver="107" am="com.alightcreative.motion/6.2.58" amplatform="ios" precompose="dynamicResolution" retime="off">
+          <text id="16483052" label="Você escolhe o" startTime="0" endTime="1166" fillType="color" size="18.000000" font="googlefonts?name=Montserrat&amp;weight=500" wrapWidth="640" align="left" textMetrics="pixel">
+            <transform>
+              <location>
+                <kf t="0.743568" v="467.811646,668.025330,0.000000" />
+              </location>
+              <scale value="0.524228,0.524228" />
+              <opacity value="0.385866" />
+            </transform>
+            <fillColor value="#FF000000" />
+            <effect id="absent.rastertransform" locallyApplied="true">
+              <property name="offset" type="vec2">
+                <kf t="0.657804" v="0.000000,0.000000" e="elastic 0.31464174 1.0 0.46701753 0.7773684" />
+                <kf t="0.011882" v="0.000000,-347.000000" />
+              </property>
+              <property name="alpha" type="float">
+                <kf t="0.257290" v="1.000000" />
+                <kf t="0.000000" v="0.000000" />
+              </property>
+              <property name="style" type="float" value="1.000000" />
+            </effect>
+            <effect id="absent.wipe" locallyApplied="true">
+              <property name="end" type="float" value="0.236000" />
+              <property name="feather" type="float" value="0.000000" />
+              <property name="style" type="float" value="1.000000" />
+            </effect>
+            <content>Você escolhe o</content>
+          </text>
+          <text id="16483053" label="Você escolhe o Copy" startTime="67" endTime="1166" fillType="color" size="18.000000" font="googlefonts?name=Montserrat&amp;weight=500" wrapWidth="640" align="left" textMetrics="pixel">
+            <transform>
+              <location>
+                <kf t="0.788899" v="467.811646,668.025330,0.000000" />
+              </location>
+              <scale value="0.524228,0.524228" />
+              <opacity value="0.385866" />
+            </transform>
+            <fillColor value="#FF000000" />
+            <effect id="absent.rastertransform" locallyApplied="true">
+              <property name="offset" type="vec2">
+                <kf t="0.697907" v="0.000000,0.000000" e="elastic 0.31464174 1.0 0.46701753 0.7773684" />
+                <kf t="0.012606" v="0.000000,-347.000000" />
+              </property>
+              <property name="alpha" type="float">
+                <kf t="0.272975" v="1.000000" />
+                <kf t="0.000000" v="0.000000" />
+              </property>
+              <property name="style" type="float" value="1.000000" />
+            </effect>
+            <effect id="absent.wipe" locallyApplied="true">
+              <property name="start" type="float" value="0.216000" />
+              <property name="end" type="float" value="0.581000" />
+              <property name="feather" type="float" value="0.000000" />
+              <property name="style" type="float" value="1.000000" />
+            </effect>
+            <content>Você escolhe o</content>
+          </text>
+          <text id="16483054" label="Você escolhe o Copy 2" startTime="166" endTime="1166" fillType="color" size="18.000000" font="googlefonts?name=Montserrat&amp;weight=500" wrapWidth="640" align="left" textMetrics="pixel">
+            <transform>
+              <location>
+                <kf t="0.867000" v="467.811646,668.025330,0.000000" />
+              </location>
+              <scale value="0.524228,0.524228" />
+              <opacity value="0.385866" />
+            </transform>
+            <fillColor value="#FF000000" />
+            <effect id="absent.rastertransform" locallyApplied="true">
+              <property name="offset" type="vec2">
+                <kf t="0.767000" v="0.000000,0.000000" e="elastic 0.31464174 1.0 0.46701753 0.7773684" />
+                <kf t="0.013854" v="0.000000,-347.000000" />
+              </property>
+              <property name="alpha" type="float">
+                <kf t="0.300000" v="1.000000" />
+                <kf t="0.000000" v="0.000000" />
+              </property>
+              <property name="style" type="float" value="1.000000" />
+            </effect>
+            <effect id="absent.wipe" locallyApplied="true">
+              <property name="start" type="float" value="0.570000" />
+              <property name="feather" type="float" value="0.000000" />
+              <property name="style" type="float" value="1.000000" />
+            </effect>
+            <content>Você escolhe o</content>
+          </text>
+          <text id="16483055" label="horário " startTime="234" endTime="1166" fillType="color" size="18.000000" font="googlefonts?name=Cal Sans&amp;weight=400" wrapWidth="212" align="left" textMetrics="pixel">
+            <transform>
+              <location>
+                <kf t="0.643777" v="457.162842,616.550781,0.000000" e="elastic 0.34579438 1.0 0.34333333 1.0" />
+                <kf t="-0.107296" v="457.162842,568.217468,0.000000" />
+              </location>
+              <scale value="1.482116,1.482116" />
+              <opacity>
+                <kf t="0.214592" v="1.000000" />
+                <kf t="0.000000" v="0.000000" />
+              </opacity>
+            </transform>
+            <fillColor value="#FFCD1D28" />
+            <content>horário </content>
+          </text>
+        </scene>
+      </embedScene>
+      <nullobj id="16483056" label="Nulo 1" parent="16483057" startTime="300" endTime="2599" fillType="none">
+        <transform>
+          <location>
+            <kf t="0.400287" v="-145.333374,0.000000,0.000000" />
+            <kf t="0.879051" v="0.000031,0.000000,0.000000" e="elastic 0.33255452 1.0 0.3144737 0.678421" />
+          </location>
+          <scale>
+            <kf t="0.835527" v="1.000000,1.000000" e="elastic 0.2990654 1.0 0.3680702 0.74438596" />
+            <kf t="0.371126" v="0.360000,0.360000" />
+          </scale>
+        </transform>
+      </nullobj>
+      <nullobj id="16483057" label="Nulo 2" parent="16483058" startTime="234" endTime="2233" fillType="none">
+        <transform>
+          <location>
+            <kf t="0.550275" v="0.000000,0.000000,0.000000" e="elastic 0.37850466 1.0 0.35982454 0.5506141" />
+            <kf t="0.008057" v="141.333252,0.000000,0.000000" />
+          </location>
+          <scale>
+            <kf t="0.350175" v="1.240000,1.240000" />
+            <kf t="0.950475" v="0.950000,0.950000" e="cubicBezier 0.7017134 0.0 0.08021807 0.9763158" />
+          </scale>
+        </transform>
+      </nullobj>
+      <nullobj id="16483058" label="Nulo 3" parent="16483063" startTime="300" endTime="2266" fillType="none">
+        <transform>
+          <location>
+            <kf t="0.576806" v="-1.000000,-1.000000,0.000000" e="elastic 0.30607477 1.0 0.35982457 0.76912284" />
+            <kf t="-0.067650" v="-1.000000,-183.333344,0.000000" />
+          </location>
+          <rotation>
+            <kf t="0.932859" v="0.000000" e="elastic 0.3901869 1.0 0.3804386 1.0" />
+            <kf t="0.163578" v="0.000000" />
+            <kf t="0.457782" v="-6.923077" e="cubicBezier 0.75 0.0 0.4571651 0.8605263" />
+          </rotation>
+        </transform>
+      </nullobj>
+      <embedScene id="16483059" label="Agrupar e máscara 25" parent="16483056" startTime="101" endTime="1301" fillType="intrinsic">
+        <transform>
+          <location value="81.715431,-24.964994,0.000000" />
+          <scale value="2.240144,2.240144" />
+        </transform>
+        <fillColor value="#FF000000" />
+        <scene title="" width="722" height="1282" exportWidth="1920" exportHeight="1080" bgcolor="#00000000" totalTime="1200" fps="30" modifiedTime="0" amver="865" ffver="107" am="com.alightcreative.motion/6.2.58" amplatform="ios" precompose="dynamicResolution" retime="off">
+          <shape id="16483060" label="Forma 1" startTime="0" endTime="799" fillType="none">
+            <transform>
+              <location value="182.698883,410.080505,0.000000" />
+            </transform>
+            <fillColor value="#FFBFF855" />
+            <path d="M 106.0 -45.0C 106.0 -45.0, 10.335942 47.203613, 10.335945 212.70361C 10.335948 378.2036, 110.333336 451.6667, 110.333336 451.6667L 106.0 -45.0" />
+          </shape>
+          <shape id="16483061" label="Círculo 2" parent="16483060" startTime="0" endTime="1200" speed="0.66583335" fillType="color" s=".circle">
+            <transform>
+              <location value="396.925873,243.646072,0.000000" />
+              <scale>
+                <kf t="0.000000" v="0.000005,0.000005" />
+                <kf t="0.885207" v="0.305000,0.305000" e="cubicBezier 0.2686916 0.42105263 0.15654206 1.0" />
+              </scale>
+              <opacity>
+                <kf t="0.221667" v="1.000000" />
+                <kf t="0.506448" v="0.000000" e="cubicBezier 0.09423676 0.5947368 0.3029595 1.0" />
+              </opacity>
+            </transform>
+            <fillColor value="#FFCD1D28" />
+            <effect id="absent.movealongpath" locallyApplied="false">
+              <property name="progress" type="float">
+                <kf t="0.000000" v="0.000000" />
+                <kf t="1.010277" v="1.000000" e="cubicBezier 0.26246104 0.35526314 0.07320872 0.9263158" />
+              </property>
+              <property name="style" type="float" value="1.000000" />
+            </effect>
+            <effect id="absent.echo" locallyApplied="true">
+              <property name="seconds" type="float" value="0.040000" />
+              <property name="count" type="float" value="20.000000" />
+              <property name="style" type="float" value="1.000000" />
+            </effect>
+          </shape>
+          <embedScene id="16483062" label="Grupo 3" startTime="66" endTime="999" fillType="intrinsic" blending="mask" outTime="933">
+            <transform>
+              <location value="360.000000,640.000000,0.000000" />
+            </transform>
+            <scene title="" width="720" height="1280" exportWidth="1920" exportHeight="1080" bgcolor="#00000000" totalTime="0" fps="30" modifiedTime="0" amver="865" ffver="107" am="com.alightcreative.motion/6.2.58" amplatform="ios" precompose="dynamicResolution" retime="freeze" />
+          </embedScene>
+        </scene>
+      </embedScene>
+      <nullobj id="16483063" label="Nulo 4" startTime="734" endTime="1933" fillType="none">
+        <transform>
+          <location value="361.000000,641.000000,0.000000" />
+          <scale>
+            <kf t="0.972477" v="1.000000,1.000000" e="elastic 0.31542057 1.0 0.35157895 0.48052633" />
+            <kf t="0.148069" v="1.000000,1.000000" />
+            <kf t="0.444537" v="0.670000,0.670000" e="cubicBezier 0.86214954 0.0 0.5272586 0.6868421" />
+          </scale>
+        </transform>
+      </nullobj>
+    </scene>
+  </embedScene>
+</scene>

@@ -1,0 +1,174 @@
+<?xml version='1.0' encoding='UTF-8' ?>
+<scene title="projeto parte nao sei 2" width="1080" height="1920" exportWidth="1080" exportHeight="1920" precompose="dynamicResolution" bgcolor="#ff000000" totalTime="2199" fps="30" depthOrder="true" amver="1002592" ffver="106" am="app.absentmotion" amplatform="android" retime="freeze" retimeAdaptFPS="false" modifiedTime="1798252832565">
+  <media uri="file:/data/user/0/app.absentmotion/files/media/p1798120972036/ED65EF5961B4509FF15A68C06804AA1E4F1E562F_1.PNG" filename="ED65EF5961B4509FF15A68C06804AA1E4F1E562F.PNG" title="" type="image/png" size="6288" sig="ED65EF5961B4509FF15A68C06804AA1E4F1E562F" />
+  <media uri="file:/data/user/0/app.absentmotion/files/media/p1798120972036/F580B05EB552309C9C52C0DAB22FE2D44A2F0DE8_1.JPG" filename="F580B05EB552309C9C52C0DAB22FE2D44A2F0DE8.JPG" title="" type="image/jpeg" size="24000" sig="F580B05EB552309C9C52C0DAB22FE2D44A2F0DE8" />
+  <embedScene id="16482910" label="Agrupar e máscara 9 Copy" startTime="0" endTime="2199" fillType="intrinsic" outTime="2199">
+    <transform>
+      <location value="539.243530,959.243530,0.000000" />
+      <scale value="2.008594,2.008594" />
+      <opacity>
+        <kf t="0.833561" v="1.000000" />
+        <kf t="1.000455" v="0.000000" />
+      </opacity>
+    </transform>
+    <fillColor value="#FF000000" />
+    <effect id="absent.gaussianblur" locallyApplied="true">
+      <property name="strength" type="float">
+        <kf t="0.000000" v="0.540000" />
+        <kf t="0.439291" v="0.000000" e="cubicBezier 0.11868687 0.58947366 0.084595956 1.0" />
+      </property>
+    </effect>
+    <scene title="" width="722" height="1282" exportWidth="1920" exportHeight="1080" bgcolor="#00000000" totalTime="2199" fps="30" modifiedTime="0" amver="850" ffver="107" am="com.alightcreative.motion/6.2.47" amplatform="ios" precompose="dynamicResolution" retime="off">
+      <text id="16482911" label="Quando eu entendi como o marketing realmente funciona" parent="16482912" startTime="0" endTime="2199" fillType="color" size="18.000000" font="imported?name=CalSans-Regular.ttf" wrapWidth="850" align="center" textMetrics="pixel">
+        <transform>
+          <location value="18.156029,21.333431,0.000000" />
+          <scale value="0.610839,0.610839" />
+        </transform>
+        <effect id="absent.textspacing" locallyApplied="true">
+          <property name="linespacing" type="float" value="0.774000" />
+        </effect>
+        <effect id="absent.texttransform" locallyApplied="true">
+          <property name="version" type="float" value="1.000000" />
+          <property name="start" type="float">
+            <kf t="0.000000" v="0.000000" />
+            <kf t="0.888759" v="1.000000" />
+          </property>
+          <property name="unit" type="float" value="1.000000" />
+          <property name="position" type="vec2">
+            <kf t="1.000715" v="0.000000,0.000000" e="cubicBezier 0.05808081 0.7657895 0.16792929 1.0" />
+            <kf t="-0.005154" v="-1083.000000,0.000000" />
+          </property>
+          <property name="alpha" type="float" value="-1.000000" />
+          <property name="style" type="float" value="1.000000" />
+        </effect>
+        <content>Quando eu entendi como o marketing realmente funciona</content>
+      </text>
+      <nullobj id="16482912" label="Nulo 1" startTime="0" endTime="2199" fillType="none">
+        <transform>
+          <location>
+            <kf t="1.000455" v="336.475555,640.000000,0.000000" e="cubicBezier 0.07070707 0.7263158 0.011363637 1.0" />
+            <kf t="0.000000" v="-129.980911,640.000000,0.000000" />
+          </location>
+          <scale>
+            <kf t="0.697135" v="1.008191,1.008191" />
+            <kf t="1.000455" v="0.000010,0.000010" e="cubicBezier 0.89772725 0.0 0.90656567 0.010526316" />
+          </scale>
+        </transform>
+      </nullobj>
+      <shape id="16482913" parent="16482912" startTime="0" endTime="2199" fillType="media" fillImage="file:/data/user/0/app.absentmotion/files/media/p1798120972036/ED65EF5961B4509FF15A68C06804AA1E4F1E562F_1.PNG" mediaFillMode="fill" s=".rect">
+        <transform>
+          <location>
+            <kf t="1.000455" v="24.584179,-71.120682,0.000000" e="cubicBezier 0.10606061 0.6894737 0.032828283 1.0" />
+            <kf t="0.000000" v="-203.111603,-84.563248,0.000000" />
+          </location>
+          <scale value="0.106497,0.106497" />
+        </transform>
+        <effect id="absent.solid" locallyApplied="true">
+          <property name="color" type="color" value="#FFFFFFFF" />
+          <property name="amount" type="float" value="1.000000" />
+          <property name="blend" type="float" value="0.000000" />
+        </effect>
+        <property name="size" type="vec2" value="360.000000,360.000000" />
+      </shape>
+      <embedScene id="16482914" label="Grupo 1" parent="16482912" startTime="0" endTime="2199" fillType="intrinsic" outTime="2199">
+        <transform>
+          <location value="-104.667801,-334.592834,0.000000" />
+          <scale value="0.659160,0.659160" />
+        </transform>
+        <fillColor value="#FF000000" />
+        <scene title="" width="722" height="1282" exportWidth="1920" exportHeight="1080" bgcolor="#00000000" totalTime="2199" fps="30" modifiedTime="0" amver="850" ffver="107" am="com.alightcreative.motion/6.2.47" amplatform="ios" precompose="dynamicResolution" retime="off">
+          <shape id="16482915" label="Retângulo arredondado 1" startTime="0" endTime="2199" fillType="color" s=".roundrect">
+            <transform>
+              <location value="360.000000,640.000000,0.000000" />
+              <scale value="1.070834,1.070834" />
+            </transform>
+            <property name="cornerRadius" type="float" value="41.000000" />
+            <property name="size" type="vec2" value="314.241089,68.000000" />
+          </shape>
+          <shape id="16482916" startTime="0" endTime="2199" fillType="media" fillImage="file:/data/user/0/app.absentmotion/files/media/p1798120972036/F580B05EB552309C9C52C0DAB22FE2D44A2F0DE8_1.JPG" mediaFillMode="fill" s=".rect">
+            <transform>
+              <location value="97.357376,640.999939,0.000000" />
+              <scale value="0.125368,0.125368" />
+            </transform>
+            <property name="size" type="vec2" value="361.000000,361.000000" />
+          </shape>
+          <text id="16482917" label="Venda Realizada" startTime="0" endTime="2199" fillType="color" size="18.000000" font="imported?name=CalSans-Regular.ttf" wrapWidth="641" align="left" textMetrics="pixel">
+            <transform>
+              <location value="329.177246,623.882202,0.000000" />
+              <scale value="0.534740,0.534740" />
+            </transform>
+            <fillColor value="#FF7F7F7F" />
+            <content>Venda Realizada</content>
+          </text>
+          <text id="16482918" label="agora" startTime="0" endTime="2199" fillType="color" size="18.000000" font="imported?name=PlusJakartaSans-Medium.ttf" wrapWidth="159" align="left" textMetrics="pixel">
+            <transform>
+              <location value="634.457886,605.540466,0.000000" />
+              <scale value="0.410979,0.410979" />
+            </transform>
+            <fillColor value="#FF7F7F7F" />
+            <content>agora</content>
+          </text>
+          <text id="16482919" label="Você recebeu uma transferência de R$750" startTime="0" endTime="2199" fillType="color" size="18.000000" font="imported?name=PlusJakartaSans-Bold.ttf" wrapWidth="1244" align="left" textMetrics="pixel">
+            <transform>
+              <location value="410.200195,656.456848,0.000000" />
+              <scale value="0.405799,0.405799" />
+            </transform>
+            <fillColor value="#FF7F7F7F" />
+            <content>Você recebeu uma transferência de R$750</content>
+          </text>
+        </scene>
+      </embedScene>
+      <embedScene id="16482920" label="Grupo 1 Copy" parent="16482912" startTime="0" endTime="2199" fillType="intrinsic" outTime="2199">
+        <transform>
+          <location value="176.281097,182.298767,-391.000000" />
+          <scale value="0.859224,0.859224" />
+        </transform>
+        <fillColor value="#FF000000" />
+        <effect id="absent.gaussianblur" locallyApplied="true">
+          <property name="strength" type="float" value="0.135000" />
+        </effect>
+        <scene title="" width="722" height="1282" exportWidth="1920" exportHeight="1080" bgcolor="#00000000" totalTime="2199" fps="30" modifiedTime="0" amver="850" ffver="107" am="com.alightcreative.motion/6.2.47" amplatform="ios" precompose="dynamicResolution" retime="off">
+          <shape id="16482921" label="Retângulo arredondado 1" startTime="0" endTime="2199" fillType="color" s=".roundrect">
+            <transform>
+              <location value="360.000000,640.000000,0.000000" />
+              <scale value="1.070834,1.070834" />
+            </transform>
+            <property name="cornerRadius" type="float" value="41.000000" />
+            <property name="size" type="vec2" value="314.241089,68.000000" />
+          </shape>
+          <shape id="16482922" startTime="0" endTime="2199" fillType="media" fillImage="file:/data/user/0/app.absentmotion/files/media/p1798120972036/F580B05EB552309C9C52C0DAB22FE2D44A2F0DE8_1.JPG" mediaFillMode="fill" s=".rect">
+            <transform>
+              <location value="97.357376,640.999939,0.000000" />
+              <scale value="0.125368,0.125368" />
+            </transform>
+            <property name="size" type="vec2" value="361.000000,361.000000" />
+          </shape>
+          <text id="16482923" label="Venda Realizada" startTime="0" endTime="2199" fillType="color" size="18.000000" font="imported?name=CalSans-Regular.ttf" wrapWidth="641" align="left" textMetrics="pixel">
+            <transform>
+              <location value="329.177246,623.882202,0.000000" />
+              <scale value="0.534740,0.534740" />
+            </transform>
+            <fillColor value="#FF7F7F7F" />
+            <content>Venda Realizada</content>
+          </text>
+          <text id="16482924" label="agora" startTime="0" endTime="2199" fillType="color" size="18.000000" font="imported?name=PlusJakartaSans-Medium.ttf" wrapWidth="159" align="left" textMetrics="pixel">
+            <transform>
+              <location value="634.457886,605.540466,0.000000" />
+              <scale value="0.410979,0.410979" />
+            </transform>
+            <fillColor value="#FF7F7F7F" />
+            <content>agora</content>
+          </text>
+          <text id="16482925" label="Você recebeu uma transferência de R$750" startTime="0" endTime="2199" fillType="color" size="18.000000" font="imported?name=PlusJakartaSans-Bold.ttf" wrapWidth="1244" align="left" textMetrics="pixel">
+            <transform>
+              <location value="410.200195,656.456848,0.000000" />
+              <scale value="0.405799,0.405799" />
+            </transform>
+            <fillColor value="#FF7F7F7F" />
+            <content>Você recebeu uma transferência de R$750</content>
+          </text>
+        </scene>
+      </embedScene>
+    </scene>
+  </embedScene>
+</scene>
