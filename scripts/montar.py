@@ -313,13 +313,15 @@ def corte(el, alvo, original=None):
 
 
 TOL_MODO_MS = 100
+MAX_CAUDA_SEM_PONTO_MS = 700
 
 
 def decidir_modo(peca, alvo_ms):
     """Decide como levar a peça até a duração-alvo. Retorna (modo, motivo).
     natural: |alvo - duracao| <= 100. hold: alvo > duracao + 100 e há ponto seguro
-    (corte_fim_ms, senão pouso_ms) para congelar. corte: alvo < duracao - 100 e
-    pouso_ms <= alvo <= corte_fim_ms (os dois precisam existir).
+    (corte_fim_ms, senão pouso_ms) para congelar; sem ponto, hold só com cauda
+    (alvo - duracao) de até 700ms, aceitando a caudinha vazia curta no fim.
+    corte: alvo < duracao - 100 e pouso_ms <= alvo <= corte_fim_ms (os dois precisam existir).
     inviavel: qualquer outro caso, com o motivo."""
     dur = peca["duracao_ms"]
     pouso, corte = peca.get("pouso_ms"), peca.get("corte_fim_ms")
@@ -328,7 +330,10 @@ def decidir_modo(peca, alvo_ms):
     if alvo_ms > dur + TOL_MODO_MS:
         ponto = ponto_seguro(peca)
         if ponto is None:
-            return "inviavel", f"sem ponto seguro para segurar até {alvo_ms}ms: corte_fim_ms e pouso_ms null"
+            cauda = alvo_ms - dur
+            if cauda <= MAX_CAUDA_SEM_PONTO_MS:
+                return "hold", f"sem ponto seguro, mas cauda de {cauda}ms até {MAX_CAUDA_SEM_PONTO_MS}ms: caudinha vazia curta no fim"
+            return "inviavel", f"sem ponto seguro para segurar até {alvo_ms}ms: corte_fim_ms e pouso_ms null e cauda de {cauda}ms maior que {MAX_CAUDA_SEM_PONTO_MS}ms"
         return "hold", f"alvo {alvo_ms}ms maior que a duração {dur}ms + {TOL_MODO_MS}, congela no ponto seguro {ponto}ms"
     if pouso is None:
         return "inviavel", f"pouso_ms null: sem como garantir o texto legível em {alvo_ms}ms"
@@ -347,7 +352,8 @@ TOL_DESVIO_MS = 300
 def planejar(cenas, pecas=None):
     """cenas: [{frase, inicio_ms, fim_ms, peca}]. Retorna (plano, erros).
     Cada item do plano: frase, inicio_ms, alvo_ms, peca, modo, duracao_usada_ms, desvio_inicio_ms
-    e ponto_seguro_ms (onde o hold congela; None fora do hold).
+    e ponto_seguro_ms (onde o hold congela; sem ponto e cauda curta, a duração da peça,
+    deixando a caudinha vazia; None fora do hold).
     natural usa a duração da peça; hold e corte usam o alvo; inviável usa o alvo só para a conta
     continuar e entra nos erros. Erros: inviável, desvio de início > 300ms, total != fim da última
     frase por mais de 300ms."""
@@ -364,7 +370,8 @@ def planejar(cenas, pecas=None):
         else:
             modo, motivo = decidir_modo(pecas[pid], alvo)
             usada = pecas[pid]["duracao_ms"] if modo == "natural" else alvo
-            ponto = ponto_seguro(pecas[pid]) if modo == "hold" else None
+            # sem ponto seguro (cauda curta), congela no fim da peça: a cauda fica vazia
+            ponto = (ponto_seguro(pecas[pid]) or pecas[pid]["duracao_ms"]) if modo == "hold" else None
             if modo == "inviavel":
                 erros.append(f"{c['frase']!r} (peça {pid}): inviável, {motivo}")
         desvio = real - c["inicio_ms"]
