@@ -205,13 +205,66 @@ def _remapear(el, fator):
         k.set("t", f"{float(k.get('t')) * fator:.6f}")
 
 
+CURVA_SAIDA = "cubicBezier 0.72528666 0.0 1.0 0.25561208"  # curva de saída do usuário, valor exato
+
+
+def _canais(v):
+    if v.startswith("#"):
+        return [int(v[i:i + 2], 16) for i in range(1, 9, 2)]
+    return nums(v)
+
+
+def _overshoot(easing):
+    """Easing com volta/overshoot: não-cubic (elastic etc.) ou cubic com y fora de [0,1]."""
+    if not easing:
+        return False
+    if not easing.startswith("cubicBezier"):
+        return True
+    try:
+        y1, y2 = float(easing.split()[2]), float(easing.split()[4])
+    except (IndexError, ValueError):
+        return True
+    return y1 < 0 or y1 > 1 or y2 < 0 or y2 > 1
+
+
+def _saida_simples(tempos, valores, easings, limiar_ms):
+    """Índice do kf onde começa a saída simples, ou None.
+
+    Saída simples: cadeia final de movimento monotônico (sem volta) que começa
+    em/after `limiar_ms` (pouso) e sem easing com overshoot. Volta ou overshoot
+    depois do limiar devolve None: a saída mantém os keyframes originais."""
+    mov = [i for i in range(len(tempos) - 1) if _canais(valores[i]) != _canais(valores[i + 1])]
+    if not mov:
+        return None
+    ultimo = mov[-1]
+    if tempos[ultimo] < limiar_ms - 1:
+        return None
+    inicio = ultimo
+    while inicio > 0:
+        a, b = _canais(valores[inicio - 1]), _canais(valores[inicio])
+        c = _canais(valores[inicio + 1])
+        if a == b:
+            break
+        volta = any((b[j] - a[j]) * (c[j] - b[j]) < 0 for j in range(min(len(a), len(b), len(c))))
+        if volta:
+            if tempos[inicio - 1] >= limiar_ms - 1:
+                return None  # volta dentro da saída: mantém os kf originais
+            break
+        inicio -= 1
+    if tempos[inicio] < limiar_ms - 1:
+        return None
+    if any(_overshoot(easings[i + 1]) for i in range(inicio, ultimo + 1)):
+        return None
+    return inicio
+
+
 def ponto_seguro(peca):
     """Instante em que o hold congela: corte_fim_ms (último momento legível antes da saída)
     quando medido, senão pouso_ms (texto já pousou). None = sem ponto seguro conhecido."""
     return peca.get("corte_fim_ms") if peca.get("corte_fim_ms") is not None else peca.get("pouso_ms")
 
 
-def hold(el, alvo, original=None, ponto_ms=None, duracao_ms=None):
+def hold(el, alvo, original=None, ponto_ms=None, duracao_ms=None, pouso_ms=None):
     """Segura a cena interna até `alvo` ms congelando no ponto seguro, sem câmera lenta:
     kf até `ponto_ms` mantém o tempo absoluto, kf depois dele atrasa o extra (alvo - duração),
     e cada propriedade que cruza o ponto ganha um par de kf com o mesmo valor interpolado
@@ -221,6 +274,12 @@ def hold(el, alvo, original=None, ponto_ms=None, duracao_ms=None):
     continua viva durante o congelamento). Easing cubicBezier do trecho cortado é subdividido
     (esquerda no kf do ponto, direita fica no kf seguinte); outro easing é copiado, e o valor
     congelado interpola linear nesses casos, como no corte.
+    Saída simples (cadeia final monotônica a partir do pouso, sem volta nem overshoot)
+    congela antes de o movimento de saída começar, nunca no meio dele: a saída atrasada
+    simplifica para 2 kf (valor parado e valor final original) com CURVA_SAIDA,
+    preservando a duração original da saída e terminando no fim da cena. Saída com
+    volta ou overshoot mantém os kf originais, congelando no ponto como antes.
+    O tempo de um kf é relativo à camada (startTime..endTime dela), não à cena.
     Sem `ponto_ms`, volta ao esticamento proporcional antigo: t_novo = t * (original / alvo)."""
     original = original or _duracao_original(el)
     alvo = int(alvo)
@@ -230,54 +289,139 @@ def hold(el, alvo, original=None, ponto_ms=None, duracao_ms=None):
         return el
     dur = int(duracao_ms or original)
     extra = alvo - dur
-    frac = ponto_ms / dur
-    pais = [p for p in el.iter() if p.find("kf") is not None]
-    pares = []
-    for prop in pais:
+    limiar_saida = pouso_ms if pouso_ms is not None else ponto_ms
+    pais = {c: p for p in el.iter() for c in p}
+
+    def camada(prop):
+        e = prop
+        while e is not None and not (e.get("startTime") is not None and e.get("endTime") is not None):
+            e = pais.get(e)
+        if e is None:
+            return 0, dur
+        return int(e.get("startTime")), int(e.get("endTime"))
+
+    # planeja cada track em tempo absoluto antes de mexer nos tempos das camadas
+    planos = []
+    for prop in [p for p in el.iter() if p.find("kf") is not None]:
+        ini, fim = camada(prop)
         kfs = sorted(prop.findall("kf"), key=lambda k: float(k.get("t")))
-        antes = [k for k in kfs if float(k.get("t")) * dur <= ponto_ms + 1]
-        depois = [k for k in kfs if float(k.get("t")) * dur > ponto_ms + 1]
-        if not antes or not depois:
+        tempos = [ini + float(k.get("t")) * (fim - ini) for k in kfs]
+        valores = [k.get("v") for k in kfs]
+        easings = [k.get("e") for k in kfs]
+        saida = _saida_simples(tempos, valores, easings, limiar_saida)
+        if saida is not None and tempos[-1] - tempos[saida] < alvo:
+            dur_saida = tempos[-1] - tempos[saida]
+            novos = [(tempos[i], valores[i], easings[i]) for i in range(saida)]
+            if novos:
+                novos.append((tempos[saida], valores[saida], None))  # âncora do congelamento
+            novos.append((alvo - dur_saida, valores[saida], None))
+            novos.append((alvo, valores[-1], CURVA_SAIDA))
+            planos.append((prop, ini, fim, novos))
             continue
-        a, b = antes[-1], depois[0]
-        if abs(float(a.get("t")) * dur - ponto_ms) <= 1:
-            pares.append((prop, a.get("v"), None, True))  # já há kf no ponto: só o par do fim
-            continue
-        ta, tb = float(a.get("t")), float(b.get("t"))
-        u = (frac - ta) / (tb - ta)
-        v = _interp(a.get("v"), b.get("v"), _bezier(b.get("e"), u))
-        eb = b.get("e")
-        if eb and eb.startswith("cubicBezier"):
-            e_esq, e_dir = _bezier_partes(eb, u)
-            b.set("e", e_dir)
+        novos = []
+        antes = [i for i, t in enumerate(tempos) if t <= ponto_ms + 1]
+        depois = [i for i, t in enumerate(tempos) if t > ponto_ms + 1]
+        if antes and depois:
+            a, b = antes[-1], depois[0]
+            if abs(tempos[a] - ponto_ms) <= 1:
+                par = [(ponto_ms + extra, valores[a], None)]
+                inseridos = []
+            else:
+                u = (ponto_ms - tempos[a]) / (tempos[b] - tempos[a])
+                v = _interp(valores[a], valores[b], _bezier(easings[b], u))
+                eb = easings[b]
+                if eb and eb.startswith("cubicBezier"):
+                    e_esq, e_dir = _bezier_partes(eb, u)
+                    easings[b] = e_dir
+                else:
+                    e_esq = eb
+                inseridos = [(ponto_ms, v, e_esq)]
+                par = [(ponto_ms + extra, v, None)]
         else:
-            e_esq = eb  # outro easing: copia o original
-        pares.append((prop, v, e_esq, False))
+            inseridos, par = [], []
+        for i, (t, v, e) in enumerate(zip(tempos, valores, easings)):
+            novos.append((t if t <= ponto_ms + 1 else t + extra, v, e))
+            if inseridos and i == antes[-1]:
+                novos.extend(inseridos)
+                novos.extend(par)
+            elif par and not inseridos and i == antes[-1]:
+                novos.extend(par)
+        planos.append((prop, ini, fim, novos))
     _trocar_tempos(el, original, alvo)
     for e in el.iter():
-        if e.tag == "embedScene":
-            for at in ("startTime", "endTime", "outTime"):
-                if e.get(at) is not None and int(e.get(at)) > ponto_ms and int(e.get(at)) != alvo:
-                    novo = int(e.get(at)) + extra
-                    e.set(at, str(novo if at == "startTime" else min(alvo, novo)))
-        elif e.tag == "scene" and e.get("totalTime") is not None:
+        for at in ("startTime", "endTime", "outTime"):
+            if e.get(at) is not None and int(e.get(at)) > ponto_ms and int(e.get(at)) != alvo:
+                novo = int(e.get(at)) + extra
+                e.set(at, str(novo if at == "startTime" else min(alvo, novo)))
+        if e.tag == "scene" and e.get("totalTime") is not None:
             if int(e.get("totalTime")) > ponto_ms and int(e.get("totalTime")) != alvo:
                 e.set("totalTime", str(min(alvo, int(e.get("totalTime")) + extra)))
-    for k in el.iter("kf"):
-        t = float(k.get("t"))
-        k.set("t", f"{min(1.0, (t * dur if t * dur <= ponto_ms + 1 else t * dur + extra) / alvo):.6f}")
-    for prop, v, e_esq, ja_no_ponto in pares:
-        inseridos = () if ja_no_ponto else ((ponto_ms, e_esq),)
-        for t_ms, easing in inseridos + ((ponto_ms + extra, None),):
-            at = {"t": f"{t_ms / alvo:.6f}", "v": v}
+    for prop, ini, fim, novos in planos:
+        # tempos novos da camada: mesma regra aplicada acima
+        ini_novo = ini + extra if ini > ponto_ms else ini
+        fim_novo = min(alvo, fim + extra) if fim > ponto_ms else fim
+        if fim_novo <= ini_novo:
+            fim_novo = ini_novo + 1
+        for k in prop.findall("kf"):
+            prop.remove(k)
+        for t_ms, v, easing in novos:
+            at = {"t": f"{min(1.0, max(0.0, (t_ms - ini_novo) / (fim_novo - ini_novo))):.6f}", "v": v}
             if easing:
                 at["e"] = easing
             ET.SubElement(prop, "kf", at)
-        ordenados = iter(sorted(prop.findall("kf"), key=lambda k: float(k.get("t"))))
-        prop[:] = [next(ordenados) if c.tag == "kf" else c for c in prop]
     return el
+# ---------- LIMPEZA de não usados ----------
+def limpar_nao_usados(el):
+    """Remove do elemento (recursivo, até estabilizar): slot de texto omitido
+    (content vazio), elemento desativado (enabled=false) ou invisível
+    (hidden=true), mídia missing que ninguém referencia e grupo (embedScene)
+    que ficou vazio. Mantém invisível/desativado só se for máscara
+    (clippingMask), pai de camada usada ou referenciado por efeito/atributo.
+    Retorna a lista de descrições do que removeu."""
+    removidos = []
 
+    def protegidos():
+        pais_usados = {e.get("parent") for e in el.iter() if e.get("parent")}
+        refs = set()
+        for e in el.iter():
+            for a, v in e.attrib.items():
+                if a not in ("id", "parent"):
+                    refs.add(v)
+        return pais_usados, refs
 
+    mudou = True
+    while mudou:
+        mudou = False
+        pais = {c: p for p in el.iter() for c in p}
+        pais_usados, refs = protegidos()
+        uris_usadas = {v for e in el.iter() if e.tag != "media"
+                       for a, v in e.attrib.items() if a in ("fillImage", "uri")}
+        for e in list(el.iter()):
+            if e is el or e not in pais:
+                continue
+            motivo = None
+            if e.tag == "text" and not (e.findtext("content") or "").strip():
+                motivo = "slot de texto omitido"
+            elif e.tag == "media" and e.get("missing") == "true" and e.get("uri") not in uris_usadas:
+                motivo = "mídia missing sem uso"
+            elif e.get("enabled") == "false" or e.get("hidden") == "true":
+                motivo = "elemento desativado/invisível"
+            elif e.tag == "embedScene":
+                sc = e.find("scene")
+                filhos = [c for c in sc if c.tag not in ("bookmark", "media")] if sc is not None else []
+                if not filhos:
+                    motivo = "grupo vazio"
+            if motivo is None:
+                continue
+            if e.get("clippingMask") == "true":
+                continue
+            if e.get("id") and (e.get("id") in pais_usados or e.get("id") in refs):
+                continue
+            pais[e].remove(e)
+            removidos.append(f"{motivo}: {e.tag} {e.get('label') or e.get('filename') or ''}".strip())
+            mudou = True
+            break
+    return removidos
 def corte(el, alvo, original=None):
     """Encurta a cena interna para `alvo` ms. Remapeia kf como no hold, remove kf com t original
     > alvo/original e, em cada propriedade que cruza o corte, insere kf em t=1.0 com o valor
@@ -386,7 +530,8 @@ def planejar(cenas, pecas=None):
         if abs(desvio) > TOL_DESVIO_MS:
             erros.append(f"{c['frase']!r}: desvio de início {desvio:+d}ms (limite {TOL_DESVIO_MS}ms)")
         plano.append(dict(frase=c["frase"], inicio_ms=c["inicio_ms"], alvo_ms=alvo, peca=pid, modo=modo,
-                          duracao_usada_ms=usada, desvio_inicio_ms=desvio, ponto_seguro_ms=ponto))
+                          duracao_usada_ms=usada, desvio_inicio_ms=desvio, ponto_seguro_ms=ponto,
+                          pouso_ms=pecas[pid].get("pouso_ms") if pid in pecas else None))
         real += usada
     if cenas and abs(real - cenas[-1]["fim_ms"]) > TOL_DESVIO_MS:
         erros.append(f"total do plano {real}ms difere do fim da última frase {cenas[-1]['fim_ms']}ms em {real - cenas[-1]['fim_ms']:+d}ms")
@@ -651,6 +796,12 @@ def montar(plano, raiz, rel):
                     comp_escala(t, comp)
             linha.append(f"{papel}:{lo}->{ln}" + (f" (esc ÷{comp:.2f})" if comp != 1.0 else ""))
 
+        # ---- limpeza de não usados ----
+        removidos = [r for filho in filhos for r in limpar_nao_usados(filho)]
+        if removidos:
+            rel.aviso(f"cena {n} peça {pid}: limpeza removeu {len(removidos)} elemento(s) não usado(s): "
+                      + "; ".join(removidos))
+
         # ---- fator de canvas (location e scale) ----
         for c in filhos:
             fator_canvas(c, f)
@@ -811,6 +962,7 @@ def montar_plano(cenas, caminho_saida, largura=1080, altura=1920, pecas=None):
         return None, erros
     base, blocos, proximo, inicio = None, [], 100001, 0
     marcadores = []
+    limpeza = []
     for item in plano:
         p = pecas[item["peca"]]
         origem = ET.parse(RAIZ / p["arquivo"]).getroot()
@@ -828,7 +980,7 @@ def montar_plano(cenas, caminho_saida, largura=1080, altura=1920, pecas=None):
             base = origem
         el = copy.deepcopy(topo[0])
         if item["modo"] == "hold":
-            hold(el, item["alvo_ms"], ponto_ms=item["ponto_seguro_ms"], duracao_ms=p["duracao_ms"])
+            hold(el, item["alvo_ms"], ponto_ms=item["ponto_seguro_ms"], duracao_ms=p["duracao_ms"], pouso_ms=item.get("pouso_ms"))
         elif item["modo"] == "corte":
             corte(el, item["alvo_ms"])
         f = largura / int(origem.get("width"))
@@ -838,9 +990,16 @@ def montar_plano(cenas, caminho_saida, largura=1080, altura=1920, pecas=None):
         fator_canvas(el, f)
         el.set("startTime", str(inicio))
         el.set("endTime", str(inicio + item["duracao_usada_ms"]))
+        removidos = limpar_nao_usados(el)
+        uris_usadas = {v for e in el.iter() if e.tag != "media"
+                       for a, v in e.attrib.items() if a in ("fillImage", "uri")}
         for m in origem:
             if m.tag == "media":
+                if m.get("missing") == "true" and m.get("uri") not in uris_usadas:
+                    removidos.append(f"mídia missing sem uso: media {m.get('filename') or ''}".strip())
+                    continue
                 blocos.append(copy.deepcopy(m))
+        limpeza.append(dict(cena=item["frase"], peca=item["peca"], removidos=len(removidos), detalhes=removidos))
         idmap = {}
         for e in el.iter():
             if e.get("id") is not None and e.get("id").isdigit() and e.get("id") not in idmap:
@@ -876,6 +1035,7 @@ def montar_plano(cenas, caminho_saida, largura=1080, altura=1920, pecas=None):
     rel = Rel()
     info = validar_xml(caminho_saida, inicio, rel)
     info["plano"] = plano
+    info["limpeza"] = limpeza
     return info, rel.erros
 
 
