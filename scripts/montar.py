@@ -221,7 +221,8 @@ def _cor_camada(el):
         return None
     if el.tag == "text":
         fc = el.find("fillColor")
-        return ((fc.get("value") if fc is not None else "#FFFFFFFF").upper(), "texto")
+        valor = fc.get("value") if fc is not None else None
+        return ((valor or "#FFFFFFFF").upper(), "texto")
     if el.tag == "shape":
         ft = el.get("fillType")
         fc = el.find("fillColor")
@@ -405,7 +406,8 @@ def montar(plano, raiz, rel):
         textos = [t for c in filhos for t in c.iter("text")]
         if "@texto_padrao" in especiais:
             for t in textos:
-                if t.find("fillColor") is None:
+                fc = t.find("fillColor")
+                if fc is None or not fc.get("value"):
                     definir_fill(t, especiais["@texto_padrao"])
         for i, v in (cena.get("cores_slot") or {}).items():
             definir_fill(textos[int(i)], cor(v, plano))

@@ -85,7 +85,7 @@ Um herói por cena: palavra gigante, símbolo, avatar, gráfico, chat, card, nú
 
 Se dois elementos disputam atenção, um vira fundo desfocado, sai de foco ou entra depois. Catálogo completo em `references/catalogo-cenas.md`.
 
-Quando a cena vem de peça da biblioteca XML, antes de montar confira o encaixe de texto por quantidade de letras: razão entre letras do trecho e letras do original da peça. De 0,65 a 1,15 encaixa direto, de 1,15 a 1,40 só com compensação de escala, acima de 1,40 divide a cena, troca de peça ou encurta o texto da tela. Lugar forte, pill e logo nunca recebem frase longa. Capacidade medida das 23 peças e a conta completa em `references/encaixe-de-texto.md`.
+Quando a cena vem de peça da biblioteca XML, antes de montar confira o encaixe de texto por quantidade de letras: razão entre letras do trecho e letras do original da peça. De 0,65 a 1,15 encaixa direto, de 1,15 a 1,40 só com compensação de escala, acima de 1,40 divide a cena, troca de peça ou encurta o texto da tela. Lugar forte, pill e logo nunca recebem frase longa. Capacidade medida das peças 01 a 31 (largura e pouso de 24 a 31 ainda sem conferência no app) e a conta completa em `references/encaixe-de-texto.md`.
 
 ### 6. Sincronizar com a voz
 
@@ -235,10 +235,10 @@ Leia só o que a tarefa pede, um nível de profundidade:
 - `references/rig-camera.md`: nulos, câmera global, emenda conectada, curvas, tempos, blur e palco escuro.
 - `references/movimento-fluido.md`: emenda entre cenas, continuidade de velocidade, origem ancorada, bounce só com momentum e simplicidade sem minimalismo.
 - `references/movimento-xml-usuario.md`: movimento lido do XML do usuário, curvas, tempos, direção encadeada e centro como passagem.
-- `references/pecas-xml.md`: catálogo e fichas das 23 peças XML reais exportadas pelo usuário, tudo num arquivo só. Quando a entrega for XML editável, copiar a peça que serve pela função e trocar só o editável, sem reescrever animação do zero.
+- `references/pecas-xml.md`: catálogo e fichas das 31 peças XML reais exportadas pelo usuário, tudo num arquivo só. Quando a entrega for XML editável, copiar a peça que serve pela função e trocar só o editável, sem reescrever animação do zero.
 - `references/metodo-pecas-copia.md`: método de montar XML copiando o bloco da peça e trocando só texto, cor e tempo externo, com o limite de 8 peças sem repetir em motion de até 30s. Ler antes de qualquer entrega em XML.
 - `references/ritmo-e-sentido.md`: direção a partir de áudio ou roteiro, plano obrigatório por trecho, energia, limites de velocidade de cada peça e transição com sentido. Ler antes de escolher ou acelerar qualquer peça.
-- `references/encaixe-de-texto.md`: sistema de encaixe por quantidade de letras, capacidade medida das 23 peças, razão de encaixe e compensação de escala. Ler antes de trocar texto de qualquer peça da biblioteca.
+- `references/encaixe-de-texto.md`: sistema de encaixe por quantidade de letras, capacidade medida das peças 01 a 31, razão de encaixe e compensação de escala. Ler antes de trocar texto de qualquer peça da biblioteca.
 - `references/pecas-3d.md`: peças 3D do app (celular 3D-01 e notebook 3D-02, ambos oficiais), regra de modelagem e como usar. Modelos em `assets/3d/`, projetos em `pecas-3d/`.
 - `scripts/montar.py`: monta o XML final copiando as peças de `references/pecas/` a partir de um plano JSON (texto, cor, fator de canvas, tempo externo, ids). Regras de escolha, encaixe e contraste checadas no script. Exemplo: `exemplos/forja-plano.json` gera `exemplos/forja-motion-vertical-montador.xml`.
 - `references/remotion.md`: motor de render oficial, tradução do rig e da emenda para Remotion, licença.

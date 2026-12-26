@@ -1,6 +1,6 @@
 # Ritmo e sentido
 
-As peças de `references/xml/` são o vocabulário. Este arquivo é a
+As peças de `references/pecas/` são o vocabulário. Este arquivo é a
 direção: como escolher peça, velocidade e transição a partir do
 áudio ou do roteiro, sem só encaixar animação pronta.
 
