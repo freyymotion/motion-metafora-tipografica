@@ -262,6 +262,41 @@ def decidir_modo(peca, alvo_ms):
     return "corte", f"pouso {pouso}ms <= alvo {alvo_ms}ms <= corte_fim {corte}ms"
 
 
+TOL_DESVIO_MS = 300
+
+
+def planejar(cenas, pecas=None):
+    """cenas: [{frase, inicio_ms, fim_ms, peca}]. Retorna (plano, erros).
+    Cada item do plano: frase, inicio_ms, alvo_ms, peca, modo, duracao_usada_ms, desvio_inicio_ms.
+    natural usa a duração da peça; hold e corte usam o alvo; inviável usa o alvo só para a conta
+    continuar e entra nos erros. Erros: inviável, desvio de início > 300ms, total != fim da última
+    frase por mais de 300ms."""
+    if pecas is None:
+        manifest = json.loads((RAIZ / "references/pecas.json").read_text(encoding="utf-8"))
+        pecas = {p["id"]: p for p in manifest["pecas"]}
+    plano, erros, real = [], [], 0
+    for c in cenas:
+        pid = str(c["peca"]).zfill(2)
+        alvo = c["fim_ms"] - c["inicio_ms"]
+        if pid not in pecas:
+            erros.append(f"{c['frase']!r}: peça {pid} não existe no catálogo")
+            modo, motivo, usada = "inviavel", "peça inexistente", alvo
+        else:
+            modo, motivo = decidir_modo(pecas[pid], alvo)
+            usada = pecas[pid]["duracao_ms"] if modo == "natural" else alvo
+            if modo == "inviavel":
+                erros.append(f"{c['frase']!r} (peça {pid}): inviável, {motivo}")
+        desvio = real - c["inicio_ms"]
+        if abs(desvio) > TOL_DESVIO_MS:
+            erros.append(f"{c['frase']!r}: desvio de início {desvio:+d}ms (limite {TOL_DESVIO_MS}ms)")
+        plano.append(dict(frase=c["frase"], inicio_ms=c["inicio_ms"], alvo_ms=alvo, peca=pid, modo=modo,
+                          duracao_usada_ms=usada, desvio_inicio_ms=desvio))
+        real += usada
+    if cenas and abs(real - cenas[-1]["fim_ms"]) > TOL_DESVIO_MS:
+        erros.append(f"total do plano {real}ms difere do fim da última frase {cenas[-1]['fim_ms']}ms em {real - cenas[-1]['fim_ms']:+d}ms")
+    return plano, erros
+
+
 def local_externo(el):
     for tr in el.findall("transform"):
         for p in tr.findall("location"):
