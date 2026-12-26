@@ -113,6 +113,130 @@ def comp_escala(el, razao):
     tocar_transform(el, "scale", lambda v: [x / razao for x in v])
 
 
+# ---------- HOLD e CORTE: duração de uma cena interna (embedScene) ----------
+def _duracao_original(el):
+    for a in ("outTime", "endTime"):
+        if el.get(a) is not None:
+            return int(el.get(a))
+    sc = el.find("scene")
+    return int(sc.get("totalTime")) if sc is not None else None
+
+
+def _trocar_tempos(el, original, alvo):
+    """totalTime/endTime/outTime iguais à duração original viram o alvo, recursivo."""
+    for e in el.iter():
+        if e.tag == "embedScene":
+            for a in ("endTime", "outTime"):
+                if e.get(a) is not None and int(e.get(a)) == original:
+                    e.set(a, str(alvo))
+        elif e.tag == "scene" and e.get("totalTime") is not None and int(e.get("totalTime")) == original:
+            e.set("totalTime", str(alvo))
+
+
+def _bezier(e, u):
+    """Progresso eased para u em [0,1]. Só 'cubicBezier x1 y1 x2 y2'; qualquer outro easing = linear."""
+    if not e or not e.startswith("cubicBezier"):
+        return u
+    x1, y1, x2, y2 = (float(x) for x in e.split()[1:5])
+
+    def B(a, b, s):
+        return 3 * a * s * (1 - s) ** 2 + 3 * b * s * s * (1 - s) + s ** 3
+    lo, hi = 0.0, 1.0
+    for _ in range(60):
+        m = (lo + hi) / 2
+        if B(x1, x2, m) < u:
+            lo = m
+        else:
+            hi = m
+    return B(y1, y2, (lo + hi) / 2)
+
+
+def _bezier_esq(e, u):
+    """Trecho [0,u] de um cubicBezier, renormalizado para [0,1] (de Casteljau). Retorna a string do easing."""
+    x1, y1, x2, y2 = (float(x) for x in e.split()[1:5])
+
+    def X(a, b, s_):
+        return 3 * a * s_ * (1 - s_) ** 2 + 3 * b * s_ * s_ * (1 - s_) + s_ ** 3
+    lo, hi = 0.0, 1.0
+    for _ in range(60):
+        m = (lo + hi) / 2
+        if X(x1, x2, m) < u:
+            lo = m
+        else:
+            hi = m
+    t = (lo + hi) / 2
+    P = [(0.0, 0.0), (x1, y1), (x2, y2), (1.0, 1.0)]
+    L = lambda a, b: (a[0] + (b[0] - a[0]) * t, a[1] + (b[1] - a[1]) * t)
+    q1 = L(P[0], P[1]); m1 = L(P[1], P[2]); m2 = L(P[2], P[3])
+    q2 = L(q1, m1); r = L(m1, m2); pt = L(q2, r)
+    return "cubicBezier %s %s %s %s" % tuple(f"{v:.8g}" for v in (q1[0] / pt[0], q1[1] / pt[1], q2[0] / pt[0], q2[1] / pt[1]))
+
+
+def _interp(v0, v1, p):
+    if v0.startswith("#"):
+        out = "#"
+        for i in range(1, 9, 2):
+            a, b = int(v0[i:i + 2], 16), int(v1[i:i + 2], 16)
+            out += f"{round(a + (b - a) * p):02X}"
+        return out
+    return fmt([a + (b - a) * p for a, b in zip(nums(v0), nums(v1))])
+
+
+def _remapear(el, fator):
+    for k in el.iter("kf"):
+        k.set("t", f"{float(k.get('t')) * fator:.6f}")
+
+
+def hold(el, alvo, original=None):
+    """Estica a cena interna para `alvo` ms. Todo kf: t_novo = t * (original / alvo)."""
+    original = original or _duracao_original(el)
+    _trocar_tempos(el, original, int(alvo))
+    _remapear(el, original / alvo)
+    return el
+
+
+def corte(el, alvo, original=None):
+    """Encurta a cena interna para `alvo` ms. Remapeia kf como no hold, remove kf com t original
+    > alvo/original e, em cada propriedade que cruza o corte, insere kf em t=1.0 com o valor
+    interpolado no ponto do corte (cubicBezier do kf seguinte quando existir, senão linear).
+    endTime/outTime maiores que o alvo viram o alvo. O kf inserido leva o easing do trecho até o corte
+    (cubicBezier subdividido; outro easing é copiado do kf seguinte). totalTime interno diferente
+    da duração original não é alterado."""
+    original = original or _duracao_original(el)
+    tc = alvo / original
+    pais = [p for p in el.iter() if p.find("kf") is not None]
+    novos = []
+    for prop in pais:
+        kfs = sorted(prop.findall("kf"), key=lambda k: float(k.get("t")))
+        antes = [k for k in kfs if float(k.get("t")) <= tc]
+        depois = [k for k in kfs if float(k.get("t")) > tc]
+        if antes and depois:
+            a, b = antes[-1], depois[0]
+            ta, tb = float(a.get("t")), float(b.get("t"))
+            u = (tc - ta) / (tb - ta)
+            v = _interp(a.get("v"), b.get("v"), _bezier(b.get("e"), u))
+            eb = b.get("e")
+            if eb and eb.startswith("cubicBezier"):
+                ne = _bezier_esq(eb, u)
+            else:
+                ne = eb  # outro easing: copia o original
+            novos.append((prop, v, ne))
+        for k in depois:
+            prop.remove(k)
+    _trocar_tempos(el, original, int(alvo))
+    for e in el.iter("embedScene"):
+        for a in ("endTime", "outTime"):
+            if e.get(a) is not None and int(e.get(a)) > alvo:
+                e.set(a, str(int(alvo)))
+    _remapear(el, original / alvo)
+    for prop, v, ne in novos:
+        at = {"t": "1.000000", "v": v}
+        if ne:
+            at["e"] = ne
+        ET.SubElement(prop, "kf", at)
+    return el
+
+
 def local_externo(el):
     for tr in el.findall("transform"):
         for p in tr.findall("location"):
