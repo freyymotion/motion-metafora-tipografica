@@ -665,6 +665,40 @@ def validar_xml(caminho, total_esperado, rel):
     return dict(ids=len(ids), parents=len(parents), total_ms=int(r.get("totalTime")), ultimo_fim_ms=max(fins) if fins else None)
 
 
+def motivo_nao_suportada(origem):
+    """None se a peça entra inteira no montar_plano; senão o motivo. Suporta só peça cujo topo tem um
+    único elemento visual (o embed principal) começando em 0. bookmark e media não contam."""
+    visuais = [c for c in origem if c.tag not in ("bookmark", "media")]
+    embeds = [c for c in visuais if c.tag == "embedScene"]
+    if not embeds:
+        return "sem embedScene"
+    fim = max(int(c.get("endTime")) for c in embeds)
+    topo = [c for c in embeds if int(c.get("endTime")) == fim]
+    if len(topo) > 1:
+        return "principal ambíguo (" + ", ".join(c.get("label") or "?" for c in topo) + ")"
+    extras = [c for c in visuais if c is not topo[0]]
+    if extras:
+        return f"{len(extras)} elemento(s) visual(is) no topo além do principal (" + ", ".join(c.get("label") or c.tag for c in extras) + ")"
+    if int(topo[0].get("startTime") or 0) != 0:
+        return f"startTime original do principal é {topo[0].get('startTime')}, diferente de 0"
+    return None
+
+
+def listar_suportadas(pecas=None):
+    """(ids suportados, {id: motivo} dos não suportados) para o montar_plano."""
+    if pecas is None:
+        manifest = json.loads((RAIZ / "references/pecas.json").read_text(encoding="utf-8"))
+        pecas = {p["id"]: p for p in manifest["pecas"]}
+    ok, nao = [], {}
+    for pid, p in pecas.items():
+        mot = motivo_nao_suportada(ET.parse(RAIZ / p["arquivo"]).getroot())
+        if mot is None:
+            ok.append(pid)
+        else:
+            nao[pid] = mot
+    return ok, nao
+
+
 def montar_plano(cenas, caminho_saida, largura=1080, altura=1920, pecas=None):
     """Gera o XML a partir do plano de planejar(cenas). Retorna (info, erros).
     Com erro no plano (ou peça de principal ambíguo) não gera XML. Cada cena entra só com o embed
@@ -685,11 +719,12 @@ def montar_plano(cenas, caminho_saida, largura=1080, altura=1920, pecas=None):
         if not embeds:
             erros.append(f"{item['frase']!r}: peça {item['peca']} sem embedScene")
             continue
+        mot = motivo_nao_suportada(origem)
+        if mot:
+            erros.append(f"{item['frase']!r}: peça {item['peca']} não suportada: {mot}")
+            continue
         fim_max = max(int(c.get("endTime")) for c in embeds)
         topo = [c for c in embeds if int(c.get("endTime")) == fim_max]
-        if len(topo) > 1:
-            erros.append(f"{item['frase']!r}: peça {item['peca']} com principal ambíguo ({', '.join(c.get('label') or '?' for c in topo)})")
-            continue
         if base is None:
             base = origem
         el = copy.deepcopy(topo[0])
