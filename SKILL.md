@@ -239,6 +239,7 @@ Leia só o que a tarefa pede, um nível de profundidade:
 - `references/metodo-pecas-copia.md`: método de montar XML copiando o bloco da peça e trocando só texto, cor e tempo externo, com o limite de 8 peças sem repetir em motion de até 30s. Ler antes de qualquer entrega em XML.
 - `references/ritmo-e-sentido.md`: direção a partir de áudio ou roteiro, plano obrigatório por trecho, energia, limites de velocidade de cada peça e transição com sentido. Ler antes de escolher ou acelerar qualquer peça.
 - `references/encaixe-de-texto.md`: sistema de encaixe por quantidade de letras, capacidade medida das 23 peças, razão de encaixe e compensação de escala. Ler antes de trocar texto de qualquer peça da biblioteca.
+- `references/pecas-3d.md`: peças 3D do app (celular 3D-01 oficial, notebook 3D-02 candidato), regra de modelagem e como usar. Modelos em `assets/3d/`, projetos em `pecas-3d/`.
 - `references/remotion.md`: motor de render oficial, tradução do rig e da emenda para Remotion, licença.
 - `references/catalogo-cenas.md`: 28 cenas reutilizáveis e regras de montagem.
 - `references/fallback-tipografia.md`: quando e como cair para tipografia pura.
@@ -247,6 +248,10 @@ Leia só o que a tarefa pede, um nível de profundidade:
 - `examples/anti-exemplos.md`: errado contra certo, com o porquê.
 - `evals/rubrica.md`: nota da entrega. `evals/roteiros-teste.md`: testes fixos.
 - `assets/modelo-cena.md`: modelo de tabela e campos de cena.
+
+## Peças 3D
+
+Existem dois modelos 3D prontos para o app: o celular `assets/3d/celular-v14.glb` (3D-01, oficial) e o notebook `assets/3d/notebook-v2.glb` (3D-02, candidato, ainda sem teste no app). Os projetos estão em `pecas-3d/`. Antes de usar ou criar qualquer modelo 3D, ler `references/pecas-3d.md`: pouca mesh, nada de detalhe no verso, tela como plano único e lateral encostada na moldura. Trocar a textura da tela pelo app da marca; o objeto é o hero e o texto pode passar atrás dele.
 
 ## Anti-padrões principais
 
