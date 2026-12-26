@@ -151,8 +151,9 @@ def _bezier(e, u):
     return B(y1, y2, (lo + hi) / 2)
 
 
-def _bezier_esq(e, u):
-    """Trecho [0,u] de um cubicBezier, renormalizado para [0,1] (de Casteljau). Retorna a string do easing."""
+def _bezier_partes(e, u):
+    """Trechos [0,u] e [u,1] de um cubicBezier, renormalizados para [0,1] (de Casteljau).
+    Retorna (easing_esq, easing_dir)."""
     x1, y1, x2, y2 = (float(x) for x in e.split()[1:5])
 
     def X(a, b, s_):
@@ -169,7 +170,16 @@ def _bezier_esq(e, u):
     L = lambda a, b: (a[0] + (b[0] - a[0]) * t, a[1] + (b[1] - a[1]) * t)
     q1 = L(P[0], P[1]); m1 = L(P[1], P[2]); m2 = L(P[2], P[3])
     q2 = L(q1, m1); r = L(m1, m2); pt = L(q2, r)
-    return "cubicBezier %s %s %s %s" % tuple(f"{v:.8g}" for v in (q1[0] / pt[0], q1[1] / pt[1], q2[0] / pt[0], q2[1] / pt[1]))
+    esq = "cubicBezier %s %s %s %s" % tuple(f"{v:.8g}" for v in (q1[0] / pt[0], q1[1] / pt[1], q2[0] / pt[0], q2[1] / pt[1]))
+    dx, dy = 1.0 - pt[0], 1.0 - pt[1]
+    dir_ = "cubicBezier %s %s %s %s" % tuple(f"{v:.8g}" for v in ((r[0] - pt[0]) / dx, (r[1] - pt[1]) / dy,
+                                                                  (m2[0] - pt[0]) / dx, (m2[1] - pt[1]) / dy))
+    return esq, dir_
+
+
+def _bezier_esq(e, u):
+    """Trecho [0,u] de um cubicBezier, renormalizado para [0,1] (de Casteljau). Retorna a string do easing."""
+    return _bezier_partes(e, u)[0]
 
 
 def _interp(v0, v1, p):
@@ -187,11 +197,76 @@ def _remapear(el, fator):
         k.set("t", f"{float(k.get('t')) * fator:.6f}")
 
 
-def hold(el, alvo, original=None):
-    """Estica a cena interna para `alvo` ms. Todo kf: t_novo = t * (original / alvo)."""
+def ponto_seguro(peca):
+    """Instante em que o hold congela: corte_fim_ms (último momento legível antes da saída)
+    quando medido, senão pouso_ms (texto já pousou). None = sem ponto seguro conhecido."""
+    return peca.get("corte_fim_ms") if peca.get("corte_fim_ms") is not None else peca.get("pouso_ms")
+
+
+def hold(el, alvo, original=None, ponto_ms=None, duracao_ms=None):
+    """Segura a cena interna até `alvo` ms congelando no ponto seguro, sem câmera lenta:
+    kf até `ponto_ms` mantém o tempo absoluto, kf depois dele atrasa o extra (alvo - duração),
+    e cada propriedade que cruza o ponto ganha um par de kf com o mesmo valor interpolado
+    (no ponto e no fim do congelamento), então nada se move durante o hold e a saída
+    continua depois, no ritmo original. startTime depois do ponto atrasa o extra;
+    endTime/outTime/totalTime depois do ponto crescem o extra (camada que cruza o ponto
+    continua viva durante o congelamento). Easing cubicBezier do trecho cortado é subdividido
+    (esquerda no kf do ponto, direita fica no kf seguinte); outro easing é copiado, e o valor
+    congelado interpola linear nesses casos, como no corte.
+    Sem `ponto_ms`, volta ao esticamento proporcional antigo: t_novo = t * (original / alvo)."""
     original = original or _duracao_original(el)
-    _trocar_tempos(el, original, int(alvo))
-    _remapear(el, original / alvo)
+    alvo = int(alvo)
+    if ponto_ms is None:
+        _trocar_tempos(el, original, alvo)
+        _remapear(el, original / alvo)
+        return el
+    dur = int(duracao_ms or original)
+    extra = alvo - dur
+    frac = ponto_ms / dur
+    pais = [p for p in el.iter() if p.find("kf") is not None]
+    pares = []
+    for prop in pais:
+        kfs = sorted(prop.findall("kf"), key=lambda k: float(k.get("t")))
+        antes = [k for k in kfs if float(k.get("t")) * dur <= ponto_ms + 1]
+        depois = [k for k in kfs if float(k.get("t")) * dur > ponto_ms + 1]
+        if not antes or not depois:
+            continue
+        a, b = antes[-1], depois[0]
+        if abs(float(a.get("t")) * dur - ponto_ms) <= 1:
+            pares.append((prop, a.get("v"), None, True))  # já há kf no ponto: só o par do fim
+            continue
+        ta, tb = float(a.get("t")), float(b.get("t"))
+        u = (frac - ta) / (tb - ta)
+        v = _interp(a.get("v"), b.get("v"), _bezier(b.get("e"), u))
+        eb = b.get("e")
+        if eb and eb.startswith("cubicBezier"):
+            e_esq, e_dir = _bezier_partes(eb, u)
+            b.set("e", e_dir)
+        else:
+            e_esq = eb  # outro easing: copia o original
+        pares.append((prop, v, e_esq, False))
+    _trocar_tempos(el, original, alvo)
+    for e in el.iter():
+        if e.tag == "embedScene":
+            for at in ("startTime", "endTime", "outTime"):
+                if e.get(at) is not None and int(e.get(at)) > ponto_ms and int(e.get(at)) != alvo:
+                    novo = int(e.get(at)) + extra
+                    e.set(at, str(novo if at == "startTime" else min(alvo, novo)))
+        elif e.tag == "scene" and e.get("totalTime") is not None:
+            if int(e.get("totalTime")) > ponto_ms and int(e.get("totalTime")) != alvo:
+                e.set("totalTime", str(min(alvo, int(e.get("totalTime")) + extra)))
+    for k in el.iter("kf"):
+        t = float(k.get("t"))
+        k.set("t", f"{min(1.0, (t * dur if t * dur <= ponto_ms + 1 else t * dur + extra) / alvo):.6f}")
+    for prop, v, e_esq, ja_no_ponto in pares:
+        inseridos = () if ja_no_ponto else ((ponto_ms, e_esq),)
+        for t_ms, easing in inseridos + ((ponto_ms + extra, None),):
+            at = {"t": f"{t_ms / alvo:.6f}", "v": v}
+            if easing:
+                at["e"] = easing
+            ET.SubElement(prop, "kf", at)
+        ordenados = iter(sorted(prop.findall("kf"), key=lambda k: float(k.get("t"))))
+        prop[:] = [next(ordenados) if c.tag == "kf" else c for c in prop]
     return el
 
 
@@ -242,15 +317,19 @@ TOL_MODO_MS = 100
 
 def decidir_modo(peca, alvo_ms):
     """Decide como levar a peça até a duração-alvo. Retorna (modo, motivo).
-    natural: |alvo - duracao| <= 100. hold: alvo > duracao + 100.
-    corte: alvo < duracao - 100 e pouso_ms <= alvo <= corte_fim_ms (os dois precisam existir).
+    natural: |alvo - duracao| <= 100. hold: alvo > duracao + 100 e há ponto seguro
+    (corte_fim_ms, senão pouso_ms) para congelar. corte: alvo < duracao - 100 e
+    pouso_ms <= alvo <= corte_fim_ms (os dois precisam existir).
     inviavel: qualquer outro caso, com o motivo."""
     dur = peca["duracao_ms"]
     pouso, corte = peca.get("pouso_ms"), peca.get("corte_fim_ms")
     if abs(alvo_ms - dur) <= TOL_MODO_MS:
         return "natural", f"alvo {alvo_ms}ms a até {TOL_MODO_MS}ms da duração {dur}ms"
     if alvo_ms > dur + TOL_MODO_MS:
-        return "hold", f"alvo {alvo_ms}ms maior que a duração {dur}ms + {TOL_MODO_MS}"
+        ponto = ponto_seguro(peca)
+        if ponto is None:
+            return "inviavel", f"sem ponto seguro para segurar até {alvo_ms}ms: corte_fim_ms e pouso_ms null"
+        return "hold", f"alvo {alvo_ms}ms maior que a duração {dur}ms + {TOL_MODO_MS}, congela no ponto seguro {ponto}ms"
     if pouso is None:
         return "inviavel", f"pouso_ms null: sem como garantir o texto legível em {alvo_ms}ms"
     if corte is None:
@@ -267,7 +346,8 @@ TOL_DESVIO_MS = 300
 
 def planejar(cenas, pecas=None):
     """cenas: [{frase, inicio_ms, fim_ms, peca}]. Retorna (plano, erros).
-    Cada item do plano: frase, inicio_ms, alvo_ms, peca, modo, duracao_usada_ms, desvio_inicio_ms.
+    Cada item do plano: frase, inicio_ms, alvo_ms, peca, modo, duracao_usada_ms, desvio_inicio_ms
+    e ponto_seguro_ms (onde o hold congela; None fora do hold).
     natural usa a duração da peça; hold e corte usam o alvo; inviável usa o alvo só para a conta
     continuar e entra nos erros. Erros: inviável, desvio de início > 300ms, total != fim da última
     frase por mais de 300ms."""
@@ -280,17 +360,18 @@ def planejar(cenas, pecas=None):
         alvo = c["fim_ms"] - c["inicio_ms"]
         if pid not in pecas:
             erros.append(f"{c['frase']!r}: peça {pid} não existe no catálogo")
-            modo, motivo, usada = "inviavel", "peça inexistente", alvo
+            modo, motivo, usada, ponto = "inviavel", "peça inexistente", alvo, None
         else:
             modo, motivo = decidir_modo(pecas[pid], alvo)
             usada = pecas[pid]["duracao_ms"] if modo == "natural" else alvo
+            ponto = ponto_seguro(pecas[pid]) if modo == "hold" else None
             if modo == "inviavel":
                 erros.append(f"{c['frase']!r} (peça {pid}): inviável, {motivo}")
         desvio = real - c["inicio_ms"]
         if abs(desvio) > TOL_DESVIO_MS:
             erros.append(f"{c['frase']!r}: desvio de início {desvio:+d}ms (limite {TOL_DESVIO_MS}ms)")
         plano.append(dict(frase=c["frase"], inicio_ms=c["inicio_ms"], alvo_ms=alvo, peca=pid, modo=modo,
-                          duracao_usada_ms=usada, desvio_inicio_ms=desvio))
+                          duracao_usada_ms=usada, desvio_inicio_ms=desvio, ponto_seguro_ms=ponto))
         real += usada
     if cenas and abs(real - cenas[-1]["fim_ms"]) > TOL_DESVIO_MS:
         erros.append(f"total do plano {real}ms difere do fim da última frase {cenas[-1]['fim_ms']}ms em {real - cenas[-1]['fim_ms']:+d}ms")
@@ -729,7 +810,7 @@ def montar_plano(cenas, caminho_saida, largura=1080, altura=1920, pecas=None):
             base = origem
         el = copy.deepcopy(topo[0])
         if item["modo"] == "hold":
-            hold(el, item["alvo_ms"])
+            hold(el, item["alvo_ms"], ponto_ms=item["ponto_seguro_ms"], duracao_ms=p["duracao_ms"])
         elif item["modo"] == "corte":
             corte(el, item["alvo_ms"])
         f = largura / int(origem.get("width"))
