@@ -7,10 +7,19 @@ copia a estrutura, troca texto/cor e ajusta tempo pela direção em
 
 ## Como usar uma peça
 
-1. Ler o `.md` da peça: função, energia, duração base, limites de
+O manifest `references/pecas.json` é a fonte da verdade da biblioteca:
+id é o número do catálogo (identidade pela função e pelo conteúdo) e
+`arquivo` é o XML real que contém aquela peça. Atenção: nas peças 02 a
+09 o número do arquivo não bate com o número do catálogo, porque os
+arquivos foram salvos rotacionados. Escolher sempre pelo manifest e
+pelo conteúdo, nunca pelo nome do arquivo. Para conferir desencontro
+entre catálogo, manifest e XMLs, rodar `python3 scripts/validar_pecas.py`
+(somente leitura, não corrige nada sozinho).
+
+1. Ler a ficha da peça neste arquivo e a entrada dela no manifest: função, energia, duração base, limites de
    velocidade, texto editável e transição de saída.
 2. Copiar o `.xml` da peça como base. Não reescrever do zero.
-3. Trocar só o que o `.md` marca como editável, conferindo antes
+3. Trocar só o que a ficha e o manifest marcam como editável, conferindo antes
    o encaixe de texto por quantidade de letras em
    `references/encaixe-de-texto.md`: razão até 1,15 encaixa
    direto, até 1,40 só com compensação de escala, acima disso
@@ -26,29 +35,29 @@ copia a estrutura, troca texto/cor e ajusta tempo pela direção em
 
 | Peça | Arquivo | Função | Energia | Duração base | Saída |
 | --- | --- | --- | ---: | ---: | --- |
-| 01 Marketing Start | `01-marketing-start.xml` | Gancho, chamar o público pelo nome | 5 | 834ms | Sobe acelerando, blur volta, glow gira e apaga |
-| 02 Estratégias que funcionam | `02-estrategias-funcionam.md` | Promessa em dois níveis | 4 | 2332ms | Fade do grupo |
-| 03 CTA formulário e reunião | `03-cta-formulario-reuniao.md` | CTA em dois passos | 3 | 2133ms | Corte, próxima entra por cima |
-| 04 Logo com benefício | `04-logo-beneficio-ponto.md` | Logo de passagem com benefício | 5 | 899ms | Encolhe até ponto no centro |
-| 05 Categorias de público | `05-categorias-publico.md` | Lista de públicos com ícone | 4 | 3132ms | Sobe, afasta em z e sobe acelerando |
-| 06 Apresentamos em vetor | `06-apresentamos-vetor.md` | Palavra de apresentação, não editável | 5 | 665ms | Encolhe até ponto |
-| 07 Benefício com logo | `07-beneficio-logo-sublinhado.md` | Frase de benefício com marca e sublinhado | 3 | 2799ms | Encolhe acelerando |
-| 08 Espera com pills | `08-espera-pills-orbita.md` | Problema de espera com exemplos | 4 | 2000ms | Sobe acelerando com blur |
-| 09 Dor em fundo branco | `09-dor-fundo-branco.md` | Dor ou frustração, fundo claro | 4 | 1499ms | Cresce um pouco e encolhe até ponto |
-| 10 Desempenho com gráfico | `10-desempenho-grafico.md` | Métrica, resultado, número subindo | 5 | 1399ms | Blur, bulge e zoom streaks, ícone segue na trilha |
-| 11 Oportunidades partida | `11-oportunidades.md` | Palavra de promessa, transição | 4 | 899ms | Desliza pra esquerda com fade e blur |
-| 12 Por causa de.. | `12-por-causa-de.md` | Transição de causa, vetor | 4 | 532ms | Sobe com blur direcional vertical |
-| 13 Hospedagem lenta | `13-hospedagem-lenta.md` | Dor com pill, vermelho | 4 | 1232ms | Bulge inverte e encolhe sugando |
-| 14 Servidores equipados | `14-servidores-equipados.md` | Promessa com logo e fantasma | 3 | 1099ms | Blur direcional vertical e fade |
-| 15 Rede de até 10 GB | `15-rede-10gb.md` | Métrica com anéis | 4 | 1532ms | Encolhe até zero, wipe fecha |
-| 16 Velocidade e Resposta | `16-velocidade-resposta.md` | Promessa em dois atos | 4 | 3100ms | Desce pra fora com motion blur |
-| 17 Demanda aumenta | `17-demanda-aumenta.md` | Gancho de objeção, vetor | 4 | 1132ms | Encolhe até zero no centro |
-| 18 Estrutura e Upgrade | `18-estrutura-upgrade.md` | Promessa de crescimento com seta | 3 | 1399ms | Fade do bloco, texto sobe |
-| 19 CTA botão | `19-cta-botao.md` | CTA com pill e seta, final do usuário | 4 | 3532ms | Fade longo do grupo balançando |
-| 20 CTA palavra-chave | `20-cta-palavra-chave.md` | CTA de comentário com balão | 3 | 2000ms | Sobe acelerando com fade |
-| 21 CTA urgência | `21-cta-urgencia.md` | Número contando pra baixo | 4 | 1800ms | Encolhe, sobe, blur e fade |
-| 22 CTA lateral | `22-cta-lateral.md` | Frases se encontrando dos lados | 3 | 4765ms | Cada frase volta pro seu lado, cauda preta cortar |
-| 23 Fechamento assinatura | `23-fechamento-assinatura.md` | Logo em círculo com slogan | 3 | 4632ms | Hold até 2,43s, depois fade longo |
+| 01 Marketing Start | `references/pecas/peca-01.xml` | Gancho, chamar o público pelo nome | 5 | 834ms | Sobe acelerando, blur volta, glow gira e apaga |
+| 02 Estratégias que funcionam | `references/pecas/peca-04.xml` | Promessa em dois níveis | 4 | 2332ms | Fade do grupo |
+| 03 CTA formulário e reunião | `references/pecas/peca-05.xml` | CTA em dois passos | 3 | 2133ms | Corte, próxima entra por cima |
+| 04 Logo com benefício | `references/pecas/peca-06.xml` | Logo de passagem com benefício | 5 | 899ms | Encolhe até ponto no centro |
+| 05 Categorias de público | `references/pecas/peca-07.xml` | Lista de públicos com ícone | 4 | 3132ms | Sobe, afasta em z e sobe acelerando |
+| 06 Apresentamos em vetor | `references/pecas/peca-08.xml` | Palavra de apresentação, não editável | 5 | 665ms | Encolhe até ponto |
+| 07 Benefício com logo | `references/pecas/peca-09.xml` | Frase de benefício com marca e sublinhado | 3 | 2799ms | Encolhe acelerando |
+| 08 Espera com pills | `references/pecas/peca-02.xml` | Problema de espera com exemplos | 4 | 2000ms | Sobe acelerando com blur |
+| 09 Dor em fundo branco | `references/pecas/peca-03.xml` | Dor ou frustração, fundo claro | 4 | 1499ms | Cresce um pouco e encolhe até ponto |
+| 10 Desempenho com gráfico | `references/pecas/peca-10.xml` | Métrica, resultado, número subindo | 5 | 1399ms | Blur, bulge e zoom streaks, ícone segue na trilha |
+| 11 Oportunidades partida | `references/pecas/peca-11.xml` | Palavra de promessa, transição | 4 | 899ms | Desliza pra esquerda com fade e blur |
+| 12 Por causa de.. | `references/pecas/peca-12.xml` | Transição de causa, vetor | 4 | 532ms | Sobe com blur direcional vertical |
+| 13 Hospedagem lenta | `references/pecas/peca-13.xml` | Dor com pill, vermelho | 4 | 1232ms | Bulge inverte e encolhe sugando |
+| 14 Servidores equipados | `references/pecas/peca-14.xml` | Promessa com logo e fantasma | 3 | 1099ms | Blur direcional vertical e fade |
+| 15 Rede de até 10 GB | `references/pecas/peca-15.xml` | Métrica com anéis | 4 | 1532ms | Encolhe até zero, wipe fecha |
+| 16 Velocidade e Resposta | `references/pecas/peca-16.xml` | Promessa em dois atos | 4 | 3100ms | Desce pra fora com motion blur |
+| 17 Demanda aumenta | `references/pecas/peca-17.xml` | Gancho de objeção, vetor | 4 | 1132ms | Encolhe até zero no centro |
+| 18 Estrutura e Upgrade | `references/pecas/peca-18.xml` | Promessa de crescimento com seta | 3 | 1399ms | Fade do bloco, texto sobe |
+| 19 CTA botão | `references/pecas/peca-19.xml` | CTA com pill e seta, final do usuário | 4 | 3532ms | Fade longo do grupo balançando |
+| 20 CTA palavra-chave | `references/pecas/peca-20.xml` | CTA de comentário com balão | 3 | 2000ms | Sobe acelerando com fade |
+| 21 CTA urgência | `references/pecas/peca-21.xml` | Número contando pra baixo | 4 | 1800ms | Encolhe, sobe, blur e fade |
+| 22 CTA lateral | `references/pecas/peca-22.xml` | Frases se encontrando dos lados | 3 | 4765ms | Cada frase volta pro seu lado, cauda preta cortar |
+| 23 Fechamento assinatura | `references/pecas/peca-23.xml` | Logo em círculo com slogan | 3 | 4632ms | Hold até 2,43s, depois fade longo |
 
 A peça 01 chegou duas vezes, a segunda cópia é idêntica e não
 virou peça nova. A peça 10 chegou depois, por limite de envio,
@@ -57,16 +66,17 @@ As peças 19 a 23 nasceram de rascunhos da IA reeditados pelo
 usuário. No lote das peças 20 a 23 ele reenviou o CTA botão
 idêntico ao da peça 19, que não virou peça nova, e os outros
 três fechamentos rascunhados não foram feitos.
-As fichas 02 a 23 guardam o caminho do export
-original em `references/pecas/` e a análise completa. Ao montar XML a
-partir de uma peça, partir do export original dela, não da ficha.
+As fichas 02 a 23 guardam o caminho do arquivo
+real de cada peça em `references/pecas/` e a análise completa. Ao montar
+XML a partir de uma peça, partir do arquivo real dela, indicado no
+manifest e na ficha, não do número do arquivo.
 
 ---
 
 # 01 Marketing Start
 
 Export real do usuário, título `Marketing 2 - Start`.
-Arquivo: `01-marketing-start.xml`, cópia fiel do export recebido.
+Arquivo: `references/pecas/peca-01.xml`, cópia fiel do export recebido.
 
 ## Ficha da peça
 
@@ -151,7 +161,7 @@ Arquivo: `01-marketing-start.xml`, cópia fiel do export recebido.
 
 # 02 Estratégias que funcionam
 
-Export original: `references/pecas/peca-02.xml`
+Export original: `references/pecas/peca-04.xml`
 Canvas 1080x1920, 30fps, fundo preto, duração 2332ms.
 
 ## Ficha
@@ -191,7 +201,7 @@ Canvas 1080x1920, 30fps, fundo preto, duração 2332ms.
 
 # 03 CTA formulário e reunião
 
-Export original: `references/pecas/peca-03.xml`
+Export original: `references/pecas/peca-05.xml`
 Canvas 1080x1920, 30fps, fundo preto, duração 2133ms.
 
 ## Ficha
@@ -231,7 +241,7 @@ Canvas 1080x1920, 30fps, fundo preto, duração 2133ms.
 
 # 04 Logo com benefício, encolhe até ponto
 
-Export original: `references/pecas/peca-04.xml`
+Export original: `references/pecas/peca-06.xml`
 Canvas 1080x1920, 30fps, fundo preto, duração 899ms.
 
 ## Ficha
@@ -269,7 +279,7 @@ Canvas 1080x1920, 30fps, fundo preto, duração 899ms.
 
 # 05 Categorias de público em pilha
 
-Export original: `references/pecas/peca-05.xml`
+Export original: `references/pecas/peca-07.xml`
 Canvas 1080x1920, 30fps, fundo preto, duração 3132ms.
 
 ## Ficha
@@ -311,7 +321,7 @@ Canvas 1080x1920, 30fps, fundo preto, duração 3132ms.
 
 # 06 Apresentamos em vetor
 
-Export original: `references/pecas/peca-06.xml`
+Export original: `references/pecas/peca-08.xml`
 Canvas 1080x1920, 30fps, fundo preto, duração 665ms.
 
 ## Ficha
@@ -350,7 +360,7 @@ Canvas 1080x1920, 30fps, fundo preto, duração 665ms.
 
 # 07 Benefício com logo e sublinhado desenhando
 
-Export original: `references/pecas/peca-07.xml`
+Export original: `references/pecas/peca-09.xml`
 Canvas 1080x1920, 30fps, fundo preto, duração 2799ms.
 
 ## Ficha
@@ -396,7 +406,7 @@ Canvas 1080x1920, 30fps, fundo preto, duração 2799ms.
 
 # 08 Espera com pills de exemplo orbitando
 
-Export original: `references/pecas/peca-08.xml`
+Export original: `references/pecas/peca-02.xml`
 Canvas 1080x1920, 30fps, fundo preto, duração 2000ms.
 
 ## Ficha
@@ -441,7 +451,7 @@ Canvas 1080x1920, 30fps, fundo preto, duração 2000ms.
 
 # 09 Dor em fundo branco com rabisco
 
-Export original: `references/pecas/peca-09.xml`
+Export original: `references/pecas/peca-03.xml`
 Canvas 1080x1920, 30fps, fundo branco, duração 1499ms.
 
 ## Ficha
@@ -482,7 +492,7 @@ Canvas 1080x1920, 30fps, fundo branco, duração 1499ms.
 
 ---
 
-# Peça 10: Desempenho com gráfico e contador
+# Peça 10:10 Desempenho com gráfico e contador
 
 Export original: `references/pecas/peca-10.xml`
 Canvas 1080x1920, 30fps, fundo preto, duração total 1399ms.
@@ -545,7 +555,7 @@ Energia 5, é impacto rápido, não é cena de leitura.
 
 ---
 
-# Peça 11: Oportunidades partida
+# Peça 11:11 Oportunidades partida
 
 Export original: `references/pecas/peca-11.xml`
 Canvas 1080x1920, 30fps, fundo preto, duração 899ms.
@@ -576,7 +586,7 @@ Saída deslizando pra esquerda com fade e blur de volta.
 
 ---
 
-# Peça 12: Por causa de.. em vetor
+# Peça 12:12 Por causa de.. em vetor
 
 Export original: `references/pecas/peca-12.xml`
 Canvas 1080x1920, 30fps, fundo preto, duração 532ms.
@@ -603,7 +613,7 @@ com blur direcional vertical forte (`absent.directionalblur`,
 
 ---
 
-# Peça 13: Hospedagem lenta
+# Peça 13:13 Hospedagem lenta
 
 Export original: `references/pecas/peca-13.xml`
 Canvas 1080x1920, 30fps, fundo preto, duração 1232ms.
@@ -634,7 +644,7 @@ até ~0, sugando a peça pra dentro.
 
 ---
 
-# Peça 14: Servidores equipados com logo
+# Peça 14:14 Servidores equipados com logo
 
 Export original: `references/pecas/peca-14.xml`
 Canvas 1080x1920, 30fps, fundo preto, duração 1099ms.
@@ -663,7 +673,7 @@ vertical sobe forte e opacidade cai até sumir.
 
 ---
 
-# Peça 15: Rede de até 10 GB
+# Peça 15:15 Rede de até 10 GB
 
 Export original: `references/pecas/peca-15.xml`
 Canvas 1080x1920, 30fps, fundo preto, duração 1532ms.
@@ -691,7 +701,7 @@ fecha.
 
 ---
 
-# Peça 16: Velocidade e Resposta
+# Peça 16:16 Velocidade e Resposta
 
 Export original: `references/pecas/peca-16.xml`
 Canvas 1080x1920, 30fps, fundo preto, duração 3100ms.
@@ -726,7 +736,7 @@ conjunto descendo pra fora da tela com motion blur de câmera.
 
 ---
 
-# Peça 17: E quando a demanda aumenta..
+# Peça 17:17 E quando a demanda aumenta..
 
 Export original: `references/pecas/peca-17.xml`
 Canvas 1080x1920, 30fps, fundo preto, duração 1132ms.
@@ -753,7 +763,7 @@ centro, igual assinatura das peças 04 e 06.
 
 ---
 
-# Peça 18: Estrutura acompanha, Upgrade
+# Peça 18:18 Estrutura acompanha, Upgrade
 
 Export original: `references/pecas/peca-18.xml`
 Canvas 1080x1920, 30fps, fundo preto, duração 1399ms.
@@ -782,7 +792,7 @@ bloco inteiro, texto sobe e some.
 
 ---
 
-# Peça 19: CTA botão, versão final do usuário
+# Peça 19:19 CTA botão, versão final do usuário
 
 Export original: `references/pecas/peca-19.xml`
 Canvas 1080x1920, 30fps, fundo preto, duração 3532ms.
@@ -823,7 +833,7 @@ rascunho da IA, acabamento do usuário.
 
 ---
 
-# Peça 20: CTA palavra-chave, versão final do usuário
+# Peça 20:20 CTA palavra-chave, versão final do usuário
 
 Export original: `references/pecas/peca-20.xml`
 Canvas 1080x1920, 30fps, fundo preto, duração 2000ms.
@@ -859,7 +869,7 @@ dentro, entrando por texttransform overlap 10.
 
 ---
 
-# Peça 21: CTA urgência, versão do usuário
+# Peça 21:21 CTA urgência, versão do usuário
 
 Export original: `references/pecas/peca-21.xml`
 Canvas 1080x1920, 30fps, fundo preto, duração 1800ms.
@@ -893,7 +903,7 @@ embaixo entrando por texttransform overlap 10.
 
 ---
 
-# Peça 22: CTA lateral, versão final do usuário
+# Peça 22:22 CTA lateral, versão final do usuário
 
 Export original: `references/pecas/peca-22.xml`
 Canvas 1080x1920, 30fps, fundo preto, duração 4765ms.
@@ -927,7 +937,7 @@ Na saída cada frase volta pro seu lado.
 
 ---
 
-# Peça 23: Fechamento assinatura, versão final do usuário
+# Peça 23:23 Fechamento assinatura, versão final do usuário
 
 Export original: `references/pecas/peca-23.xml`
 Canvas 1080x1920, 30fps, fundo preto, duração 4632ms.
