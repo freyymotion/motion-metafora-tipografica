@@ -48,6 +48,9 @@ RAIZ = Path(__file__).resolve().parent.parent
 HEX8 = re.compile(r"#[0-9A-Fa-f]{8}")
 PAPEIS_FORTES = ("forte", "logo", "palavra_chave", "metrica", "contador")
 MIN_OK, MAX_OK, MAX_COMP = 0.65, 1.15, 1.40
+# Exceção de slot curto (ex.: logo "LOGO"): original com até 5 letras e texto
+# novo com até 8 aceita razão até 2,00 com aviso, compensando na escala.
+MAX_COMP_CURTO, MAX_ORIG_CURTO, MAX_NOVO_CURTO = 2.00, 5, 8
 LIMIAR_POUSO_PX = 20
 
 
@@ -110,6 +113,11 @@ def fator_canvas(el, f):
 
 
 def comp_escala(el, razao):
+    # Sem <scale> na transform a compensação não pegava (ex.: logo da peça 04):
+    # cria a escala 1,1 (que a divisão abaixo vira 1/razao) em vez de estourar.
+    for tr in el.findall("transform"):
+        if tr.find("scale") is None:
+            ET.SubElement(tr, "scale").set("value", fmt([1.0, 1.0]))
     tocar_transform(el, "scale", lambda v: [x / razao for x in v])
 
 
@@ -625,10 +633,13 @@ def montar(plano, raiz, rel):
             if extra > (1 if forte else 2) and razao > MAX_OK:
                 rel.aviso(f"cena {n} peça {pid} slot {papel}: {extra} palavras a mais que o original")
             comp = 1.0
-            if razao > MAX_COMP:
-                rel.erro(f"cena {n} peça {pid} slot {papel}: {novo!r} tem {ln} letras, original {lo} (razão {razao:.2f} > {MAX_COMP}). Encurtar o texto")
+            teto = MAX_COMP_CURTO if lo <= MAX_ORIG_CURTO and ln <= MAX_NOVO_CURTO else MAX_COMP
+            if razao > teto:
+                rel.erro(f"cena {n} peça {pid} slot {papel}: {novo!r} tem {ln} letras, original {lo} (razão {razao:.2f} > {teto:.2f}). Encurtar o texto")
             elif razao > MAX_OK:
                 comp = razao
+                if razao > MAX_COMP:
+                    rel.aviso(f"cena {n} peça {pid} slot {papel}: {novo!r} tem {ln} letras, original {lo} (razão {razao:.2f} > {MAX_COMP}). Exceção de slot curto: aceito com escala ÷{comp:.2f}")
             elif razao < MIN_OK:
                 rel.aviso(f"cena {n} peça {pid} slot {papel}: {novo!r} tem {ln} letras, original {lo} (razão {razao:.2f} < {MIN_OK}). Texto vai ficar pequeno no slot")
             for i in idxs:
