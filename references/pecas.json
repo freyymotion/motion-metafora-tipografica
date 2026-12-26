@@ -1,0 +1,1662 @@
+{
+  "schema_version": 1,
+  "descricao": "Manifest das 23 pecas da biblioteca. id e o numero do catalogo (identidade pela funcao/conteudo); arquivo e o XML real que contem essa peca. Campos null = nao medido/nao confirmado, nao chutar.",
+  "fonte_dos_dados": "Conteudo real dos XMLs em references/pecas/ + funcao/energia/saida do catalogo em references/pecas-xml.md",
+  "pecas": [
+    {
+      "id": "01",
+      "nome": "Marketing Start",
+      "arquivo": "references/pecas/peca-01.xml",
+      "funcao": "Gancho, chamar o público pelo nome",
+      "energia": 5,
+      "saida": "Sobe acelerando, blur volta, glow gira e apaga",
+      "canvas": {
+        "largura": 1440,
+        "altura": 2560,
+        "fps": 30,
+        "fundo": "#FF000000"
+      },
+      "duracao_ms": 834,
+      "slots_texto": [
+        {
+          "papel": "forte",
+          "label": "Dono de e-commerce",
+          "texto_original": "Dono de e-commerce",
+          "letras": 15,
+          "editavel": true,
+          "fonte": "CalSans-Regular.ttf",
+          "tamanho": 18.0,
+          "wrap_width": 640
+        }
+      ],
+      "texto_vetor_nao_editavel": null,
+      "fontes": [
+        {
+          "nome": "CalSans-Regular.ttf",
+          "origem": "imported",
+          "arquivo": "CalSans-Regular.ttf",
+          "peso": null,
+          "bruta": "imported?name=CalSans-Regular.ttf"
+        }
+      ],
+      "dependencias_midia": [],
+      "catalogo": {
+        "arquivo_na_tabela": "01-marketing-start.xml",
+        "export_original_na_ficha": null,
+        "confere_com_arquivo_real": null
+      },
+      "rotacionada_no_catalogo": false,
+      "pouso_bbox": null,
+      "papeis_cor": null,
+      "ponto_corte_ms": null,
+      "trecho_esticavel": null,
+      "licenca": null
+    },
+    {
+      "id": "02",
+      "nome": "Estratégias que funcionam",
+      "arquivo": "references/pecas/peca-04.xml",
+      "funcao": "Promessa em dois níveis",
+      "energia": 4,
+      "saida": "Fade do grupo",
+      "canvas": {
+        "largura": 1080,
+        "altura": 1920,
+        "fps": 30,
+        "fundo": "#ff000000"
+      },
+      "duracao_ms": 2332,
+      "slots_texto": [
+        {
+          "papel": "apoio",
+          "label": "Com estratégias que ",
+          "texto_original": "Com estratégias que ",
+          "letras": 17,
+          "editavel": true,
+          "fonte": "PlusJakartaSans-Medium.ttf",
+          "tamanho": 18.0,
+          "wrap_width": 640
+        },
+        {
+          "papel": "forte",
+          "label": "realmente funcionam ",
+          "texto_original": "realmente funcionam ",
+          "letras": 18,
+          "editavel": true,
+          "fonte": "CalSans-Regular.ttf",
+          "tamanho": 18.0,
+          "wrap_width": 640
+        }
+      ],
+      "texto_vetor_nao_editavel": null,
+      "fontes": [
+        {
+          "nome": "PlusJakartaSans-Medium.ttf",
+          "origem": "imported",
+          "arquivo": "PlusJakartaSans-Medium.ttf",
+          "peso": null,
+          "bruta": "imported?name=PlusJakartaSans-Medium.ttf"
+        },
+        {
+          "nome": "CalSans-Regular.ttf",
+          "origem": "imported",
+          "arquivo": "CalSans-Regular.ttf",
+          "peso": null,
+          "bruta": "imported?name=CalSans-Regular.ttf"
+        }
+      ],
+      "dependencias_midia": [],
+      "catalogo": {
+        "arquivo_na_tabela": "02-estrategias-funcionam.md",
+        "export_original_na_ficha": "references/pecas/peca-02.xml",
+        "confere_com_arquivo_real": false
+      },
+      "rotacionada_no_catalogo": true,
+      "pouso_bbox": null,
+      "papeis_cor": null,
+      "ponto_corte_ms": null,
+      "trecho_esticavel": null,
+      "licenca": null
+    },
+    {
+      "id": "03",
+      "nome": "CTA formulário e reunião",
+      "arquivo": "references/pecas/peca-05.xml",
+      "funcao": "CTA em dois passos",
+      "energia": 3,
+      "saida": "Corte, próxima entra por cima",
+      "canvas": {
+        "largura": 1080,
+        "altura": 1920,
+        "fps": 30,
+        "fundo": "#ff000000"
+      },
+      "duracao_ms": 2133,
+      "slots_texto": [
+        {
+          "papel": "passo_1",
+          "label": "Preencha seu formulário ",
+          "texto_original": "Preencha seu formulário ",
+          "letras": 21,
+          "editavel": true,
+          "fonte": "PlusJakartaSans-Medium.ttf",
+          "tamanho": 18.0,
+          "wrap_width": 640
+        },
+        {
+          "papel": "passo_2",
+          "label": "e marque sua reunião",
+          "texto_original": "e marque sua reunião",
+          "letras": 17,
+          "editavel": true,
+          "fonte": "CalSans-Regular.ttf",
+          "tamanho": 18.0,
+          "wrap_width": 640
+        }
+      ],
+      "texto_vetor_nao_editavel": null,
+      "fontes": [
+        {
+          "nome": "PlusJakartaSans-Medium.ttf",
+          "origem": "imported",
+          "arquivo": "PlusJakartaSans-Medium.ttf",
+          "peso": null,
+          "bruta": "imported?name=PlusJakartaSans-Medium.ttf"
+        },
+        {
+          "nome": "CalSans-Regular.ttf",
+          "origem": "imported",
+          "arquivo": "CalSans-Regular.ttf",
+          "peso": null,
+          "bruta": "imported?name=CalSans-Regular.ttf"
+        }
+      ],
+      "dependencias_midia": [],
+      "catalogo": {
+        "arquivo_na_tabela": "03-cta-formulario-reuniao.md",
+        "export_original_na_ficha": "references/pecas/peca-03.xml",
+        "confere_com_arquivo_real": false
+      },
+      "rotacionada_no_catalogo": true,
+      "pouso_bbox": null,
+      "papeis_cor": null,
+      "ponto_corte_ms": null,
+      "trecho_esticavel": null,
+      "licenca": null
+    },
+    {
+      "id": "04",
+      "nome": "Logo com benefício",
+      "arquivo": "references/pecas/peca-06.xml",
+      "funcao": "Logo de passagem com benefício",
+      "energia": 5,
+      "saida": "Encolhe até ponto no centro",
+      "canvas": {
+        "largura": 1080,
+        "altura": 1920,
+        "fps": 30,
+        "fundo": "#ff000000"
+      },
+      "duracao_ms": 899,
+      "slots_texto": [
+        {
+          "papel": "beneficio",
+          "label": "Com funil validado",
+          "texto_original": "Com funil validado",
+          "letras": 16,
+          "editavel": true,
+          "fonte": "CalSans-Regular.ttf",
+          "tamanho": 18.0,
+          "wrap_width": 640
+        },
+        {
+          "papel": "apoio",
+          "label": "Captando os leads certos",
+          "texto_original": "Captando os leads certos",
+          "letras": 21,
+          "editavel": true,
+          "fonte": "PlusJakartaSans-Medium.ttf",
+          "tamanho": 18.0,
+          "wrap_width": 880
+        },
+        {
+          "papel": "logo",
+          "label": null,
+          "texto_original": "LOGO",
+          "letras": 4,
+          "editavel": true,
+          "fonte": "Unbounded-SemiBold.ttf",
+          "tamanho": 40.0,
+          "wrap_width": 512
+        }
+      ],
+      "texto_vetor_nao_editavel": null,
+      "fontes": [
+        {
+          "nome": "CalSans-Regular.ttf",
+          "origem": "imported",
+          "arquivo": "CalSans-Regular.ttf",
+          "peso": null,
+          "bruta": "imported?name=CalSans-Regular.ttf"
+        },
+        {
+          "nome": "PlusJakartaSans-Medium.ttf",
+          "origem": "imported",
+          "arquivo": "PlusJakartaSans-Medium.ttf",
+          "peso": null,
+          "bruta": "imported?name=PlusJakartaSans-Medium.ttf"
+        },
+        {
+          "nome": "Unbounded-SemiBold.ttf",
+          "origem": "imported",
+          "arquivo": "Unbounded-SemiBold.ttf",
+          "peso": null,
+          "bruta": "imported?name=Unbounded-SemiBold.ttf"
+        }
+      ],
+      "dependencias_midia": [],
+      "catalogo": {
+        "arquivo_na_tabela": "04-logo-beneficio-ponto.md",
+        "export_original_na_ficha": "references/pecas/peca-04.xml",
+        "confere_com_arquivo_real": false
+      },
+      "rotacionada_no_catalogo": true,
+      "pouso_bbox": null,
+      "papeis_cor": null,
+      "ponto_corte_ms": null,
+      "trecho_esticavel": null,
+      "licenca": null
+    },
+    {
+      "id": "05",
+      "nome": "Categorias de público",
+      "arquivo": "references/pecas/peca-07.xml",
+      "funcao": "Lista de públicos com ícone",
+      "energia": 4,
+      "saida": "Sobe, afasta em z e sobe acelerando",
+      "canvas": {
+        "largura": 1080,
+        "altura": 1920,
+        "fps": 30,
+        "fundo": "#ff000000"
+      },
+      "duracao_ms": 3132,
+      "slots_texto": [
+        {
+          "papel": "categoria",
+          "label": "Pessoas físicas ",
+          "texto_original": "Pessoas físicas ",
+          "letras": 14,
+          "editavel": true,
+          "fonte": "Kanit-ExtraBold.ttf",
+          "tamanho": 18.0,
+          "wrap_width": 640
+        },
+        {
+          "papel": "categoria_eco",
+          "label": "Pessoas físicas",
+          "texto_original": "Pessoas físicas",
+          "letras": 14,
+          "editavel": true,
+          "fonte": "Kanit-Regular.ttf",
+          "tamanho": 18.0,
+          "wrap_width": 640
+        },
+        {
+          "papel": "categoria",
+          "label": "Pessoas profissionais",
+          "texto_original": "Pessoas profissionais",
+          "letras": 20,
+          "editavel": true,
+          "fonte": "Kanit-ExtraBold.ttf",
+          "tamanho": 18.0,
+          "wrap_width": 640
+        },
+        {
+          "papel": "categoria_eco",
+          "label": "Pessoas profissionais",
+          "texto_original": "Pessoas profissionais",
+          "letras": 20,
+          "editavel": true,
+          "fonte": "Kanit-Regular.ttf",
+          "tamanho": 18.0,
+          "wrap_width": 640
+        },
+        {
+          "papel": "categoria",
+          "label": "Pessoas liderais",
+          "texto_original": "Pessoas liderais",
+          "letras": 15,
+          "editavel": true,
+          "fonte": "Kanit-ExtraBold.ttf",
+          "tamanho": 18.0,
+          "wrap_width": 640
+        },
+        {
+          "papel": "categoria_eco",
+          "label": "Pessoas liderais",
+          "texto_original": "Pessoas liderais",
+          "letras": 15,
+          "editavel": true,
+          "fonte": "Kanit-Regular.ttf",
+          "tamanho": 18.0,
+          "wrap_width": 640
+        },
+        {
+          "papel": "categoria",
+          "label": "Pessoas autônomos",
+          "texto_original": "Pessoas autônomos",
+          "letras": 16,
+          "editavel": true,
+          "fonte": "Kanit-ExtraBold.ttf",
+          "tamanho": 18.0,
+          "wrap_width": 640
+        },
+        {
+          "papel": "categoria_eco",
+          "label": "Pessoas autônomos ",
+          "texto_original": "Pessoas autônomos ",
+          "letras": 16,
+          "editavel": true,
+          "fonte": "Kanit-Regular.ttf",
+          "tamanho": 18.0,
+          "wrap_width": 640
+        },
+        {
+          "papel": "categoria",
+          "label": "Empresas",
+          "texto_original": "Empresas",
+          "letras": 8,
+          "editavel": true,
+          "fonte": "Kanit-ExtraBold.ttf",
+          "tamanho": 18.0,
+          "wrap_width": 640
+        },
+        {
+          "papel": "categoria_eco",
+          "label": "Empresas ",
+          "texto_original": "Empresas ",
+          "letras": 8,
+          "editavel": true,
+          "fonte": "Kanit-Regular.ttf",
+          "tamanho": 18.0,
+          "wrap_width": 640
+        }
+      ],
+      "texto_vetor_nao_editavel": null,
+      "fontes": [
+        {
+          "nome": "Kanit-ExtraBold.ttf",
+          "origem": "imported",
+          "arquivo": "Kanit-ExtraBold.ttf",
+          "peso": null,
+          "bruta": "imported?name=Kanit-ExtraBold.ttf"
+        },
+        {
+          "nome": "Kanit-Regular.ttf",
+          "origem": "imported",
+          "arquivo": "Kanit-Regular.ttf",
+          "peso": null,
+          "bruta": "imported?name=Kanit-Regular.ttf"
+        }
+      ],
+      "dependencias_midia": [
+        {
+          "arquivo": "C0F2526B539424059177BF733C6AC32A35F6776C.png",
+          "tipo": "image/png",
+          "uri": "file:/data/user/0/app.absentmotion/files/media/p1798121137927/C0F2526B539424059177BF733C6AC32A35F6776C_1.png",
+          "uri_tipo": "caminho_local_celular",
+          "missing": null,
+          "largura": null,
+          "altura": null
+        },
+        {
+          "arquivo": "AA3FB7ECB8D774B70D21A7F300A92C3ACE533EB8.PNG",
+          "tipo": "image/png",
+          "uri": "file:/data/user/0/app.absentmotion/files/media/p1798121137927/AA3FB7ECB8D774B70D21A7F300A92C3ACE533EB8_1.PNG",
+          "uri_tipo": "caminho_local_celular",
+          "missing": null,
+          "largura": null,
+          "altura": null
+        },
+        {
+          "arquivo": "312B59D5D9AA72A046B374F7E37464B245BB3E68.PNG",
+          "tipo": "image/png",
+          "uri": "file:/data/user/0/app.absentmotion/files/media/p1798121137927/312B59D5D9AA72A046B374F7E37464B245BB3E68_1.PNG",
+          "uri_tipo": "caminho_local_celular",
+          "missing": null,
+          "largura": null,
+          "altura": null
+        },
+        {
+          "arquivo": "785E04589ECC6102DFD08F4BB11A57746D6D5ED9.PNG",
+          "tipo": "image/png",
+          "uri": "file:/data/user/0/app.absentmotion/files/media/p1798121137927/785E04589ECC6102DFD08F4BB11A57746D6D5ED9_1.PNG",
+          "uri_tipo": "caminho_local_celular",
+          "missing": null,
+          "largura": null,
+          "altura": null
+        }
+      ],
+      "catalogo": {
+        "arquivo_na_tabela": "05-categorias-publico.md",
+        "export_original_na_ficha": "references/pecas/peca-05.xml",
+        "confere_com_arquivo_real": false
+      },
+      "rotacionada_no_catalogo": true,
+      "pouso_bbox": null,
+      "papeis_cor": null,
+      "ponto_corte_ms": null,
+      "trecho_esticavel": null,
+      "licenca": null
+    },
+    {
+      "id": "06",
+      "nome": "Apresentamos em vetor",
+      "arquivo": "references/pecas/peca-08.xml",
+      "funcao": "Palavra de apresentação, não editável",
+      "energia": 5,
+      "saida": "Encolhe até ponto",
+      "canvas": {
+        "largura": 1080,
+        "altura": 1920,
+        "fps": 30,
+        "fundo": "#ff000000"
+      },
+      "duracao_ms": 665,
+      "slots_texto": [],
+      "texto_vetor_nao_editavel": "Apresentamos",
+      "fontes": [],
+      "dependencias_midia": [],
+      "catalogo": {
+        "arquivo_na_tabela": "06-apresentamos-vetor.md",
+        "export_original_na_ficha": "references/pecas/peca-06.xml",
+        "confere_com_arquivo_real": false
+      },
+      "rotacionada_no_catalogo": true,
+      "pouso_bbox": null,
+      "papeis_cor": null,
+      "ponto_corte_ms": null,
+      "trecho_esticavel": null,
+      "licenca": null
+    },
+    {
+      "id": "07",
+      "nome": "Benefício com logo",
+      "arquivo": "references/pecas/peca-09.xml",
+      "funcao": "Frase de benefício com marca e sublinhado",
+      "energia": 3,
+      "saida": "Encolhe acelerando",
+      "canvas": {
+        "largura": 1080,
+        "altura": 1920,
+        "fps": 30,
+        "fundo": "#ff000000"
+      },
+      "duracao_ms": 2799,
+      "slots_texto": [
+        {
+          "papel": "frase_longa",
+          "label": "Reduzindo totalmente a latência para seus usuários",
+          "texto_original": "Reduzindo totalmente a latência para seus usuários",
+          "letras": 44,
+          "editavel": true,
+          "fonte": "Cal Sans",
+          "tamanho": 18.0,
+          "wrap_width": 712
+        }
+      ],
+      "texto_vetor_nao_editavel": null,
+      "fontes": [
+        {
+          "nome": "Cal Sans",
+          "origem": "googlefonts",
+          "arquivo": null,
+          "peso": 400,
+          "bruta": "googlefonts?name=Cal Sans&weight=400"
+        }
+      ],
+      "dependencias_midia": [
+        {
+          "arquivo": "1000269065.png",
+          "tipo": "image/png",
+          "uri": "file:/data/user/0/app.absentmotion/files/media/p1798164234058/1000269065.png",
+          "uri_tipo": "caminho_local_celular",
+          "missing": null,
+          "largura": 48,
+          "altura": 48
+        }
+      ],
+      "catalogo": {
+        "arquivo_na_tabela": "07-beneficio-logo-sublinhado.md",
+        "export_original_na_ficha": "references/pecas/peca-07.xml",
+        "confere_com_arquivo_real": false
+      },
+      "rotacionada_no_catalogo": true,
+      "pouso_bbox": null,
+      "papeis_cor": null,
+      "ponto_corte_ms": null,
+      "trecho_esticavel": null,
+      "licenca": null
+    },
+    {
+      "id": "08",
+      "nome": "Espera com pills",
+      "arquivo": "references/pecas/peca-02.xml",
+      "funcao": "Problema de espera com exemplos",
+      "energia": 4,
+      "saida": "Sobe acelerando com blur",
+      "canvas": {
+        "largura": 1080,
+        "altura": 1920,
+        "fps": 30,
+        "fundo": "#ff000000"
+      },
+      "duracao_ms": 2000,
+      "slots_texto": [
+        {
+          "papel": "apoio",
+          "label": "Enquanto você espera por",
+          "texto_original": "Enquanto você espera por",
+          "letras": 21,
+          "editavel": true,
+          "fonte": "PlusJakartaSans-Medium.ttf",
+          "tamanho": 18.0,
+          "wrap_width": 874
+        },
+        {
+          "papel": "forte",
+          "label": "Datas especiais ",
+          "texto_original": "Datas especiais ",
+          "letras": 14,
+          "editavel": true,
+          "fonte": "CalSans-Regular.ttf",
+          "tamanho": 18.0,
+          "wrap_width": 527
+        },
+        {
+          "papel": "pill_1",
+          "label": "Ano novo",
+          "texto_original": "Ano novo",
+          "letras": 7,
+          "editavel": true,
+          "fonte": "CalSans-Regular.ttf",
+          "tamanho": 18.0,
+          "wrap_width": 439
+        },
+        {
+          "papel": "pill_2",
+          "label": "Natal ",
+          "texto_original": "Natal ",
+          "letras": 5,
+          "editavel": true,
+          "fonte": "CalSans-Regular.ttf",
+          "tamanho": 18.0,
+          "wrap_width": 178
+        },
+        {
+          "papel": "pill_3",
+          "label": "Halloween",
+          "texto_original": "Halloween",
+          "letras": 9,
+          "editavel": true,
+          "fonte": "CalSans-Regular.ttf",
+          "tamanho": 18.0,
+          "wrap_width": 390
+        }
+      ],
+      "texto_vetor_nao_editavel": null,
+      "fontes": [
+        {
+          "nome": "PlusJakartaSans-Medium.ttf",
+          "origem": "imported",
+          "arquivo": "PlusJakartaSans-Medium.ttf",
+          "peso": null,
+          "bruta": "imported?name=PlusJakartaSans-Medium.ttf"
+        },
+        {
+          "nome": "CalSans-Regular.ttf",
+          "origem": "imported",
+          "arquivo": "CalSans-Regular.ttf",
+          "peso": null,
+          "bruta": "imported?name=CalSans-Regular.ttf"
+        }
+      ],
+      "dependencias_midia": [],
+      "catalogo": {
+        "arquivo_na_tabela": "08-espera-pills-orbita.md",
+        "export_original_na_ficha": "references/pecas/peca-08.xml",
+        "confere_com_arquivo_real": false
+      },
+      "rotacionada_no_catalogo": true,
+      "pouso_bbox": null,
+      "papeis_cor": null,
+      "ponto_corte_ms": null,
+      "trecho_esticavel": null,
+      "licenca": null
+    },
+    {
+      "id": "09",
+      "nome": "Dor em fundo branco",
+      "arquivo": "references/pecas/peca-03.xml",
+      "funcao": "Dor ou frustração, fundo claro",
+      "energia": 4,
+      "saida": "Cresce um pouco e encolhe até ponto",
+      "canvas": {
+        "largura": 1080,
+        "altura": 1920,
+        "fps": 30,
+        "fundo": "#ffffffff"
+      },
+      "duracao_ms": 1499,
+      "slots_texto": [
+        {
+          "papel": "apoio",
+          "label": "Isso já devia ",
+          "texto_original": "Isso já devia ",
+          "letras": 11,
+          "editavel": true,
+          "fonte": "Neo Sans Std Regular.otf",
+          "tamanho": 18.0,
+          "wrap_width": 640
+        },
+        {
+          "papel": "forte",
+          "label": "ter acabado",
+          "texto_original": "ter acabado",
+          "letras": 10,
+          "editavel": true,
+          "fonte": "Neo Sans Std Bold.otf",
+          "tamanho": 18.0,
+          "wrap_width": 640
+        }
+      ],
+      "texto_vetor_nao_editavel": null,
+      "fontes": [
+        {
+          "nome": "Neo Sans Std Regular.otf",
+          "origem": "imported",
+          "arquivo": "Neo Sans Std Regular.otf",
+          "peso": null,
+          "bruta": "imported?name=Neo Sans Std Regular.otf"
+        },
+        {
+          "nome": "Neo Sans Std Bold.otf",
+          "origem": "imported",
+          "arquivo": "Neo Sans Std Bold.otf",
+          "peso": null,
+          "bruta": "imported?name=Neo Sans Std Bold.otf"
+        }
+      ],
+      "dependencias_midia": [],
+      "catalogo": {
+        "arquivo_na_tabela": "09-dor-fundo-branco.md",
+        "export_original_na_ficha": "references/pecas/peca-09.xml",
+        "confere_com_arquivo_real": false
+      },
+      "rotacionada_no_catalogo": true,
+      "pouso_bbox": null,
+      "papeis_cor": null,
+      "ponto_corte_ms": null,
+      "trecho_esticavel": null,
+      "licenca": null
+    },
+    {
+      "id": "10",
+      "nome": "Desempenho com gráfico",
+      "arquivo": "references/pecas/peca-10.xml",
+      "funcao": "Métrica, resultado, número subindo",
+      "energia": 5,
+      "saida": "Blur, bulge e zoom streaks, ícone segue na trilha",
+      "canvas": {
+        "largura": 1080,
+        "altura": 1920,
+        "fps": 30,
+        "fundo": "#ff000000"
+      },
+      "duracao_ms": 1399,
+      "slots_texto": [
+        {
+          "papel": "contador",
+          "label": "400%",
+          "texto_original": "400%",
+          "letras": 3,
+          "editavel": true,
+          "fonte": "Montserrat",
+          "tamanho": 18.0,
+          "wrap_width": 215
+        },
+        {
+          "papel": "apoio_dashboard",
+          "label": "Hosting conection: OK",
+          "texto_original": "Hosting conection: OK",
+          "letras": 18,
+          "editavel": true,
+          "fonte": "Montserrat",
+          "tamanho": 18.0,
+          "wrap_width": 1280
+        },
+        {
+          "papel": "apoio_dashboard",
+          "label": "Desempenho atualizado a 1min atrás ",
+          "texto_original": "Desempenho atualizado a 1min atrás ",
+          "letras": 30,
+          "editavel": true,
+          "fonte": "Cal Sans",
+          "tamanho": 18.0,
+          "wrap_width": 1280
+        }
+      ],
+      "texto_vetor_nao_editavel": "Desempenho",
+      "fontes": [
+        {
+          "nome": "Montserrat",
+          "origem": "googlefonts",
+          "arquivo": null,
+          "peso": 500,
+          "bruta": "googlefonts?name=Montserrat&weight=500"
+        },
+        {
+          "nome": "Montserrat",
+          "origem": "googlefonts",
+          "arquivo": null,
+          "peso": 600,
+          "bruta": "googlefonts?name=Montserrat&weight=600"
+        },
+        {
+          "nome": "Cal Sans",
+          "origem": "googlefonts",
+          "arquivo": null,
+          "peso": 400,
+          "bruta": "googlefonts?name=Cal Sans&weight=400"
+        }
+      ],
+      "dependencias_midia": [
+        {
+          "arquivo": "1000268545.png",
+          "tipo": "image/png",
+          "uri": "file:/data/user/0/app.absentmotion/files/media/p1798211139598/1000268545.png",
+          "uri_tipo": "caminho_local_celular",
+          "missing": null,
+          "largura": 192,
+          "altura": 192
+        }
+      ],
+      "catalogo": {
+        "arquivo_na_tabela": "10-desempenho-grafico.md",
+        "export_original_na_ficha": "references/pecas/peca-10.xml",
+        "confere_com_arquivo_real": true
+      },
+      "rotacionada_no_catalogo": false,
+      "pouso_bbox": null,
+      "papeis_cor": null,
+      "ponto_corte_ms": null,
+      "trecho_esticavel": null,
+      "licenca": null
+    },
+    {
+      "id": "11",
+      "nome": "Oportunidades partida",
+      "arquivo": "references/pecas/peca-11.xml",
+      "funcao": "Palavra de promessa, transição",
+      "energia": 4,
+      "saida": "Desliza pra esquerda com fade e blur",
+      "canvas": {
+        "largura": 1080,
+        "altura": 1920,
+        "fps": 30,
+        "fundo": "#ff000000"
+      },
+      "duracao_ms": 899,
+      "slots_texto": [
+        {
+          "papel": "palavra_metade_1",
+          "label": "Oportu",
+          "texto_original": "Oportu",
+          "letras": 6,
+          "editavel": true,
+          "fonte": "Cal Sans",
+          "tamanho": 65.0,
+          "wrap_width": 952
+        },
+        {
+          "papel": "palavra_metade_2",
+          "label": "nidades",
+          "texto_original": "nidades",
+          "letras": 7,
+          "editavel": true,
+          "fonte": "Cal Sans",
+          "tamanho": 65.0,
+          "wrap_width": 952
+        }
+      ],
+      "texto_vetor_nao_editavel": null,
+      "fontes": [
+        {
+          "nome": "Cal Sans",
+          "origem": "googlefonts",
+          "arquivo": null,
+          "peso": 400,
+          "bruta": "googlefonts?name=Cal Sans&weight=400"
+        }
+      ],
+      "dependencias_midia": [
+        {
+          "arquivo": "593156B3636768A5ECB823F47F2ECF9ACCDEFC34.png",
+          "tipo": "image/png",
+          "uri": "blocked-am-internal:///593156B3636768A5ECB823F47F2ECF9ACCDEFC34.png",
+          "uri_tipo": "interna_bloqueada",
+          "missing": true,
+          "largura": null,
+          "altura": null
+        },
+        {
+          "arquivo": "DFB3E6D39852F7A1A9B8B0244CA43D6B9CC600DC.png",
+          "tipo": "image/png",
+          "uri": "blocked-am-internal:///DFB3E6D39852F7A1A9B8B0244CA43D6B9CC600DC.png",
+          "uri_tipo": "interna_bloqueada",
+          "missing": true,
+          "largura": null,
+          "altura": null
+        }
+      ],
+      "catalogo": {
+        "arquivo_na_tabela": "11-oportunidades.md",
+        "export_original_na_ficha": "references/pecas/peca-11.xml",
+        "confere_com_arquivo_real": true
+      },
+      "rotacionada_no_catalogo": false,
+      "pouso_bbox": null,
+      "papeis_cor": null,
+      "ponto_corte_ms": null,
+      "trecho_esticavel": null,
+      "licenca": null
+    },
+    {
+      "id": "12",
+      "nome": "Por causa de..",
+      "arquivo": "references/pecas/peca-12.xml",
+      "funcao": "Transição de causa, vetor",
+      "energia": 4,
+      "saida": "Sobe com blur direcional vertical",
+      "canvas": {
+        "largura": 1080,
+        "altura": 1920,
+        "fps": 30,
+        "fundo": "#ff000000"
+      },
+      "duracao_ms": 532,
+      "slots_texto": [],
+      "texto_vetor_nao_editavel": "Por causa de..",
+      "fontes": [],
+      "dependencias_midia": [],
+      "catalogo": {
+        "arquivo_na_tabela": "12-por-causa-de.md",
+        "export_original_na_ficha": "references/pecas/peca-12.xml",
+        "confere_com_arquivo_real": true
+      },
+      "rotacionada_no_catalogo": false,
+      "pouso_bbox": null,
+      "papeis_cor": null,
+      "ponto_corte_ms": null,
+      "trecho_esticavel": null,
+      "licenca": null
+    },
+    {
+      "id": "13",
+      "nome": "Hospedagem lenta",
+      "arquivo": "references/pecas/peca-13.xml",
+      "funcao": "Dor com pill, vermelho",
+      "energia": 4,
+      "saida": "Bulge inverte e encolhe sugando",
+      "canvas": {
+        "largura": 1080,
+        "altura": 1920,
+        "fps": 30,
+        "fundo": "#ff000000"
+      },
+      "duracao_ms": 1232,
+      "slots_texto": [
+        {
+          "papel": "pill_duplicada",
+          "label": "lenta",
+          "texto_original": "lenta",
+          "letras": 5,
+          "editavel": true,
+          "fonte": "Cal Sans",
+          "tamanho": 26.0,
+          "wrap_width": 233
+        },
+        {
+          "papel": "forte",
+          "label": "hospedagem",
+          "texto_original": "hospedagem",
+          "letras": 10,
+          "editavel": true,
+          "fonte": "Cal Sans",
+          "tamanho": 26.0,
+          "wrap_width": 616
+        },
+        {
+          "papel": "pill_duplicada",
+          "label": "lenta",
+          "texto_original": "lenta",
+          "letras": 5,
+          "editavel": true,
+          "fonte": "Cal Sans",
+          "tamanho": 26.0,
+          "wrap_width": 233
+        }
+      ],
+      "texto_vetor_nao_editavel": null,
+      "fontes": [
+        {
+          "nome": "Cal Sans",
+          "origem": "googlefonts",
+          "arquivo": null,
+          "peso": 400,
+          "bruta": "googlefonts?name=Cal Sans&weight=400"
+        }
+      ],
+      "dependencias_midia": [
+        {
+          "arquivo": "CEA02DF42890E61C905F821A59D5E15E381CB233.PNG",
+          "tipo": "image/png",
+          "uri": "blocked-am-internal:///CEA02DF42890E61C905F821A59D5E15E381CB233.png",
+          "uri_tipo": "interna_bloqueada",
+          "missing": true,
+          "largura": null,
+          "altura": null
+        }
+      ],
+      "catalogo": {
+        "arquivo_na_tabela": "13-hospedagem-lenta.md",
+        "export_original_na_ficha": "references/pecas/peca-13.xml",
+        "confere_com_arquivo_real": true
+      },
+      "rotacionada_no_catalogo": false,
+      "pouso_bbox": null,
+      "papeis_cor": null,
+      "ponto_corte_ms": null,
+      "trecho_esticavel": null,
+      "licenca": null
+    },
+    {
+      "id": "14",
+      "nome": "Servidores equipados",
+      "arquivo": "references/pecas/peca-14.xml",
+      "funcao": "Promessa com logo e fantasma",
+      "energia": 3,
+      "saida": "Blur direcional vertical e fade",
+      "canvas": {
+        "largura": 1080,
+        "altura": 1920,
+        "fps": 30,
+        "fundo": "#ff000000"
+      },
+      "duracao_ms": 1099,
+      "slots_texto": [
+        {
+          "papel": "fantasma_1",
+          "label": "Servidores",
+          "texto_original": "Servidores",
+          "letras": 10,
+          "editavel": true,
+          "fonte": "Cal Sans",
+          "tamanho": 64.0,
+          "wrap_width": 1280
+        },
+        {
+          "papel": "fantasma_2",
+          "label": "equipados",
+          "texto_original": "equipados",
+          "letras": 9,
+          "editavel": true,
+          "fonte": "Cal Sans",
+          "tamanho": 64.0,
+          "wrap_width": 1280
+        },
+        {
+          "papel": "legenda",
+          "label": "Com servidores equipados",
+          "texto_original": "Com servidores equipados",
+          "letras": 22,
+          "editavel": true,
+          "fonte": "Montserrat",
+          "tamanho": 18.0,
+          "wrap_width": 524
+        }
+      ],
+      "texto_vetor_nao_editavel": null,
+      "fontes": [
+        {
+          "nome": "Cal Sans",
+          "origem": "googlefonts",
+          "arquivo": null,
+          "peso": 400,
+          "bruta": "googlefonts?name=Cal Sans&weight=400"
+        },
+        {
+          "nome": "Montserrat",
+          "origem": "googlefonts",
+          "arquivo": null,
+          "peso": 600,
+          "bruta": "googlefonts?name=Montserrat&weight=600"
+        }
+      ],
+      "dependencias_midia": [
+        {
+          "arquivo": "1000269076.png",
+          "tipo": "image/png",
+          "uri": "file:/data/user/0/app.absentmotion/files/media/p1798211139598/1000269076.png",
+          "uri_tipo": "caminho_local_celular",
+          "missing": null,
+          "largura": 72,
+          "altura": 72
+        }
+      ],
+      "catalogo": {
+        "arquivo_na_tabela": "14-servidores-equipados.md",
+        "export_original_na_ficha": "references/pecas/peca-14.xml",
+        "confere_com_arquivo_real": true
+      },
+      "rotacionada_no_catalogo": false,
+      "pouso_bbox": null,
+      "papeis_cor": null,
+      "ponto_corte_ms": null,
+      "trecho_esticavel": null,
+      "licenca": null
+    },
+    {
+      "id": "15",
+      "nome": "Rede de até 10 GB",
+      "arquivo": "references/pecas/peca-15.xml",
+      "funcao": "Métrica com anéis",
+      "energia": 4,
+      "saida": "Encolhe até zero, wipe fecha",
+      "canvas": {
+        "largura": 1080,
+        "altura": 1920,
+        "fps": 30,
+        "fundo": "#ff000000"
+      },
+      "duracao_ms": 1532,
+      "slots_texto": [
+        {
+          "papel": "apoio",
+          "label": "Rede de até ",
+          "texto_original": "Rede de até ",
+          "letras": 9,
+          "editavel": true,
+          "fonte": "Cal Sans",
+          "tamanho": 21.0,
+          "wrap_width": 446
+        },
+        {
+          "papel": "metrica_forte",
+          "label": "10 GB",
+          "texto_original": "10 GB",
+          "letras": 4,
+          "editavel": true,
+          "fonte": "Cal Sans",
+          "tamanho": 55.0,
+          "wrap_width": 446
+        }
+      ],
+      "texto_vetor_nao_editavel": null,
+      "fontes": [
+        {
+          "nome": "Cal Sans",
+          "origem": "googlefonts",
+          "arquivo": null,
+          "peso": 400,
+          "bruta": "googlefonts?name=Cal Sans&weight=400"
+        }
+      ],
+      "dependencias_midia": [],
+      "catalogo": {
+        "arquivo_na_tabela": "15-rede-10gb.md",
+        "export_original_na_ficha": "references/pecas/peca-15.xml",
+        "confere_com_arquivo_real": true
+      },
+      "rotacionada_no_catalogo": false,
+      "pouso_bbox": null,
+      "papeis_cor": null,
+      "ponto_corte_ms": null,
+      "trecho_esticavel": null,
+      "licenca": null
+    },
+    {
+      "id": "16",
+      "nome": "Velocidade e Resposta",
+      "arquivo": "references/pecas/peca-16.xml",
+      "funcao": "Promessa em dois atos",
+      "energia": 4,
+      "saida": "Desce pra fora com motion blur",
+      "canvas": {
+        "largura": 1080,
+        "altura": 1920,
+        "fps": 30,
+        "fundo": "#ff000000"
+      },
+      "duracao_ms": 3100,
+      "slots_texto": [
+        {
+          "papel": "palavra_forte_duplicada",
+          "label": "Resposta Copy",
+          "texto_original": "Resposta",
+          "letras": 8,
+          "editavel": null,
+          "fonte": "Cal Sans",
+          "tamanho": 99.0,
+          "wrap_width": 1280
+        },
+        {
+          "papel": "palavra_forte_duplicada",
+          "label": "Resposta Copy 2",
+          "texto_original": "Resposta",
+          "letras": 8,
+          "editavel": null,
+          "fonte": "Cal Sans",
+          "tamanho": 99.0,
+          "wrap_width": 1280
+        },
+        {
+          "papel": "palavra_parcial",
+          "label": "Velo",
+          "texto_original": "Velo",
+          "letras": 4,
+          "editavel": true,
+          "fonte": "Cal Sans",
+          "tamanho": 107.0,
+          "wrap_width": 1280
+        },
+        {
+          "papel": "apoio",
+          "label": "Seus projetos ganham muito mais",
+          "texto_original": "Seus projetos ganham muito mais",
+          "letras": 27,
+          "editavel": true,
+          "fonte": "Cal Sans",
+          "tamanho": 22.0,
+          "wrap_width": 725
+        }
+      ],
+      "texto_vetor_nao_editavel": "cidade",
+      "fontes": [
+        {
+          "nome": "Cal Sans",
+          "origem": "googlefonts",
+          "arquivo": null,
+          "peso": 400,
+          "bruta": "googlefonts?name=Cal Sans&weight=400"
+        }
+      ],
+      "dependencias_midia": [
+        {
+          "arquivo": "6643A540977031E793903CAAB5000AB593F7F4BF.png",
+          "tipo": "image/png",
+          "uri": "blocked-am-internal:///6643A540977031E793903CAAB5000AB593F7F4BF.png",
+          "uri_tipo": "interna_bloqueada",
+          "missing": true,
+          "largura": null,
+          "altura": null
+        },
+        {
+          "arquivo": "6CAFDD4A6F094E96A5DA36217CFCACDC5C1EAB25.png",
+          "tipo": "image/png",
+          "uri": "blocked-am-internal:///6CAFDD4A6F094E96A5DA36217CFCACDC5C1EAB25.png",
+          "uri_tipo": "interna_bloqueada",
+          "missing": true,
+          "largura": null,
+          "altura": null
+        },
+        {
+          "arquivo": "8FE2041C3932EE157228B33D29F8D4B6198D3875.png",
+          "tipo": "image/png",
+          "uri": "blocked-am-internal:///8FE2041C3932EE157228B33D29F8D4B6198D3875.png",
+          "uri_tipo": "interna_bloqueada",
+          "missing": true,
+          "largura": null,
+          "altura": null
+        }
+      ],
+      "catalogo": {
+        "arquivo_na_tabela": "16-velocidade-resposta.md",
+        "export_original_na_ficha": "references/pecas/peca-16.xml",
+        "confere_com_arquivo_real": true
+      },
+      "rotacionada_no_catalogo": false,
+      "pouso_bbox": null,
+      "papeis_cor": null,
+      "ponto_corte_ms": null,
+      "trecho_esticavel": null,
+      "licenca": null
+    },
+    {
+      "id": "17",
+      "nome": "Demanda aumenta",
+      "arquivo": "references/pecas/peca-17.xml",
+      "funcao": "Gancho de objeção, vetor",
+      "energia": 4,
+      "saida": "Encolhe até zero no centro",
+      "canvas": {
+        "largura": 1080,
+        "altura": 1920,
+        "fps": 30,
+        "fundo": "#ff000000"
+      },
+      "duracao_ms": 1132,
+      "slots_texto": [],
+      "texto_vetor_nao_editavel": "E quando a demanda aumenta..",
+      "fontes": [],
+      "dependencias_midia": [],
+      "catalogo": {
+        "arquivo_na_tabela": "17-demanda-aumenta.md",
+        "export_original_na_ficha": "references/pecas/peca-17.xml",
+        "confere_com_arquivo_real": true
+      },
+      "rotacionada_no_catalogo": false,
+      "pouso_bbox": null,
+      "papeis_cor": null,
+      "ponto_corte_ms": null,
+      "trecho_esticavel": null,
+      "licenca": null
+    },
+    {
+      "id": "18",
+      "nome": "Estrutura e Upgrade",
+      "arquivo": "references/pecas/peca-18.xml",
+      "funcao": "Promessa de crescimento com seta",
+      "energia": 3,
+      "saida": "Fade do bloco, texto sobe",
+      "canvas": {
+        "largura": 1080,
+        "altura": 1920,
+        "fps": 30,
+        "fundo": "#ff000000"
+      },
+      "duracao_ms": 1399,
+      "slots_texto": [
+        {
+          "papel": "forte_1",
+          "label": "Estrutura",
+          "texto_original": "Estrutura",
+          "letras": 9,
+          "editavel": true,
+          "fonte": "Cal Sans",
+          "tamanho": 75.0,
+          "wrap_width": 1280
+        },
+        {
+          "papel": "forte_2",
+          "label": "acompanha",
+          "texto_original": "acompanha",
+          "letras": 9,
+          "editavel": true,
+          "fonte": "Cal Sans",
+          "tamanho": 75.0,
+          "wrap_width": 1280
+        },
+        {
+          "papel": "apoio",
+          "label": "Upgrade",
+          "texto_original": "Upgrade",
+          "letras": 7,
+          "editavel": true,
+          "fonte": "Cal Sans",
+          "tamanho": 28.0,
+          "wrap_width": 410
+        }
+      ],
+      "texto_vetor_nao_editavel": null,
+      "fontes": [
+        {
+          "nome": "Cal Sans",
+          "origem": "googlefonts",
+          "arquivo": null,
+          "peso": 400,
+          "bruta": "googlefonts?name=Cal Sans&weight=400"
+        }
+      ],
+      "dependencias_midia": [],
+      "catalogo": {
+        "arquivo_na_tabela": "18-estrutura-upgrade.md",
+        "export_original_na_ficha": "references/pecas/peca-18.xml",
+        "confere_com_arquivo_real": true
+      },
+      "rotacionada_no_catalogo": false,
+      "pouso_bbox": null,
+      "papeis_cor": null,
+      "ponto_corte_ms": null,
+      "trecho_esticavel": null,
+      "licenca": null
+    },
+    {
+      "id": "19",
+      "nome": "CTA botão",
+      "arquivo": "references/pecas/peca-19.xml",
+      "funcao": "CTA com pill e seta, final do usuário",
+      "energia": 4,
+      "saida": "Fade longo do grupo balançando",
+      "canvas": {
+        "largura": 1080,
+        "altura": 1920,
+        "fps": 30,
+        "fundo": "#ff000000"
+      },
+      "duracao_ms": 3532,
+      "slots_texto": [
+        {
+          "papel": "chamada",
+          "label": "Bora começar?",
+          "texto_original": "Bora começar?",
+          "letras": 11,
+          "editavel": true,
+          "fonte": "Cal Sans",
+          "tamanho": 18.0,
+          "wrap_width": 900
+        },
+        {
+          "papel": "botao",
+          "label": "Chama no direct",
+          "texto_original": "Chama no direct",
+          "letras": 13,
+          "editavel": true,
+          "fonte": "Cal Sans",
+          "tamanho": 18.0,
+          "wrap_width": 900
+        }
+      ],
+      "texto_vetor_nao_editavel": null,
+      "fontes": [
+        {
+          "nome": "Cal Sans",
+          "origem": "googlefonts",
+          "arquivo": null,
+          "peso": 400,
+          "bruta": "googlefonts?name=Cal Sans&weight=400"
+        }
+      ],
+      "dependencias_midia": [],
+      "catalogo": {
+        "arquivo_na_tabela": "19-cta-botao.md",
+        "export_original_na_ficha": "references/pecas/peca-19.xml",
+        "confere_com_arquivo_real": true
+      },
+      "rotacionada_no_catalogo": false,
+      "pouso_bbox": null,
+      "papeis_cor": null,
+      "ponto_corte_ms": null,
+      "trecho_esticavel": null,
+      "licenca": null
+    },
+    {
+      "id": "20",
+      "nome": "CTA palavra-chave",
+      "arquivo": "references/pecas/peca-20.xml",
+      "funcao": "CTA de comentário com balão",
+      "energia": 3,
+      "saida": "Sobe acelerando com fade",
+      "canvas": {
+        "largura": 1080,
+        "altura": 1920,
+        "fps": 30,
+        "fundo": "#ff000000"
+      },
+      "duracao_ms": 2000,
+      "slots_texto": [
+        {
+          "papel": "apoio",
+          "label": "Comenta aqui embaixo",
+          "texto_original": "Comenta aqui embaixo",
+          "letras": 18,
+          "editavel": true,
+          "fonte": "Plus Jakarta Sans",
+          "tamanho": 18.0,
+          "wrap_width": 900
+        },
+        {
+          "papel": "palavra_chave",
+          "label": "EU QUERO",
+          "texto_original": "EU QUERO",
+          "letras": 7,
+          "editavel": true,
+          "fonte": "Cal Sans",
+          "tamanho": 18.0,
+          "wrap_width": 900
+        }
+      ],
+      "texto_vetor_nao_editavel": null,
+      "fontes": [
+        {
+          "nome": "Plus Jakarta Sans",
+          "origem": "googlefonts",
+          "arquivo": null,
+          "peso": 500,
+          "bruta": "googlefonts?name=Plus Jakarta Sans&weight=500"
+        },
+        {
+          "nome": "Cal Sans",
+          "origem": "googlefonts",
+          "arquivo": null,
+          "peso": 400,
+          "bruta": "googlefonts?name=Cal Sans&weight=400"
+        }
+      ],
+      "dependencias_midia": [],
+      "catalogo": {
+        "arquivo_na_tabela": "20-cta-palavra-chave.md",
+        "export_original_na_ficha": "references/pecas/peca-20.xml",
+        "confere_com_arquivo_real": true
+      },
+      "rotacionada_no_catalogo": false,
+      "pouso_bbox": null,
+      "papeis_cor": null,
+      "ponto_corte_ms": null,
+      "trecho_esticavel": null,
+      "licenca": null
+    },
+    {
+      "id": "21",
+      "nome": "CTA urgência",
+      "arquivo": "references/pecas/peca-21.xml",
+      "funcao": "Número contando pra baixo",
+      "energia": 4,
+      "saida": "Encolhe, sobe, blur e fade",
+      "canvas": {
+        "largura": 1080,
+        "altura": 1920,
+        "fps": 30,
+        "fundo": "#ff000000"
+      },
+      "duracao_ms": 1800,
+      "slots_texto": [
+        {
+          "papel": "numero",
+          "label": "3",
+          "texto_original": "3",
+          "letras": 1,
+          "editavel": true,
+          "fonte": "Cal Sans",
+          "tamanho": 18.0,
+          "wrap_width": 900
+        },
+        {
+          "papel": "apoio_1",
+          "label": "vagas restantes",
+          "texto_original": "vagas restantes",
+          "letras": 14,
+          "editavel": true,
+          "fonte": "Plus Jakarta Sans",
+          "tamanho": 18.0,
+          "wrap_width": 900
+        },
+        {
+          "papel": "apoio_2",
+          "label": "antes que acabe",
+          "texto_original": "antes que acabe",
+          "letras": 13,
+          "editavel": true,
+          "fonte": "Plus Jakarta Sans",
+          "tamanho": 18.0,
+          "wrap_width": 900
+        }
+      ],
+      "texto_vetor_nao_editavel": null,
+      "fontes": [
+        {
+          "nome": "Cal Sans",
+          "origem": "googlefonts",
+          "arquivo": null,
+          "peso": 400,
+          "bruta": "googlefonts?name=Cal Sans&weight=400"
+        },
+        {
+          "nome": "Plus Jakarta Sans",
+          "origem": "googlefonts",
+          "arquivo": null,
+          "peso": 500,
+          "bruta": "googlefonts?name=Plus Jakarta Sans&weight=500"
+        }
+      ],
+      "dependencias_midia": [],
+      "catalogo": {
+        "arquivo_na_tabela": "21-cta-urgencia.md",
+        "export_original_na_ficha": "references/pecas/peca-21.xml",
+        "confere_com_arquivo_real": true
+      },
+      "rotacionada_no_catalogo": false,
+      "pouso_bbox": null,
+      "papeis_cor": null,
+      "ponto_corte_ms": null,
+      "trecho_esticavel": null,
+      "licenca": null
+    },
+    {
+      "id": "22",
+      "nome": "CTA lateral",
+      "arquivo": "references/pecas/peca-22.xml",
+      "funcao": "Frases se encontrando dos lados",
+      "energia": 3,
+      "saida": "Cada frase volta pro seu lado, cauda preta cortar",
+      "canvas": {
+        "largura": 1080,
+        "altura": 1920,
+        "fps": 30,
+        "fundo": "#ff000000"
+      },
+      "duracao_ms": 4765,
+      "slots_texto": [
+        {
+          "papel": "frase_1",
+          "label": "Clica no link",
+          "texto_original": "Clica no link",
+          "letras": 11,
+          "editavel": true,
+          "fonte": "Cal Sans",
+          "tamanho": 18.0,
+          "wrap_width": 900
+        },
+        {
+          "papel": "frase_2",
+          "label": "e garante a tua",
+          "texto_original": "e garante a tua",
+          "letras": 12,
+          "editavel": true,
+          "fonte": "Cal Sans",
+          "tamanho": 18.0,
+          "wrap_width": 900
+        }
+      ],
+      "texto_vetor_nao_editavel": null,
+      "fontes": [
+        {
+          "nome": "Cal Sans",
+          "origem": "googlefonts",
+          "arquivo": null,
+          "peso": 400,
+          "bruta": "googlefonts?name=Cal Sans&weight=400"
+        }
+      ],
+      "dependencias_midia": [],
+      "catalogo": {
+        "arquivo_na_tabela": "22-cta-lateral.md",
+        "export_original_na_ficha": "references/pecas/peca-22.xml",
+        "confere_com_arquivo_real": true
+      },
+      "rotacionada_no_catalogo": false,
+      "pouso_bbox": null,
+      "papeis_cor": null,
+      "ponto_corte_ms": null,
+      "trecho_esticavel": null,
+      "licenca": null
+    },
+    {
+      "id": "23",
+      "nome": "Fechamento assinatura",
+      "arquivo": "references/pecas/peca-23.xml",
+      "funcao": "Logo em círculo com slogan",
+      "energia": 3,
+      "saida": "Hold até 2,43s, depois fade longo",
+      "canvas": {
+        "largura": 1080,
+        "altura": 1920,
+        "fps": 30,
+        "fundo": "#ff000000"
+      },
+      "duracao_ms": 4632,
+      "slots_texto": [
+        {
+          "papel": "logo",
+          "label": "LOGO",
+          "texto_original": "LOGO",
+          "letras": 4,
+          "editavel": true,
+          "fonte": "Cal Sans",
+          "tamanho": 18.0,
+          "wrap_width": 900
+        },
+        {
+          "papel": "slogan",
+          "label": "Seu slogan aqui",
+          "texto_original": "Seu slogan aqui",
+          "letras": 13,
+          "editavel": true,
+          "fonte": "Plus Jakarta Sans",
+          "tamanho": 18.0,
+          "wrap_width": 900
+        }
+      ],
+      "texto_vetor_nao_editavel": null,
+      "fontes": [
+        {
+          "nome": "Cal Sans",
+          "origem": "googlefonts",
+          "arquivo": null,
+          "peso": 400,
+          "bruta": "googlefonts?name=Cal Sans&weight=400"
+        },
+        {
+          "nome": "Plus Jakarta Sans",
+          "origem": "googlefonts",
+          "arquivo": null,
+          "peso": 500,
+          "bruta": "googlefonts?name=Plus Jakarta Sans&weight=500"
+        }
+      ],
+      "dependencias_midia": [],
+      "catalogo": {
+        "arquivo_na_tabela": "23-fechamento-assinatura.md",
+        "export_original_na_ficha": "references/pecas/peca-23.xml",
+        "confere_com_arquivo_real": true
+      },
+      "rotacionada_no_catalogo": false,
+      "pouso_bbox": null,
+      "papeis_cor": null,
+      "ponto_corte_ms": null,
+      "trecho_esticavel": null,
+      "licenca": null
+    }
+  ]
+}
