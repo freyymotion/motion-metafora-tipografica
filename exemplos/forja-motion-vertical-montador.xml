@@ -508,7 +508,7 @@
               <property name="style" type="float" value="1.000000" />
             </effect>
             <path-stroke direction="centered" end="arrow" end-size="2.52">
-              <color value="#FFE10600" />
+              <color value="#FF000000" />
               <size>
                 <kf t="0.409277" v="11.000000" />
                 <kf t="0.090723" v="0.000000" />

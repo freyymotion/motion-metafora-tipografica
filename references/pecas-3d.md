@@ -8,13 +8,13 @@ Fonte: nota `cll-notebook-nota-github.md` do pacote enviado pelo usuário.
 | Id | Peça | Modelo | Projeto | Status |
 |---|---|---|---|---|
 | 3D-01 | Celular arco | `assets/3d/celular-v14.glb` | `pecas-3d/peca-3d-01-celular-arco-v14.absproj` | **Oficial** (v14, testado e aprovado no app) |
-| 3D-02 | Notebook círculo | `assets/3d/notebook-v2.glb` | `pecas-3d/peca-3d-02-notebook-circulo-v2.absproj` | **Candidato** (v2, ainda falta testar no app: frente, lado e giro) |
+| 3D-02 | Notebook círculo | `assets/3d/notebook-v2.glb` | `pecas-3d/peca-3d-02-notebook-circulo-v2.absproj` | **Oficial** (v2, testado e aprovado no app) |
 
-As cenas de teste (`celular-v14-teste.absproj` e `notebook-v2-teste.absproj`) não foram subidas.
+Celular v14 e notebook v2 estão testados e aprovados no app. As cenas de teste (`celular-v14-teste.absproj` e `notebook-v2-teste.absproj`) não foram subidas.
 
 ## Regra aprendida
 
-Vale para celular, e o usuário aplica a mesma receita na sacola e no notebook antes de animar.
+Vale para celular e notebook, e o usuário aplica a mesma receita na sacola antes de animar.
 
 1. **Pouca peça.** Corpo e moldura numa mesh só, tela como um plano único separado. Celular: 2 meshes. Notebook: 3 meshes (corpo com base e tampa juntos, tela, teclado).
 2. **Nada de detalhe no verso** (câmera etc.): o app vaza o verso pra frente e trinca ou queima a tela.
@@ -38,5 +38,4 @@ No notebook a mesma receita aparece assim: tela encostada na tampa e teclado enc
 
 ## Pendente (da nota)
 
-- Aplicar a mesma receita na sacola e no notebook antes de animar.
-- Testar o notebook v2 no app, igual ao celular (frente, lado, giro).
+- Aplicar a mesma receita na sacola antes de animar.

@@ -239,8 +239,8 @@ Leia só o que a tarefa pede, um nível de profundidade:
 - `references/metodo-pecas-copia.md`: método de montar XML copiando o bloco da peça e trocando só texto, cor e tempo externo, com o limite de 8 peças sem repetir em motion de até 30s. Ler antes de qualquer entrega em XML.
 - `references/ritmo-e-sentido.md`: direção a partir de áudio ou roteiro, plano obrigatório por trecho, energia, limites de velocidade de cada peça e transição com sentido. Ler antes de escolher ou acelerar qualquer peça.
 - `references/encaixe-de-texto.md`: sistema de encaixe por quantidade de letras, capacidade medida das 23 peças, razão de encaixe e compensação de escala. Ler antes de trocar texto de qualquer peça da biblioteca.
-- `references/pecas-3d.md`: peças 3D do app (celular 3D-01 oficial, notebook 3D-02 candidato), regra de modelagem e como usar. Modelos em `assets/3d/`, projetos em `pecas-3d/`.
-- `scripts/montar.py`: monta o XML final copiando as peças de `references/pecas/` a partir de um plano JSON (texto, cor, fator de canvas, tempo externo, ids). Regras de escolha e encaixe checadas no script. Exemplo: `exemplos/forja-plano.json` gera `exemplos/forja-motion-vertical-montador.xml`.
+- `references/pecas-3d.md`: peças 3D do app (celular 3D-01 e notebook 3D-02, ambos oficiais), regra de modelagem e como usar. Modelos em `assets/3d/`, projetos em `pecas-3d/`.
+- `scripts/montar.py`: monta o XML final copiando as peças de `references/pecas/` a partir de um plano JSON (texto, cor, fator de canvas, tempo externo, ids). Regras de escolha, encaixe e contraste checadas no script. Exemplo: `exemplos/forja-plano.json` gera `exemplos/forja-motion-vertical-montador.xml`.
 - `references/remotion.md`: motor de render oficial, tradução do rig e da emenda para Remotion, licença.
 - `references/catalogo-cenas.md`: 28 cenas reutilizáveis e regras de montagem.
 - `references/fallback-tipografia.md`: quando e como cair para tipografia pura.
@@ -252,7 +252,20 @@ Leia só o que a tarefa pede, um nível de profundidade:
 
 ## Peças 3D
 
-Existem dois modelos 3D prontos para o app: o celular `assets/3d/celular-v14.glb` (3D-01, oficial) e o notebook `assets/3d/notebook-v2.glb` (3D-02, candidato, ainda sem teste no app). Os projetos estão em `pecas-3d/`. Antes de usar ou criar qualquer modelo 3D, ler `references/pecas-3d.md`: pouca mesh, nada de detalhe no verso, tela como plano único e lateral encostada na moldura. Trocar a textura da tela pelo app da marca; o objeto é o hero e o texto pode passar atrás dele.
+Existem dois modelos 3D prontos para o app: o celular `assets/3d/celular-v14.glb` (3D-01) e o notebook `assets/3d/notebook-v2.glb` (3D-02), os dois oficiais e testados no app. Os projetos estão em `pecas-3d/`. Antes de usar ou criar qualquer modelo 3D, ler `references/pecas-3d.md`: pouca mesh, nada de detalhe no verso, tela como plano único e lateral encostada na moldura. Trocar a textura da tela pelo app da marca; o objeto é o hero e o texto pode passar atrás dele.
+
+## Regra de contraste
+
+Quem está atrás manda na cor de quem está na frente.
+
+- Fundo escuro: texto, quadrado/card, forma e linha claros.
+- Fundo claro: texto, quadrado/card, forma e linha escuros.
+- Texto dentro de card contrasta com o card, não com o fundo.
+- Objeto 3D também: notebook preto some em fundo preto. Nesses casos, clarear o objeto ou mudar o fundo atrás dele.
+- A cor de acento só fica se contrastar. Se não contrastar, clarear ou escurecer o tom mantendo a cor.
+- Nunca colocar elemento com a mesma cor ou luminância do que está atrás dele. Já aconteceu de quadrado preto sumir em fundo preto em projeto anterior.
+
+Mínimos: 3:1 para texto grande, forma e linha; 4.5:1 para texto pequeno (abaixo de 24px). O `scripts/montar.py` mede isso sozinho e avisa como `CONTRASTE` no relatório, com sugestão de tom. A medida é estimada pela ordem das camadas (sem geometria), então confirmar no app.
 
 ## Anti-padrões principais
 

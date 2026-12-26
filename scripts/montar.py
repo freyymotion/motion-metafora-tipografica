@@ -29,6 +29,11 @@ Plano (JSON):
 }
 Tokens de cor: "$destaque" e "$fundo". Cores aceitam #RRGGBB ou #AARRGGBB.
 
+Contraste: cada cor de texto, forma e linha é medida contra o que está atrás (a última forma
+sólida com tamanho desenhada antes na mesma cena, senão o fundo do canvas). Abaixo de 3:1
+(texto grande, forma, linha) ou 4.5:1 (texto abaixo de 24px) sai AVISO CONTRASTE com sugestão
+de tom que mantém a cor. É estimativa por ordem de camadas, sem geometria: confirmar no app.
+
 Saída: código 0 se não houver ERRO. AVISO não barra.
 """
 import argparse
@@ -56,7 +61,7 @@ def palavras(s):
 
 class Rel:
     def __init__(self):
-        self.erros, self.avisos = [], []
+        self.erros, self.avisos, self.contraste = [], [], []
 
     def erro(self, msg):
         self.erros.append(msg)
@@ -135,6 +140,138 @@ def trocar_cores_texto(xml, mapa):
     return HEX8.sub(lambda m: mapa.get(m.group(0).upper(), m.group(0)), xml)
 
 
+# ---------- contraste (quem está atrás manda na cor de quem está na frente) ----------
+MIN_GRANDE, MIN_PEQUENO, PX_GRANDE = 3.0, 4.5, 24
+
+
+def lum(c):
+    def lin(v):
+        v /= 255
+        return v / 12.92 if v <= 0.03928 else ((v + 0.055) / 1.055) ** 2.4
+    r, g, b = (int(c[i:i + 2], 16) for i in (3, 5, 7))
+    return 0.2126 * lin(r) + 0.7152 * lin(g) + 0.0722 * lin(b)
+
+
+def razao_contraste(a, b):
+    la, lb = sorted((lum(a), lum(b)), reverse=True)
+    return (la + 0.05) / (lb + 0.05)
+
+
+def sugerir(c, atras, minimo):
+    """Mantém o matiz e clareia ou escurece até chegar no mínimo; se não der, preto ou branco."""
+    import colorsys
+    r, g, b = (int(c[i:i + 2], 16) / 255 for i in (3, 5, 7))
+    h, l, sat = colorsys.rgb_to_hls(r, g, b)
+    passo = -0.02 if lum(atras) > 0.18 else 0.02
+    while 0 <= l <= 1:
+        l += passo
+        if not 0 <= l <= 1:
+            break
+        rr, gg, bb = colorsys.hls_to_rgb(h, l, sat)
+        novo = "#FF%02X%02X%02X" % (round(rr * 255), round(gg * 255), round(bb * 255))
+        if razao_contraste(novo, atras) >= minimo:
+            return novo
+    return "#FF000000" if lum(atras) > 0.18 else "#FFFFFFFF"
+
+
+def _escala_x(el):
+    for tr in el.findall("transform"):
+        for p in tr.findall("scale"):
+            if p.get("value"):
+                return abs(nums(p.get("value"))[0])
+            kfs = p.findall("kf")
+            if kfs:
+                return abs(nums(sorted(kfs, key=lambda k: float(k.get("t")))[-1].get("v"))[0])
+    return 1.0
+
+
+def _opacidade_fixa(el):
+    """Maior opacidade que a camada atinge (valor fixo ou keyframes). Abaixo de 0.9 vale como translúcida."""
+    for tr in el.findall("transform"):
+        for p in tr.findall("opacity"):
+            if p.get("value"):
+                return float(p.get("value"))
+            kfs = [float(k.get("v")) for k in p.findall("kf")]
+            if kfs:
+                return max(kfs)
+    return 1.0
+
+
+def _dentro_da_cena(el, cena):
+    """False quando a camada fica fora do quadro da cena interna (ex.: y=2340 numa cena de 1282)."""
+    if el.get("parent"):
+        return True  # location de filho é relativa ao pai, não ao quadro
+    try:
+        w, h = float(cena.get("width")), float(cena.get("height"))
+    except (TypeError, ValueError):
+        return True
+    for tr in el.findall("transform"):
+        for p in tr.findall("location"):
+            pts = [nums(p.get("value"))] if p.get("value") else [nums(k.get("v")) for k in p.findall("kf")]
+            if pts and not any(0 <= x <= w and 0 <= y <= h for x, y, *_ in pts):
+                return False
+    return True
+
+
+def _cor_camada(el):
+    """(cor, tipo) de quem desenha, ou None quando não dá pra medir (gradiente, máscara, transparente)."""
+    if el.get("blending") not in (None, "", "normal"):
+        return None
+    if _opacidade_fixa(el) < 0.9:
+        return None
+    if el.tag == "text":
+        fc = el.find("fillColor")
+        return ((fc.get("value") if fc is not None else "#FFFFFFFF").upper(), "texto")
+    if el.tag == "shape":
+        ft = el.get("fillType")
+        fc = el.find("fillColor")
+        if ft == "color" and fc is not None and HEX8.fullmatch(fc.get("value", "")):
+            return (fc.get("value").upper(), "forma")
+        ps = el.find("path-stroke/color")
+        if ps is not None and HEX8.fullmatch(ps.get("value", "")):
+            return (ps.get("value").upper(), "linha")
+    return None
+
+
+def checar_contraste(filhos, plano, n, pid, rel, achados):
+    fundo = plano["canvas"]["fundo"]
+    ext = 1.0
+    for c in filhos:
+        if c.tag == "embedScene":
+            ext = _escala_x(c)
+            break
+
+    def varrer(cena, atras):
+        cartoes = [atras]
+        for el in cena:
+            if el.tag not in ("text", "shape", "embedScene"):
+                continue
+            medida = _cor_camada(el)
+            if medida and not medida[0].startswith("#00"):
+                cor_, tipo = medida
+                minimo = MIN_GRANDE
+                if tipo == "texto":
+                    px = float(el.get("size") or 18) * _escala_x(el) * ext
+                    if px < PX_GRANDE:
+                        minimo = MIN_PEQUENO
+                r = razao_contraste(cor_, cartoes[-1])
+                if r < minimo:
+                    sug = sugerir(cor_, cartoes[-1], minimo)
+                    achados.append(dict(cena=n, peca=pid, camada=el.get("label"), tipo=tipo, cor=cor_, atras=cartoes[-1],
+                                        razao=round(r, 2), minimo=minimo, sugestao=sug))
+                    rel.aviso(f"CONTRASTE cena {n} peça {pid} {tipo} {el.get('label')!r}: {cor_} sobre {cartoes[-1]} = {r:.2f}:1, mínimo {minimo}:1. Sugestão {sug}")
+                if (tipo == "forma" and _dentro_da_cena(el, cena) and el.find("property[@name='size']") is not None
+                        and not any("blur" in (e.get("id") or "") for e in el.findall("effect"))):
+                    cartoes.append(cor_)  # vira o fundo de quem vem depois (mais acima) na mesma cena
+            sub = el.find("scene")
+            if sub is not None and el.tag == "embedScene":
+                varrer(sub, cartoes[-1])
+
+    for c in filhos:
+        if c.tag == "embedScene" and c.find("scene") is not None:
+            varrer(c.find("scene"), fundo)
+
+
 def montar(plano, raiz, rel):
     canvas = plano["canvas"]
     W, H, fps = int(canvas["largura"]), int(canvas["altura"]), int(canvas.get("fps", 30))
@@ -157,6 +294,7 @@ def montar(plano, raiz, rel):
     base = None
     proximo_id = [100001]
     inicio, blocos, tabela = 0, [], []
+    contraste = rel.contraste
     for n, cena in enumerate(cenas, 1):
         pid = str(cena["peca"]).zfill(2)
         p = pecas.get(pid)
@@ -271,6 +409,7 @@ def montar(plano, raiz, rel):
                     definir_fill(t, especiais["@texto_padrao"])
         for i, v in (cena.get("cores_slot") or {}).items():
             definir_fill(textos[int(i)], cor(v, plano))
+        checar_contraste(filhos, plano, n, pid, rel, contraste)
 
         # ---- tempo externo e ids ----
         for c in filhos:
@@ -364,7 +503,7 @@ def main():
     if info:
         print(f"duração {info['total_ms']}ms | {info['ids']} ids únicos, {info['parents']} parents, sem órfãos" if not rel.erros else "validação com erro")
     if a.relatorio:
-        Path(a.relatorio).write_text(json.dumps(dict(cenas=tabela, validacao=info, avisos=rel.avisos, erros=rel.erros), ensure_ascii=False, indent=2), encoding="utf-8")
+        Path(a.relatorio).write_text(json.dumps(dict(cenas=tabela, validacao=info, contraste=rel.contraste, avisos=rel.avisos, erros=rel.erros), ensure_ascii=False, indent=2), encoding="utf-8")
     if rel.erros:
         sys.exit(1)
     print(f"gerado: {a.saida}")

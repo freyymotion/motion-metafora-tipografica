@@ -83,7 +83,8 @@
         "@texto_padrao": "#000000"
       },
       "cores_camada": {
-        "Círculo 3": "#EDEDED"
+        "Círculo 3": "#EDEDED",
+        "Forma 2": "#000000"
       }
     },
     {
