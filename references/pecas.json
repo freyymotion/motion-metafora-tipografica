@@ -2069,7 +2069,8 @@
       "papeis_cor": null,
       "ponto_corte_ms": null,
       "trecho_esticavel": null,
-      "licenca": null
+      "licenca": null,
+      "conferir_pouso": true
     },
     {
       "id": "28",
@@ -2242,7 +2243,14 @@
       "papeis_cor": null,
       "ponto_corte_ms": null,
       "trecho_esticavel": null,
-      "licenca": null
+      "licenca": null,
+      "so_se_tema": [
+        "agenda",
+        "agendamento",
+        "dashboard",
+        "painel"
+      ],
+      "conferir_pouso": true
     },
     {
       "id": "29",
@@ -2491,7 +2499,13 @@
       "papeis_cor": null,
       "ponto_corte_ms": null,
       "trecho_esticavel": null,
-      "licenca": null
+      "licenca": null,
+      "so_se_tema": [
+        "agenda",
+        "agendamento",
+        "dashboard",
+        "painel"
+      ]
     },
     {
       "id": "31",
@@ -2594,7 +2608,8 @@
       "papeis_cor": null,
       "ponto_corte_ms": null,
       "trecho_esticavel": null,
-      "licenca": null
+      "licenca": null,
+      "uso_automatico": false
     }
   ]
 }

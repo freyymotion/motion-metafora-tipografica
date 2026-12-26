@@ -1,0 +1,128 @@
+{
+  "cenas": [
+    {
+      "cena": 1,
+      "peca": "01",
+      "nome": "Marketing Start",
+      "inicio_ms": 0,
+      "fim_ms": 834,
+      "duracao_ms": 834,
+      "canvas_origem": 1440,
+      "fator": 0.75,
+      "textos": [
+        "forte:15->16"
+      ]
+    },
+    {
+      "cena": 2,
+      "peca": "09",
+      "nome": "Dor em fundo branco",
+      "inicio_ms": 754,
+      "fim_ms": 2253,
+      "duracao_ms": 1499,
+      "canvas_origem": 1080,
+      "fator": 1.0,
+      "textos": [
+        "apoio:11->11",
+        "forte:10->7"
+      ]
+    },
+    {
+      "cena": 3,
+      "peca": "02",
+      "nome": "Estratégias que funcionam",
+      "inicio_ms": 2173,
+      "fim_ms": 4505,
+      "duracao_ms": 2332,
+      "canvas_origem": 1080,
+      "fator": 1.0,
+      "textos": [
+        "apoio:17->19",
+        "forte:18->17"
+      ]
+    },
+    {
+      "cena": 4,
+      "peca": "03",
+      "nome": "CTA formulário e reunião",
+      "inicio_ms": 4425,
+      "fim_ms": 6558,
+      "duracao_ms": 2133,
+      "canvas_origem": 1080,
+      "fator": 1.0,
+      "textos": [
+        "passo_1:21->23",
+        "passo_2:17->16"
+      ]
+    },
+    {
+      "cena": 5,
+      "peca": "18",
+      "nome": "Estrutura e Upgrade",
+      "inicio_ms": 6478,
+      "fim_ms": 7877,
+      "duracao_ms": 1399,
+      "canvas_origem": 1080,
+      "fator": 1.0,
+      "textos": [
+        "forte_1:9->3",
+        "forte_2:9->6",
+        "apoio:7->5"
+      ]
+    },
+    {
+      "cena": 6,
+      "peca": "15",
+      "nome": "Rede de até 10 GB",
+      "inicio_ms": 7797,
+      "fim_ms": 9329,
+      "duracao_ms": 1532,
+      "canvas_origem": 1080,
+      "fator": 1.0,
+      "textos": [
+        "apoio:9->9",
+        "metrica_forte:4->3"
+      ]
+    },
+    {
+      "cena": 7,
+      "peca": "19",
+      "nome": "CTA botão",
+      "inicio_ms": 9249,
+      "fim_ms": 12781,
+      "duracao_ms": 3532,
+      "canvas_origem": 1080,
+      "fator": 1.0,
+      "textos": [
+        "chamada:11->12",
+        "botao:13->13"
+      ]
+    },
+    {
+      "cena": 8,
+      "peca": "23",
+      "nome": "Fechamento assinatura",
+      "inicio_ms": 12701,
+      "fim_ms": 17333,
+      "duracao_ms": 4632,
+      "canvas_origem": 1080,
+      "fator": 1.0,
+      "textos": [
+        "logo:4->5 (esc ÷1.25)",
+        "slogan:13->16 (esc ÷1.23)"
+      ]
+    }
+  ],
+  "validacao": {
+    "ids": 63,
+    "parents": 27,
+    "total_ms": 17333,
+    "ultimo_fim_ms": 17333
+  },
+  "avisos": [
+    "cena 4 peça 03: posição externa em (540,984), +0/+24px do centro 540,960. Conferir o pouso no app",
+    "cena 5 peça 18 slot forte_1: '+300' tem 3 letras, original 9 (razão 0.33 < 0.65). Texto vai ficar pequeno no slot",
+    "cena 7 peça 19: posição externa em (540,863), +0/-97px do centro 540,960. Conferir o pouso no app"
+  ],
+  "erros": []
+}

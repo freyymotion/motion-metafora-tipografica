@@ -1,0 +1,138 @@
+{
+  "marca": "FORJA",
+  "titulo": "FORJA motion vertical",
+  "canvas": {
+    "largura": 1080,
+    "altura": 1920,
+    "fps": 30,
+    "fundo": "#FFFFFF"
+  },
+  "cor_destaque": "#E10600",
+  "overlap_ms": 80,
+  "tema": [
+    "academia",
+    "treino"
+  ],
+  "cenas": [
+    {
+      "peca": "01",
+      "frase": "Treina, treina... e não evolui?",
+      "motivo": "Gancho curto (834ms) que chama a dor pelo nome. Na tela vai a versão curta; a voz diz a frase inteira.",
+      "textos": [
+        "Treina e não evolui?"
+      ],
+      "cores": {
+        "#FF7EB2E7": "#EDEDED",
+        "@texto_padrao": "$destaque"
+      }
+    },
+    {
+      "peca": "09",
+      "frase": "Sem plano, é só cansaço.",
+      "motivo": "Dor em fundo branco, apoio mais palavra forte, com rabisco que marca a palavra. Mesma estrutura do original (Isso já devia / ter acabado).",
+      "textos": [
+        "Sem plano, é só",
+        "cansaço"
+      ],
+      "cores": {
+        "#FF7F7F7F": "#000000",
+        "#FFEAB902": "$destaque"
+      }
+    },
+    {
+      "peca": "02",
+      "frase": "FORJA monta seu treino e ajusta toda semana.",
+      "motivo": "Promessa em dois níveis: o nome primeiro, a palavra forte depois, na ordem de leitura.",
+      "textos": [
+        "FORJA monta seu treino",
+        "e ajusta toda semana"
+      ],
+      "cores": {
+        "#FF000000": "$fundo",
+        "#FFC67AE2": "$fundo",
+        "#FF9E03FF": "$destaque",
+        "@texto_padrao": "#000000"
+      }
+    },
+    {
+      "peca": "03",
+      "frase": "Força, técnica e constância, tudo no mesmo plano.",
+      "motivo": "Dois níveis em sequência (lista e conclusão), sem botão. Usada fora da função original (CTA em dois passos) por causa da estrutura.",
+      "textos": [
+        "Força, técnica e constância",
+        "tudo no mesmo plano"
+      ],
+      "cores": {
+        "#FF446555": "$destaque",
+        "@texto_padrao": "#000000"
+      }
+    },
+    {
+      "peca": "18",
+      "frase": "Mais de 300 alunos.",
+      "motivo": "Seta e barra subindo dão a ideia de crescimento, que combina com número de alunos.",
+      "textos": [
+        "+300",
+        "alunos",
+        "FORJA"
+      ],
+      "cores": {
+        "#FF000000": "$fundo",
+        "#FF5045DE": "$destaque",
+        "#FFA2A0B8": "#000000",
+        "@texto_padrao": "#000000"
+      },
+      "cores_camada": {
+        "Círculo 3": "#EDEDED"
+      }
+    },
+    {
+      "peca": "15",
+      "frase": "Planos a partir de R$ 89.",
+      "motivo": "Número forte com anéis em volta. Na tela vai A partir de / R$ 89; a voz diz Planos.",
+      "textos": [
+        "A partir de",
+        "R$ 89"
+      ],
+      "cores": {
+        "#FF5045DE": "$destaque",
+        "@texto_padrao": "#000000"
+      }
+    },
+    {
+      "peca": "19",
+      "frase": "Primeira aula grátis. Chama no direct.",
+      "motivo": "CTA com botão, só no fechamento. Pill vermelha com a ação.",
+      "textos": [
+        "1ª aula grátis",
+        "Chama no direct"
+      ],
+      "cores": {
+        "#FF5045DE": "$destaque"
+      },
+      "cores_slot": {
+        "0": "#000000"
+      },
+      "cores_camada": {
+        "seta": "#000000"
+      }
+    },
+    {
+      "peca": "23",
+      "frase": "FORJA. Treina com direção.",
+      "motivo": "Fechamento: logo em texto sobre círculo vermelho e slogan.",
+      "textos": [
+        "FORJA",
+        "Treina com direção"
+      ],
+      "cores": {
+        "#FF3E63DD": "$destaque",
+        "#FF5045DE": "$destaque",
+        "#FFA2A0B8": "#000000"
+      },
+      "cores_camada": {
+        "sublinhado slogan": "#000000"
+      }
+    }
+  ]
+}

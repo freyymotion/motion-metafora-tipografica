@@ -240,6 +240,7 @@ Leia só o que a tarefa pede, um nível de profundidade:
 - `references/ritmo-e-sentido.md`: direção a partir de áudio ou roteiro, plano obrigatório por trecho, energia, limites de velocidade de cada peça e transição com sentido. Ler antes de escolher ou acelerar qualquer peça.
 - `references/encaixe-de-texto.md`: sistema de encaixe por quantidade de letras, capacidade medida das 23 peças, razão de encaixe e compensação de escala. Ler antes de trocar texto de qualquer peça da biblioteca.
 - `references/pecas-3d.md`: peças 3D do app (celular 3D-01 oficial, notebook 3D-02 candidato), regra de modelagem e como usar. Modelos em `assets/3d/`, projetos em `pecas-3d/`.
+- `scripts/montar.py`: monta o XML final copiando as peças de `references/pecas/` a partir de um plano JSON (texto, cor, fator de canvas, tempo externo, ids). Regras de escolha e encaixe checadas no script. Exemplo: `exemplos/forja-plano.json` gera `exemplos/forja-motion-vertical-montador.xml`.
 - `references/remotion.md`: motor de render oficial, tradução do rig e da emenda para Remotion, licença.
 - `references/catalogo-cenas.md`: 28 cenas reutilizáveis e regras de montagem.
 - `references/fallback-tipografia.md`: quando e como cair para tipografia pura.
