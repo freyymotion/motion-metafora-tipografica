@@ -274,6 +274,11 @@ def hold(el, alvo, original=None, ponto_ms=None, duracao_ms=None, pouso_ms=None)
     continua viva durante o congelamento). Easing cubicBezier do trecho cortado é subdividido
     (esquerda no kf do ponto, direita fica no kf seguinte); outro easing é copiado, e o valor
     congelado interpola linear nesses casos, como no corte.
+    Propriedade ainda em movimento contínuo no ponto seguro não congela no meio:
+    entrada com cauda longa termina de entrar durante o hold, no ritmo original
+    (kf mantêm o tempo absoluto), e drift contínuo de nulo (location/scale/rotation
+    de nullobj) segue se mexendo durante o hold (kf depois do ponto atrasam o extra,
+    sem par congelado). Par congelado só em propriedade já parada no ponto.
     Saída simples (cadeia final monotônica a partir do pouso, sem volta nem overshoot)
     congela antes de o movimento de saída começar, nunca no meio dele: a saída atrasada
     simplifica para 2 kf (valor parado e valor final original) com CURVA_SAIDA,
@@ -297,13 +302,13 @@ def hold(el, alvo, original=None, ponto_ms=None, duracao_ms=None, pouso_ms=None)
         while e is not None and not (e.get("startTime") is not None and e.get("endTime") is not None):
             e = pais.get(e)
         if e is None:
-            return 0, dur
-        return int(e.get("startTime")), int(e.get("endTime"))
+            return 0, dur, None
+        return int(e.get("startTime")), int(e.get("endTime")), e
 
     # planeja cada track em tempo absoluto antes de mexer nos tempos das camadas
     planos = []
     for prop in [p for p in el.iter() if p.find("kf") is not None]:
-        ini, fim = camada(prop)
+        ini, fim, layer = camada(prop)
         kfs = sorted(prop.findall("kf"), key=lambda k: float(k.get("t")))
         tempos = [ini + float(k.get("t")) * (fim - ini) for k in kfs]
         valores = [k.get("v") for k in kfs]
@@ -321,6 +326,18 @@ def hold(el, alvo, original=None, ponto_ms=None, duracao_ms=None, pouso_ms=None)
         novos = []
         antes = [i for i, t in enumerate(tempos) if t <= ponto_ms + 1]
         depois = [i for i, t in enumerate(tempos) if t > ponto_ms + 1]
+        # movimento contínuo cruzando o ponto: não congela no meio
+        if antes and depois and _canais(valores[antes[-1]]) != _canais(valores[depois[0]]):
+            drift_nulo = layer is not None and layer.tag == "nullobj" and prop.tag in ("location", "scale", "rotation")
+            if drift_nulo:
+                # segue se mexendo durante o hold: trecho estica até o fim, sem par
+                novos = [(t if t <= ponto_ms + 1 else t + extra, v, e)
+                         for t, v, e in zip(tempos, valores, easings)]
+            else:
+                # entrada com cauda longa: termina no ritmo original durante o hold
+                novos = list(zip(tempos, valores, easings))
+            planos.append((prop, ini, fim, novos))
+            continue
         if antes and depois:
             a, b = antes[-1], depois[0]
             if abs(tempos[a] - ponto_ms) <= 1:
