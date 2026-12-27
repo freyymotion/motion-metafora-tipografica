@@ -757,6 +757,223 @@ def checar_contraste(filhos, plano, n, pid, rel, achados):
             varrer(c.find("scene"), fundo)
 
 
+# ---------- paleta do plano (peça traz forma e movimento, a cor vem da paleta) ----------
+def _hls(c):
+    import colorsys
+    r, g, b = (int(c[i:i + 2], 16) / 255 for i in (3, 5, 7))
+    return colorsys.rgb_to_hls(r, g, b)
+
+
+def _cor_hls(h, l, sat, alpha="FF"):
+    import colorsys
+    r, g, b = colorsys.hls_to_rgb(h % 1.0, min(1.0, max(0.0, l)), sat)
+    return "#%s%02X%02X%02X" % (alpha, round(r * 255), round(g * 255), round(b * 255))
+
+
+def _neutra(c):
+    return c[1:3].upper() == "00" or _hls(c)[2] < 0.12
+
+
+def _dif_matiz(a, b):
+    d = abs(_hls(a)[0] - _hls(b)[0]) % 1.0
+    return min(d, 1.0 - d) * 360
+
+
+def _escurecer_ate_contraste(c, fundo, minimo=4.5):
+    h, l, sat = _hls(c)
+    lo, hi = 0.0, l
+    for _ in range(40):
+        mid = (lo + hi) / 2
+        if razao_contraste(_cor_hls(h, mid, sat), fundo) >= minimo:
+            lo = mid
+        else:
+            hi = mid
+    return _cor_hls(h, lo, sat)
+
+
+def paleta_resolvida(plano):
+    """Paleta definida uma vez no plano: fundo, texto, acento único e o tom
+    escuro derivado (forma com texto branco por cima). None sem paleta."""
+    p = plano.get("paleta")
+    if not p:
+        return None
+    fundo = cor(p.get("fundo", "#000000"), plano)
+    texto = cor(p.get("texto", "#FFFFFF"), plano)
+    acento = cor(p["acento"], plano)
+    escuro = cor(p["acento_escuro"], plano) if p.get("acento_escuro") else _escurecer_ate_contraste(acento, texto)
+    h, l, sat = _hls(acento)
+    claro = _cor_hls(h, min(0.88, l + 0.28), sat)
+    return dict(fundo=fundo, texto=texto, acento=acento, acento_escuro=escuro, acento_claro=claro)
+
+
+def _formas_com_texto_branco(filhos, tempo_ms):
+    """Ids de formas com texto branco por cima, detectado por sobreposição de
+    bbox no pouso (não só pai/filho nem vizinho na mesma cena): bbox da forma
+    pela cadeia de transform e property size, bbox do texto pela medição do
+    pouso; texto branco é fill ausente (branco padrão) ou neutro claro.
+    Forma tem que vir antes do texto na ordem de pintura."""
+    ordem = {}
+    for c in filhos:
+        for e in c.iter():
+            if e.tag in ("text", "shape", "drawing", "embedScene"):
+                ordem[id(e)] = len(ordem)
+    formas = []  # (id, bbox, ordem)
+
+    def varrer(cena, mat_cena):
+        camadas = [x for x in cena if x.tag in ("text", "shape", "nullobj", "embedScene", "camera", "drawing")]
+        por_id = {x.get("id"): x for x in camadas if x.get("id")}
+
+        def mat_com_pais(layer, vistos=()):
+            m = _mat_camada(layer, tempo_ms)
+            pai = por_id.get(layer.get("parent"))
+            if pai is not None and pai.get("id") not in vistos:
+                return _mat_mul(mat_com_pais(pai, vistos + (layer.get("id"),)), m)
+            return m
+
+        for layer in camadas:
+            if layer.tag == "shape":
+                prop = layer.find("property[@name='size']")
+                # sem property size, a forma tem o tamanho intrínseco padrão 100x100
+                tam = nums(prop.get("value")) if prop is not None and prop.get("value") else [100, 100]
+                if len(tam) >= 2 and tam[0] > 0 and tam[1] > 0:
+                    m = _mat_mul(mat_cena, mat_com_pais(layer))
+                    pts = [_mat_ponto(m, x, y) for x, y in
+                           ((-tam[0] / 2, -tam[1] / 2), (tam[0] / 2, -tam[1] / 2),
+                            (tam[0] / 2, tam[1] / 2), (-tam[0] / 2, tam[1] / 2))]
+                    formas.append((id(layer), (min(p[0] for p in pts), min(p[1] for p in pts),
+                                               max(p[0] for p in pts), max(p[1] for p in pts)),
+                                   ordem.get(id(layer), 0)))
+            sub = layer.find("scene") if layer.tag == "embedScene" else None
+            if sub is not None:
+                w = float(sub.get("width") or 1080)
+                h = float(sub.get("height") or 1920)
+                varrer(sub, _mat_mul(mat_cena, _mat_mul(mat_com_pais(layer), [1, 0, -w / 2, 0, 1, -h / 2])))
+
+    for c in filhos:
+        if c.tag == "embedScene":
+            cena = ET.Element("scene", {"width": "1080", "height": "1920"})
+            cena.append(c)
+            varrer(cena, [1, 0, 0, 0, 1, 0])
+            cena.remove(c)
+    # textos brancos com bbox do pouso, na ordem do documento
+    brancos = []
+    for c in filhos:
+        textos = [t for t in c.iter("text") if (t.findtext("content") or "").strip()]
+        medidas = medir_bbox_textos(c, tempo_ms) if c.tag == "embedScene" else []
+        por_texto = {}
+        for med in medidas:
+            por_texto.setdefault(med["texto"], []).append(med["bbox"])
+        for t in textos:
+            fc = t.find("fillColor")
+            valor = (fc.get("value") or "").upper() if fc is not None else ""
+            branco = not valor or (_neutra(valor) and lum(valor) > 0.8)
+            fila = por_texto.get(t.findtext("content") or "", [])
+            bbox = fila.pop(0) if fila else None
+            if branco and bbox:
+                brancos.append((bbox, ordem.get(id(t), 0)))
+    achadas = set()
+    for fid, fb, fo in formas:
+        for tb, to in brancos:
+            if fo >= to:
+                continue
+            ix = max(0, min(fb[2], tb[2]) - max(fb[0], tb[0]))
+            iy = max(0, min(fb[3], tb[3]) - max(fb[1], tb[1]))
+            # qualquer sobreposição do glifo branco marca; texto de acento
+            # sobrepondo não cancela o branco
+            if ix > 0 and iy > 0:
+                achadas.add(fid)
+                break
+    return achadas
+
+
+def recolorir_paleta(filhos, paleta, tempo_ms=0):
+    """Recolore por papel da camada: texto de acento, forma, pill, círculo,
+    linha e seta no acento; segunda cor da peça vira tom claro ou escuro do
+    mesmo matiz; neutro continua neutro; mídia e logo real não recolore.
+    Contraste de texto de acento ajusta clareando no mesmo matiz.
+    Retorna [(camada, papel, antes, depois)]."""
+    # cor principal da peça = matiz saturado mais frequente
+    contagem = {}
+    donos = {}
+
+    def coletar(el, dono):
+        if el.tag in ("text", "shape", "drawing", "embedScene"):
+            dono = el
+        donos[id(el)] = dono
+        for sub in el:
+            coletar(sub, dono)
+
+    for c in filhos:
+        coletar(c, c)
+    for c in filhos:
+        for e in c.iter():
+            dono = donos.get(id(e))
+            if dono is not None and dono.get("fillType") == "media":
+                continue
+            for v in e.attrib.values():
+                for m in HEX8.findall(v):
+                    m = m.upper()
+                    if not _neutra(m):
+                        contagem[round(_hls(m)[0] * 12) % 12] = contagem.get(round(_hls(m)[0] * 12) % 12, 0) + 1
+    matiz_principal = max(contagem, key=contagem.get) / 12 if contagem else None
+
+    # forma com texto branco por cima (sobreposição de bbox no pouso) -> tom escuro
+    com_texto_branco = _formas_com_texto_branco(filhos, tempo_ms)
+
+    trocas = []
+
+    def mapear(antes, dono):
+        if _neutra(antes):
+            return antes
+        if dono is not None and (dono.get("fillType") == "media"
+                                 or ((dono.get("label") or "").lower() == "logo" and dono.get("fillImage"))):
+            return antes
+        alpha = antes[1:3]
+        dif = abs(_hls(antes)[0] - matiz_principal) % 1.0 if matiz_principal is not None else 0
+        dif = min(dif, 1.0 - dif) * 360
+        if dif <= 35:  # cor principal da peça -> acento
+            if dono is not None and dono.tag == "text":
+                depois, _ = clarear_ate_contraste(paleta["acento"], paleta["fundo"])
+            elif dono is not None and id(dono) in com_texto_branco:
+                depois = paleta["acento_escuro"]
+            else:
+                depois = paleta["acento"]
+        else:  # segunda cor -> tom claro ou escuro do mesmo azul
+            depois = paleta["acento_claro"] if lum(antes) > 0.18 else paleta["acento_escuro"]
+        return "#" + alpha + depois[3:]
+
+    for c in filhos:
+        for e in c.iter():
+            dono = donos.get(id(e))
+            for k, v in list(e.attrib.items()):
+                def sub(m):
+                    antes = m.group(0).upper()
+                    depois = mapear(antes, dono)
+                    if depois != antes:
+                        papel = {"text": "texto de acento", "shape": "forma/pill/círculo",
+                                 "drawing": "seta/linha"}.get(dono.tag if dono is not None else "", "camada")
+                        if e.tag == "color":
+                            papel = "linha"
+                        trocas.append(((dono.get("label") or dono.findtext("content") or dono.tag) if dono is not None else e.tag,
+                                       papel, antes, depois))
+                    return depois
+                novo = HEX8.sub(sub, v)
+                if novo != v:
+                    e.set(k, novo)
+    return trocas
+
+
+def validar_paleta(filhos, paleta):
+    """Reprova hue saturado fora do matiz do acento (neutro passa)."""
+    erros = []
+    for c in filhos:
+        for e in c.iter():
+            for v in e.attrib.values():
+                for m in HEX8.findall(v):
+                    m = m.upper()
+                    if not _neutra(m) and _dif_matiz(m, paleta["acento"]) > 25:
+                        erros.append(f"hue fora da paleta: {m} (matiz {_hls(m)[0] * 360:.0f}°, acento {_hls(paleta['acento'])[0] * 360:.0f}°)")
+    return sorted(set(erros))
 def montar(plano, raiz, rel):
     canvas = plano["canvas"]
     W, H, fps = int(canvas["largura"]), int(canvas["altura"]), int(canvas.get("fps", 30))
@@ -926,6 +1143,12 @@ def montar(plano, raiz, rel):
                     definir_fill(t, especiais["@texto_padrao"])
         for i, v in (cena.get("cores_slot") or {}).items():
             definir_fill(textos[int(i)], cor(v, plano))
+        paleta = paleta_resolvida(plano)
+        if paleta:
+            for camada, papel, antes, depois in recolorir_paleta(filhos, paleta, tempo_ms=p.get('pouso_ms') or ponto_seguro(p) or 0):
+                rel.aviso(f"cena {n} peça {pid} paleta: {papel} {camada!r} {antes} -> {depois}")
+            for erro in validar_paleta(filhos, paleta):
+                rel.erro(f"cena {n} peça {pid}: {erro}")
         checar_contraste(filhos, plano, n, pid, rel, contraste)
 
         # ---- tempo externo e ids ----
