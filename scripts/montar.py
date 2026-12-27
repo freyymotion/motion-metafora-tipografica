@@ -626,6 +626,38 @@ def sugerir(c, atras, minimo):
     return "#FF000000" if lum(atras) > 0.18 else "#FFFFFFFF"
 
 
+PAPEIS_PRINCIPAIS = ("forte", "logo", "palavra_chave", "metrica", "contador", "beneficio",
+                    "slogan", "chamada", "passo", "frase", "numero", "metade")
+PAPEIS_NAO_PRINCIPAIS = ("pill", "fantasma", "card", "copia", "eco", "apoio")
+
+
+def clarear_ate_contraste(c, fundo, minimo=4.5):
+    """Clareia mantendo matiz e saturação, só subindo a luminosidade (HLS)
+    até o contraste contra `fundo` bater o mínimo. Devolve (cor, razao)."""
+    import colorsys
+    c = c.upper()
+    if razao_contraste(c, fundo) >= minimo:
+        return c, razao_contraste(c, fundo)
+    r, g, b = (int(c[i:i + 2], 16) / 255 for i in (3, 5, 7))
+    h, l, sat = colorsys.rgb_to_hls(r, g, b)
+    lo, hi = l, 1.0
+    for _ in range(40):
+        mid = (lo + hi) / 2
+        rr, gg, bb = colorsys.hls_to_rgb(h, mid, sat)
+        novo = "#FF%02X%02X%02X" % (round(rr * 255), round(gg * 255), round(bb * 255))
+        if razao_contraste(novo, fundo) >= minimo:
+            hi = mid
+        else:
+            lo = mid
+    rr, gg, bb = colorsys.hls_to_rgb(h, hi, sat)
+    novo = "#FF%02X%02X%02X" % (round(rr * 255), round(gg * 255), round(bb * 255))
+    while razao_contraste(novo, fundo) < minimo and hi < 1.0:
+        hi = min(1.0, hi + 0.005)
+        rr, gg, bb = colorsys.hls_to_rgb(h, hi, sat)
+        novo = "#FF%02X%02X%02X" % (round(rr * 255), round(gg * 255), round(bb * 255))
+    return novo, razao_contraste(novo, fundo)
+
+
 def _escala_x(el):
     for tr in el.findall("transform"):
         for p in tr.findall("scale"):
@@ -828,6 +860,20 @@ def montar(plano, raiz, rel):
                     # razão, a palavra inteira quebra (ex.: ClearA/ll) mesmo escalada
                     if t.get("wrapWidth"):
                         t.set("wrapWidth", f"{float(t.get('wrapWidth')) * comp:.6f}")
+            # contraste de texto principal sobre fundo escuro: clareia o acento até 4,5:1
+            principal = (any(k in papel for k in PAPEIS_PRINCIPAIS)
+                         and not any(k in papel for k in PAPEIS_NAO_PRINCIPAIS))
+            fundo = plano["canvas"]["fundo"]
+            if principal and novo.strip() and lum(fundo) <= 0.18:
+                for i in idxs:
+                    fc = textos[i].find("fillColor")
+                    if fc is not None and fc.get("value") and HEX8.fullmatch(fc.get("value")):
+                        antes = fc.get("value").upper()
+                        depois, razao_c = clarear_ate_contraste(antes, fundo)
+                        if depois != antes:
+                            fc.set("value", depois)
+                            rel.aviso(f"cena {n} peça {pid} slot {papel}: acento {antes} ({razao_contraste(antes, fundo):.2f}:1) "
+                                      f"clareado para {depois} ({razao_c:.2f}:1) sobre o fundo escuro")
             linha.append(f"{papel}:{lo}->{ln}" + (f" (esc ÷{comp:.2f})" if comp != 1.0 else ""))
 
         # ---- limpeza de não usados ----
