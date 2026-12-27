@@ -1398,11 +1398,66 @@ def _mat_camada(layer, tempo_ms):
     return _mat_mul(m, [1, 0, -piv[0], 0, 1, -(piv[1] if len(piv) > 1 else 0)])
 
 
+# Modelo de largura do glifo calibrado no app (26/12/2026): largura =
+# k da fonte x soma das classes do texto x size^0,716. Classes em em e k
+# ajustados juntos sobre marcador A size 75, teste-fontes size 25 (13 fontes)
+# e teste-validacao-fonte (composições diferentes, size 25 e 50); erro típico
+# 1,8%, pior -5,1%. Boldstrom não carregou no teste (fonte substituta) e
+# fonte fora da tabela usam k médio marcados como não calibrados.
+CLASSES_GLIFO = dict(maiuscula=0.84, minuscula=0.585, estreita=0.36, espaco=0.272, digito=0.558)
+EXPOENTE_GLIFO = 0.716
+MARGEM_DECISAO_GLIFO = 1.05  # cabe/não cabe usa prevista +5%; centralizar, a pura
+K_GLIFO = (("unbounded", 10.25), ("kanit-extrabold", 8.82), ("plus jakarta sans&weight=500", 8.68),
+           ("montserrat&weight=600", 8.54), ("montserrat&weight=500", 8.45),
+           ("plusjakartasans-bold", 8.35), ("kanit-regular", 8.21),
+           ("plusjakartasans-medium", 8.14), ("neo sans std regular", 8.07),
+           ("neo sans std bold", 8.00), ("calsans-regular", 7.79), ("cal sans", 7.74))
+K_GLIFO_PADRAO = 8.14
+
+
+def _k_glifo(fonte):
+    """(k, calibrada) da fonte; Boldstrom e desconhecida não calibradas."""
+    f = (fonte or "").lower()
+    if "boldstrom" in f:
+        return K_GLIFO_PADRAO, False
+    for nome, k in K_GLIFO:
+        if nome in f:
+            return k, True
+    return K_GLIFO_PADRAO, False
+
+
+def _em_texto(texto):
+    total = 0.0
+    for ch in texto or "":
+        if ch == " ":
+            total += CLASSES_GLIFO["espaco"]
+        elif ch in "ilIjtfr.,:;!|":
+            total += CLASSES_GLIFO["estreita"]
+        elif ch.isdigit():
+            total += CLASSES_GLIFO["digito"]
+        elif ch.isupper():
+            total += CLASSES_GLIFO["maiuscula"]
+        else:
+            total += CLASSES_GLIFO["minuscula"]
+    return total
+
+
+def _altura_glifo(size, linhas=1):
+    # altura apertada do glifo, calibrada nos frames: size 25 ~56px,
+    # size 75 ~110px (26/12/2026); sobreposição usa esta, não caixa de linha
+    return 7.75 * float(size) ** 0.615 * linhas
+
+
+def _largura_glifo(texto, size, fonte):
+    k, _ = _k_glifo(fonte)
+    return k * _em_texto(texto) * float(size) ** EXPOENTE_GLIFO
+
+
 def medir_bbox_textos(el, tempo_ms, safe=SAFE_ZONE):
     """Caixa real (wrapWidth x linhas) de cada texto no frame do pouso, em canvas
     1080x1920, com a cadeia inteira de transform: pai, nulo, grupo/embedScene
     (ponto interno menos o centro da cena interna), escala e rotação, avaliados
-    em `tempo_ms`. Alinhamento define onde a caixa nasce em relação à location.
+    em `tempo_ms`. Location é o centro da caixa do wrap (teste-coordenadas, 26/12/2026).
     Retorna [{texto, bbox:(x0,y0,x1,y1), fora:{esquerda,topo,direita,baixo}}],
     fora = px além da safe zone em cada lado (0 quando dentro). Só mede."""
     resultados = []
@@ -1411,17 +1466,10 @@ def medir_bbox_textos(el, tempo_ms, safe=SAFE_ZONE):
         texto = t.findtext("content") or ""
         size = float(t.get("size") or 18)
         wrap = float(t.get("wrapWidth") or 0) or 0.55 * size * max(1, len(texto))
-        # linhas estimadas pela largura do glifo (~0,55em) dentro do wrap
-        largura_glifo = 0.55 * size * max(1, len(texto))
-        linhas = max(1, -(-int(largura_glifo) // int(wrap))) if wrap else 1
-        altura = size * 1.25 * linhas
-        align = t.get("align") or "center"
-        if align == "left":
-            x0, x1 = 0.0, wrap
-        elif align == "right":
-            x0, x1 = -wrap, 0.0
-        else:
-            x0, x1 = -wrap / 2, wrap / 2
+        linhas = len(_linhas_glifo(texto, size, wrap, t.get("font"))[0])
+        altura = _altura_glifo(size, linhas)
+        # location é o centro da caixa do wrap, qualquer que seja o align
+        x0, x1 = -wrap / 2, wrap / 2
         return [(x0, -altura / 2), (x1, -altura / 2), (x1, altura / 2), (x0, altura / 2)]
 
     def varrer_cena(cena, mat_cena):
@@ -1444,6 +1492,7 @@ def medir_bbox_textos(el, tempo_ms, safe=SAFE_ZONE):
                 bbox = (min(xs), min(ys), max(xs), max(ys))
                 resultados.append(dict(
                     texto=layer.findtext("content"), bbox=tuple(round(v) for v in bbox),
+                    fonte_calibrada=_k_glifo(layer.get("font"))[1],
                     fora=dict(esquerda=max(0, round(safe[0] - bbox[0])),
                               topo=max(0, round(safe[1] - bbox[1])),
                               direita=max(0, round(bbox[2] - safe[2])),
@@ -1465,6 +1514,203 @@ def medir_bbox_textos(el, tempo_ms, safe=SAFE_ZONE):
         varrer_cena(cena, [1, 0, 0, 0, 1, 0])
         cena.remove(el)
     return resultados
+# ---------- bbox do glifo no pouso e validador de composição ----------
+
+
+def _linhas_glifo(texto, size, wrap, fonte):
+    """Quebra por palavras usando a largura estimada do glifo; palavra maior
+    que o wrap quebra no meio. Retorna (linhas, largura_max_local)."""
+    def largura(s):
+        return _largura_glifo(s, size, fonte) * MARGEM_DECISAO_GLIFO
+    linhas, atual = [], ""
+    for palavra in texto.split():
+        candidata = f"{atual} {palavra}".strip()
+        if atual and largura(candidata) > wrap:
+            linhas.append(atual)
+            atual = palavra
+        else:
+            atual = candidata
+        while largura(atual) > wrap and len(atual) > 1:
+            corte = max(1, len(atual) - 1)
+            linhas.append(atual[:corte])
+            atual = atual[corte:]
+    if atual:
+        linhas.append(atual)
+    return linhas or [texto], max((largura(l) for l in linhas), default=0)
+
+
+def medir_glifos(el, tempo_ms):
+    """Bbox do glifo (não da caixa do wrap) de cada texto no pouso: fonte,
+    tamanho, alinhamento, wrap, pivô e cadeia de transform do pai, cobrindo
+    todas as linhas com altura de verdade. Canvas 1080x1920."""
+    resultados = []
+
+    def caixa_glifo(t):
+        texto = t.findtext("content") or ""
+        size = float(t.get("size") or 18)
+        wrap = float(t.get("wrapWidth") or 0) or 10 ** 9
+        linhas, largura = _linhas_glifo(texto, size, wrap, t.get("font"))
+        altura = _altura_glifo(size, len(linhas))
+        # location é o centro da caixa do wrap; align posiciona cada linha
+        # dentro dela: left na borda esquerda, center na location, right na
+        # borda direita (teste-coordenadas, 26/12/2026)
+        align = t.get("align") or "center"
+        x0s, x1s = [], []
+        for linha in linhas:
+            larg_linha = _largura_glifo(linha, size, t.get("font"))
+            if align == "left":
+                x0s.append(-wrap / 2); x1s.append(-wrap / 2 + larg_linha)
+            elif align == "right":
+                x0s.append(wrap / 2 - larg_linha); x1s.append(wrap / 2)
+            else:
+                x0s.append(-larg_linha / 2); x1s.append(larg_linha / 2)
+        x0, x1 = min(x0s), max(x1s)
+        return [(x0, -altura / 2), (x1, -altura / 2), (x1, altura / 2), (x0, altura / 2)], linhas
+
+    def varrer(cena, mat_cena):
+        camadas = [x for x in cena if x.tag in ("text", "shape", "nullobj", "embedScene", "camera", "drawing")]
+        por_id = {x.get("id"): x for x in camadas if x.get("id")}
+
+        def mat_com_pais(layer, vistos=()):
+            m = _mat_camada(layer, tempo_ms)
+            pai = por_id.get(layer.get("parent"))
+            if pai is not None and pai.get("id") not in vistos:
+                return _mat_mul(mat_com_pais(pai, vistos + (layer.get("id"),)), m)
+            return m
+
+        for layer in camadas:
+            if layer.tag == "text" and (layer.findtext("content") or "").strip():
+                m = _mat_mul(mat_cena, mat_com_pais(layer))
+                cantos, linhas = caixa_glifo(layer)
+                pts = [_mat_ponto(m, x, y) for x, y in cantos]
+                bbox = (round(min(p[0] for p in pts)), round(min(p[1] for p in pts)),
+                        round(max(p[0] for p in pts)), round(max(p[1] for p in pts)))
+                folga = (bbox[2] - bbox[0]) * (MARGEM_DECISAO_GLIFO - 1) / 2
+                resultados.append(dict(texto=layer.findtext("content"), linhas=linhas, bbox=bbox,
+                                       bbox_decisao=(round(bbox[0] - folga), bbox[1],
+                                                     round(bbox[2] + folga), bbox[3]),
+                                       fonte_calibrada=_k_glifo(layer.get("font"))[1],
+                                       camada=layer))
+            sub = layer.find("scene") if layer.tag == "embedScene" else None
+            if sub is not None:
+                w = float(sub.get("width") or 1080)
+                h = float(sub.get("height") or 1920)
+                varrer(sub, _mat_mul(mat_cena, _mat_mul(mat_com_pais(layer), [1, 0, -w / 2, 0, 1, -h / 2])))
+
+    if el.tag == "embedScene":
+        cena = ET.Element("scene", {"width": "1080", "height": "1920"})
+        cena.append(el)
+        varrer(cena, [1, 0, 0, 0, 1, 0])
+        cena.remove(el)
+    return resultados
+
+
+def _sobrepoe(a, b):
+    return min(a[2], b[2]) > max(a[0], b[0]) and min(a[3], b[3]) > max(a[1], b[1])
+
+
+def validar_composicao(el, tempo_ms, papeis=None, safe=SAFE_ZONE):
+    """Validador de composição no pouso (entrada/saída podem sair da safe
+    zone; decorativo atrás do texto não reprova). Retorna (glifos, problemas).
+    papeis: {texto: papel} opcional; sem papel, todo texto conta como principal
+    fora pill/fantasma/card/copia/eco."""
+    glifos = medir_glifos(el, tempo_ms)
+    ordem = {}
+    for e in el.iter():
+        if e.tag in ("text", "shape", "drawing", "embedScene"):
+            ordem[id(e)] = len(ordem)
+    def principal(g):
+        papel = (papeis or {}).get(g["texto"], "")
+        return not any(k in papel for k in ("pill", "fantasma", "card", "copia", "eco"))
+    problemas = []
+    for g in glifos:
+        g["principal"] = principal(g)
+        b = g["bbox_decisao"]
+        if g["principal"] and (b[0] < safe[0] or b[1] < safe[1] or b[2] > safe[2] or b[3] > safe[3]):
+            problemas.append(f"glifo fora da safe zone: {g['texto']!r} bbox {b}")
+        if len(g["texto"].split()) == 1 and len(g["linhas"]) > 1:
+            problemas.append(f"palavra única/marca quebrada em {len(g['linhas'])} linhas: {g['texto']!r} {g['linhas']}")
+        if len(g["texto"].split()) == 1:
+            # quebra por caractere: glifo mais largo que o wrap efetivo
+            # (wrapWidth x escala do texto) quebra mesmo sem espaço
+            camada = g["camada"]
+            size = float(camada.get("size") or 18)
+            wrap = float(camada.get("wrapWidth") or 0)
+            tr = camada.find("transform")
+            esc = _valor_no_tempo(tr.find("scale"), camada, tempo_ms, [1, 1]) if tr is not None else [1, 1]
+            wrap_efetivo = wrap * (esc[0] if esc else 1)
+            largura_glifo = _largura_glifo(g["texto"], size, camada.get("font")) * MARGEM_DECISAO_GLIFO
+            if wrap and largura_glifo > wrap_efetivo:
+                problemas.append(f"palavra única/marca quebrada por caractere: {g['texto']!r} "
+                                 f"glifo {round(largura_glifo)} > wrap efetivo {round(wrap_efetivo)} "
+                                 f"(wrap {round(wrap)} x escala {esc[0]:.3f})")
+    principais = [g for g in glifos if g["principal"]]
+    for i, a in enumerate(principais):
+        for b in principais[i + 1:]:
+            if _sobrepoe(a["bbox_decisao"], b["bbox_decisao"]):
+                problemas.append(f"texto principal sobrepondo outro: {a['texto']!r} x {b['texto']!r}")
+    # formas: suporte (com texto dentro), linha/seta fina cruzando glifo
+    formas = []
+    def varrer_formas(cena, mat_cena):
+        camadas = [x for x in cena if x.tag in ("text", "shape", "nullobj", "embedScene", "camera", "drawing")]
+        por_id = {x.get("id"): x for x in camadas if x.get("id")}
+        def mat_com_pais(layer, vistos=()):
+            m = _mat_camada(layer, tempo_ms)
+            pai = por_id.get(layer.get("parent"))
+            if pai is not None and pai.get("id") not in vistos:
+                return _mat_mul(mat_com_pais(pai, vistos + (layer.get("id"),)), m)
+            return m
+        for layer in camadas:
+            if layer.tag in ("shape", "drawing"):
+                prop = layer.find("property[@name='size']")
+                tam = nums(prop.get("value")) if prop is not None and prop.get("value") else [100, 100]
+                if len(tam) >= 2:
+                    m = _mat_mul(mat_cena, mat_com_pais(layer))
+                    pts = [_mat_ponto(m, x, y) for x, y in ((-tam[0]/2, -tam[1]/2), (tam[0]/2, -tam[1]/2),
+                                                            (tam[0]/2, tam[1]/2), (-tam[0]/2, tam[1]/2))]
+                    formas.append(dict(camada=layer, label=layer.get("label") or layer.tag,
+                                       bbox=(round(min(p[0] for p in pts)), round(min(p[1] for p in pts)),
+                                             round(max(p[0] for p in pts)), round(max(p[1] for p in pts))),
+                                       ordem=ordem.get(id(layer), 0)))
+            sub = layer.find("scene") if layer.tag == "embedScene" else None
+            if sub is not None:
+                w = float(sub.get("width") or 1080); h = float(sub.get("height") or 1920)
+                varrer_formas(sub, _mat_mul(mat_cena, _mat_mul(mat_com_pais(layer), [1, 0, -w/2, 0, 1, -h/2])))
+    cena = ET.Element("scene", {"width": "1080", "height": "1920"})
+    cena.append(el)
+    varrer_formas(cena, [1, 0, 0, 0, 1, 0])
+    cena.remove(el)
+    suportes = []
+    for f in formas:
+        area_forma = (f["bbox"][2] - f["bbox"][0]) * (f["bbox"][3] - f["bbox"][1])
+        dentro = [g for g in glifos if _sobrepoe(f["bbox"], g["bbox_decisao"])
+                  and f["bbox"][0] <= (g["bbox"][0] + g["bbox"][2]) / 2 <= f["bbox"][2]
+                  and f["bbox"][1] <= (g["bbox"][1] + g["bbox"][3]) / 2 <= f["bbox"][3]
+                  # suporte é forma do tamanho do texto, não fundo decorativo
+                  and area_forma <= 6 * max(1, (g["bbox_decisao"][2] - g["bbox_decisao"][0]) * (g["bbox"][3] - g["bbox"][1]))
+                  and f["camada"].get("blending") not in ("mask",)]
+        f["textos_dentro"] = dentro
+        if dentro:
+            suportes.append(f)
+            for g in dentro:
+                margem = min(g["bbox_decisao"][0] - f["bbox"][0], g["bbox"][1] - f["bbox"][1],
+                             f["bbox"][2] - g["bbox_decisao"][2], f["bbox"][3] - g["bbox"][3])
+                if margem < 8:
+                    problemas.append(f"texto fora da forma suporte ou sem margem: {g['texto']!r} em {f['label']!r} (margem {margem}px)")
+        fina = min(f["bbox"][2] - f["bbox"][0], f["bbox"][3] - f["bbox"][1]) < 24
+        if fina or f["camada"].tag == "drawing":
+            for g in principais:
+                expandida = (f["bbox"][0], f["bbox"][1] - 60, f["bbox"][2], f["bbox"][3] + 60)
+                if _sobrepoe(expandida, g["bbox_decisao"]):
+                    problemas.append(f"linha/seta cruzando o glifo: {f['label']!r} x {g['texto']!r}")
+    for i, a in enumerate(suportes):
+        for b in suportes[i + 1:]:
+            if _sobrepoe(a["bbox"], b["bbox"]):
+                problemas.append(f"forma suporte sobrepondo outra: {a['label']!r} x {b['label']!r}")
+    for g in glifos:
+        if not g["fonte_calibrada"]:
+            problemas.append(f"fonte não calibrada, largura sem precisão: {g['texto']!r}")
+    return glifos, sorted(set(problemas))
 def main():
     ap = argparse.ArgumentParser(description=__doc__, formatter_class=argparse.RawDescriptionHelpFormatter)
     ap.add_argument("plano")
