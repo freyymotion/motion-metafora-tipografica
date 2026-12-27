@@ -395,7 +395,10 @@ def limpar_nao_usados(el, midias_missing=()):
     da própria forma à mídia não conta como uso) junto com a mídia, mídia
     missing que ninguém referencia e grupo (embedScene) que ficou vazio.
     Mantém só se for máscara (clippingMask), pai de camada usada ou
-    referenciado por efeito/atributo de outra camada.
+    referenciado por efeito/atributo de outra camada. Forma com mídia missing
+    mantida por ser pai/referenciada vira fillType=none, sem fillImage: reaproveita
+    o pai animado (id, parent, transform e filhos) sem depender do arquivo, e a
+    media sai junto. Mídia de caminho local (não missing) nunca é removida aqui.
     `midias_missing`: URIs missing conhecidas fora da árvore (media da peça).
     Retorna a lista de descrições do que removeu."""
     removidos = []
@@ -429,9 +432,16 @@ def limpar_nao_usados(el, midias_missing=()):
             if e.get("id"):
                 dentro = set(e.iter())
                 fora = [x for x in el.iter() if x not in dentro]
-                if any(x.get("parent") == e.get("id") for x in fora):
-                    continue
-                if any(v == e.get("id") for x in fora for a, v in x.attrib.items() if a not in ("id", "parent")):
+                pai_usado = any(x.get("parent") == e.get("id") for x in fora)
+                referenciado = any(v == e.get("id") for x in fora for a, v in x.attrib.items() if a not in ("id", "parent"))
+                if pai_usado or referenciado:
+                    if motivo == "forma com mídia missing":
+                        e.set("fillType", "none")
+                        e.attrib.pop("fillImage", None)
+                        e.attrib.pop("mediaFillMode", None)
+                        removidos.append(f"pai reaproveitado sem mídia: {e.tag} {e.get('label') or ''}".strip())
+                        mudou = True
+                        break
                     continue
             pais[e].remove(e)
             removidos.append(f"{motivo}: {e.tag} {e.get('label') or e.get('filename') or ''}".strip())
@@ -765,6 +775,9 @@ def montar(plano, raiz, rel):
         if midias:
             rel.aviso(f"cena {n} peça {pid}: depende de {len(midias)} mídia(s) que podem estar bloqueadas ou locais (" + ", ".join((m.get("uri") or "")[-40:] for m in midias) + ")")
             for m in midias:
+                if m.get("missing") != "true" and (m.get("uri") or "").startswith("file:"):
+                    rel.aviso(f"cena {n} peça {pid}: mídia local {m.get('filename')} mantida, reaproveitável no aparelho (relinka se o arquivo ainda estiver na pasta de mídia)")
+            for m in midias:
                 blocos.append(copy.deepcopy(m))
 
         # ---- texto ----
@@ -811,6 +824,10 @@ def montar(plano, raiz, rel):
                     t.set("label", novo)
                 if comp != 1.0:
                     comp_escala(t, comp)
+                    # wrap é em coordenada local, antes da escala: sem acompanhar a
+                    # razão, a palavra inteira quebra (ex.: ClearA/ll) mesmo escalada
+                    if t.get("wrapWidth"):
+                        t.set("wrapWidth", f"{float(t.get('wrapWidth')) * comp:.6f}")
             linha.append(f"{papel}:{lo}->{ln}" + (f" (esc ÷{comp:.2f})" if comp != 1.0 else ""))
 
         # ---- limpeza de não usados ----
