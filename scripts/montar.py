@@ -1121,6 +1121,127 @@ def montar_plano(cenas, caminho_saida, largura=1080, altura=1920, pecas=None):
     return info, rel.erros
 
 
+# ---------- bbox de texto no pouso ----------
+SAFE_ZONE = (70, 250, 1010, 1500)  # x_min, y_min, x_max, y_max em canvas 1080x1920
+
+
+def _mat_mul(a, b):
+    return [a[0] * b[0] + a[1] * b[3], a[0] * b[1] + a[1] * b[4], a[0] * b[2] + a[1] * b[5] + a[2],
+            a[3] * b[0] + a[4] * b[3], a[3] * b[1] + a[4] * b[4], a[3] * b[2] + a[4] * b[5] + a[5]]
+
+
+def _mat_ponto(m, x, y):
+    return m[0] * x + m[1] * y + m[2], m[3] * x + m[4] * y + m[5]
+
+
+def _valor_no_tempo(prop, layer, tempo_ms, padrao):
+    """Valor de uma propriedade de transform no tempo dado (interpola kf com easing)."""
+    if prop is None:
+        return padrao
+    if prop.get("value"):
+        return nums(prop.get("value"))
+    kfs = sorted(prop.findall("kf"), key=lambda k: float(k.get("t")))
+    if not kfs:
+        return padrao
+    ini = int(layer.get("startTime") or 0)
+    fim = int(layer.get("endTime") or ini + 1)
+    tempos = [ini + float(k.get("t")) * (fim - ini) for k in kfs]
+    if tempo_ms <= tempos[0]:
+        return nums(kfs[0].get("v"))
+    if tempo_ms >= tempos[-1]:
+        return nums(kfs[-1].get("v"))
+    for i in range(len(kfs) - 1):
+        if tempos[i] <= tempo_ms <= tempos[i + 1]:
+            u = (tempo_ms - tempos[i]) / max(1.0, tempos[i + 1] - tempos[i])
+            return nums(_interp(kfs[i].get("v"), kfs[i + 1].get("v"), _bezier(kfs[i + 1].get("e"), u)))
+    return nums(kfs[-1].get("v"))
+
+
+def _mat_camada(layer, tempo_ms):
+    """Matriz local da camada: translate(location) * rotate * scale * translate(-pivot)."""
+    import math
+    tr = layer.find("transform")
+    if tr is None:
+        return [1, 0, 0, 0, 1, 0]
+    loc = _valor_no_tempo(tr.find("location"), layer, tempo_ms, [0, 0])
+    esc = _valor_no_tempo(tr.find("scale"), layer, tempo_ms, [1, 1])
+    rot = _valor_no_tempo(tr.find("rotation"), layer, tempo_ms, [0])
+    piv = _valor_no_tempo(tr.find("pivot"), layer, tempo_ms, [0, 0])
+    ang = math.radians(rot[0] if rot else 0)
+    cos, sin = math.cos(ang), math.sin(ang)
+    sx = esc[0] if len(esc) > 0 else 1
+    sy = esc[1] if len(esc) > 1 else sx
+    m = [cos * sx, -sin * sy, loc[0], sin * sx, cos * sy, loc[1]]
+    return _mat_mul(m, [1, 0, -piv[0], 0, 1, -(piv[1] if len(piv) > 1 else 0)])
+
+
+def medir_bbox_textos(el, tempo_ms, safe=SAFE_ZONE):
+    """Caixa real (wrapWidth x linhas) de cada texto no frame do pouso, em canvas
+    1080x1920, com a cadeia inteira de transform: pai, nulo, grupo/embedScene
+    (ponto interno menos o centro da cena interna), escala e rotação, avaliados
+    em `tempo_ms`. Alinhamento define onde a caixa nasce em relação à location.
+    Retorna [{texto, bbox:(x0,y0,x1,y1), fora:{esquerda,topo,direita,baixo}}],
+    fora = px além da safe zone em cada lado (0 quando dentro). Só mede."""
+    resultados = []
+
+    def caixa_texto(t):
+        texto = t.findtext("content") or ""
+        size = float(t.get("size") or 18)
+        wrap = float(t.get("wrapWidth") or 0) or 0.55 * size * max(1, len(texto))
+        # linhas estimadas pela largura do glifo (~0,55em) dentro do wrap
+        largura_glifo = 0.55 * size * max(1, len(texto))
+        linhas = max(1, -(-int(largura_glifo) // int(wrap))) if wrap else 1
+        altura = size * 1.25 * linhas
+        align = t.get("align") or "center"
+        if align == "left":
+            x0, x1 = 0.0, wrap
+        elif align == "right":
+            x0, x1 = -wrap, 0.0
+        else:
+            x0, x1 = -wrap / 2, wrap / 2
+        return [(x0, -altura / 2), (x1, -altura / 2), (x1, altura / 2), (x0, altura / 2)]
+
+    def varrer_cena(cena, mat_cena):
+        camadas = [c for c in cena if c.tag in ("text", "shape", "nullobj", "embedScene", "camera", "drawing")]
+        por_id = {c.get("id"): c for c in camadas if c.get("id")}
+
+        def mat_com_pais(layer, vistos=()):
+            m = _mat_camada(layer, tempo_ms)
+            pai = por_id.get(layer.get("parent"))
+            if pai is not None and pai.get("id") not in vistos:
+                return _mat_mul(mat_com_pais(pai, vistos + (layer.get("id"),)), m)
+            return m
+
+        for layer in camadas:
+            if layer.tag == "text" and (layer.findtext("content") or "").strip():
+                m = _mat_mul(mat_cena, mat_com_pais(layer))
+                pts = [_mat_ponto(m, x, y) for x, y in caixa_texto(layer)]
+                xs = [p[0] for p in pts]
+                ys = [p[1] for p in pts]
+                bbox = (min(xs), min(ys), max(xs), max(ys))
+                resultados.append(dict(
+                    texto=layer.findtext("content"), bbox=tuple(round(v) for v in bbox),
+                    fora=dict(esquerda=max(0, round(safe[0] - bbox[0])),
+                              topo=max(0, round(safe[1] - bbox[1])),
+                              direita=max(0, round(bbox[2] - safe[2])),
+                              baixo=max(0, round(bbox[3] - safe[3])))))
+            sub = layer.find("scene") if layer.tag == "embedScene" else None
+            if sub is not None:
+                w = float(sub.get("width") or 1080)
+                h = float(sub.get("height") or 1920)
+                # ponto interno -> cena pai: matriz do embed sobre (ponto - centro interno)
+                m_embed = _mat_mul(mat_cena, _mat_mul(mat_com_pais(layer), [1, 0, -w / 2, 0, 1, -h / 2]))
+                varrer_cena(sub, m_embed)
+
+    if el.tag == "scene":
+        varrer_cena(el, [1, 0, 0, 0, 1, 0])
+    elif el.tag == "embedScene":
+        # trata o embed como camada numa cena canvas: centro interno vai pra location dele
+        cena = ET.Element("scene", {"width": "1080", "height": "1920"})
+        cena.append(el)
+        varrer_cena(cena, [1, 0, 0, 0, 1, 0])
+        cena.remove(el)
+    return resultados
 def main():
     ap = argparse.ArgumentParser(description=__doc__, formatter_class=argparse.RawDescriptionHelpFormatter)
     ap.add_argument("plano")
